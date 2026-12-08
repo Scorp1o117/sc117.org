@@ -115,20 +115,26 @@ compile: a build is seconds of upload and the artifact is `public/` verbatim.
 
 ### Status of the automation (verified 2026-12-08)
 
-**Workers Builds is not connected to this Worker yet.** Read-only checks, all consistent:
+**Workers Builds is connected and deploys on push.** Measured twice, with no local `wrangler`
+run in between:
 
-```sh
-cf builds workers get sc117-org   # [12040] No build configuration associated with that script tag
-cf builds list --worker sc117-org # 0 builds
-cf builds deploy-hooks list --worker sc117-org  # []
-cf workers deployments list --script-name sc117-org  # every entry source: "wrangler"
-```
+| Push | Resulting Worker deployment |
+|---|---|
+| `eee4e5a` "build: declare the site as an assets-only Worker" | `057f9ead` at 06:32:22Z, about a minute later |
+| merge of PR #4 (`a439c22`) | `dacff5fc` at 06:44:41Z, 33 seconds later |
 
-So today a push to `main` still changes nothing live; the live versions were all uploaded by
-hand (the commit `chore: trigger worker build (probe)` was an empty commit used to test
-whether a push would build — it did not). Connecting it is a one-time owner action, below.
+`cf builds list --worker sc117-org` returns zero rows even while this works, and
+`cf builds workers get sc117-org` answers `[12040]`, so those two commands are **not** a
+reliable test on this account. Believe `cf workers deployments list`: a new deployment id
+appearing right after a push is the proof.
 
-### Connect Workers Builds (one-time, owner action)
+Older deployments in that list also carry `source: "wrangler"`, because Workers Builds runs
+`wrangler deploy` inside the build container — the source field does not distinguish the two
+paths. The only hand-run deploys were the 06:34–06:35Z ones that attached the custom domain.
+
+### If a push ever stops deploying (reconnect steps)
+
+The pipeline was connected from the dashboard once; these are the same steps if it comes loose.
 
 1. Dashboard → **Workers & Pages → `sc117-org` → Settings → Build** → **Connect** /
    *Connect to Git* (account `2d8c4bd8…7cfb83`).
@@ -145,19 +151,8 @@ whether a push would build — it did not). Connecting it is a one-time owner ac
 
 4. Save. Do not touch custom domains or DNS: `sc117.org` is already the Worker's custom
    domain and its record belongs to Cloudflare (§1).
-5. Verify: push a trivial commit to `main`, then
-
-   ```sh
-   cf builds list --worker sc117-org          # a build appears
-   cf builds workers get sc117-org            # the repo/branch config is now readable
-   curl -sI https://sc117.org/               # 200, and the version id changed
-   ```
-
-   To prove the build is what deployed it, compare `cf workers versions list
-   --script-name sc117-org` before and after the push.
-
-Until step 5 passes, **a push to `main` changes nothing live** and the only way to publish is
-the emergency path below.
+5. Verify with a trivial push: a new deployment id must appear, and
+   `curl -sI https://sc117.org/` must stay `200`.
 
 ### Emergency path: `scripts/deploy.sh`
 
