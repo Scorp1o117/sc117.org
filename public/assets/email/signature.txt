@@ -1,0 +1,5 @@
+SC117 — 开源模型 · 本地推理 · 量化
+Open models · local inference · quantization
+
+https://sc117.org · https://github.com/Scorp1o117 · https://huggingface.co/SC117
+dev@sc117.org | contact@sc117.org
