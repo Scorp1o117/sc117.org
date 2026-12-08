@@ -1,0 +1,43 @@
+{
+  "$schema_note": "Declarative DNS records for the sc117.org zone. Plain JSON on purpose: no parser dependency, nothing to install. ttl 1 means 'auto' in the Cloudflare API. `comment` starts with the managed-by prefix so infra/dns-apply.mjs knows it owns the record; `why` is the one-line reason the record exists and is not sent to the API.",
+  "zone": "sc117.org",
+  "managed_comment_prefix": "managed-by: sc117-infra",
+  "records": [
+    {
+      "name": "sc117.org",
+      "type": "CNAME",
+      "content": "sc117-site.pages.dev",
+      "proxied": true,
+      "ttl": 1,
+      "comment": "managed-by: sc117-infra: Cloudflare Pages sc117-site apex (proxied)",
+      "why": "Apex must resolve to the Pages project; proxied so Universal SSL and Always Use HTTPS apply."
+    },
+    {
+      "name": "www.sc117.org",
+      "type": "CNAME",
+      "content": "sc117-site.pages.dev",
+      "proxied": true,
+      "ttl": 1,
+      "comment": "managed-by: sc117-infra: www -> apex 301 via Redirect Rule (proxied)",
+      "why": "www is proxied to the same Pages host so the zone Redirect Rule can answer with a 301 to the apex, keeping path and query."
+    },
+    {
+      "name": "plinth.sc117.org",
+      "type": "CNAME",
+      "content": "scorp1o117.github.io",
+      "proxied": false,
+      "ttl": 1,
+      "comment": "managed-by: sc117-infra: GitHub Pages custom domain, DNS only",
+      "why": "Plinth is a GitHub Pages site that needs its own GitHub-issued certificate, so the record must stay DNS-only."
+    },
+    {
+      "name": "bench.sc117.org",
+      "type": "CNAME",
+      "content": "scorp1o117.github.io",
+      "proxied": false,
+      "ttl": 1,
+      "comment": "managed-by: sc117-infra: GitHub Pages custom domain, DNS only",
+      "why": "BenchLocal-Results is a GitHub Pages site that needs its own GitHub-issued certificate, so the record must stay DNS-only."
+    }
+  ]
+}

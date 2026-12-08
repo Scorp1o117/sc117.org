@@ -43,6 +43,13 @@ at `https://sc117.org/assets/og.png`.
 `SPEC.md` is the design contract (structure, copy, tokens, acceptance checks). When this README
 and the contract disagree, the contract wins.
 
+## Infrastructure
+
+`INFRASTRUCTURE.md` is the source of truth for domains, DNS, TLS, deployment, rollback and
+costs. It is replayable: the zone records live in `infra/dns.json` (applied with
+dry-run-by-default `node infra/dns-apply.mjs`), the `www → apex` redirect rule in
+`infra/redirect-www.json`, and `scripts/deploy.sh` publishes `public/` to the Pages project.
+
 ## Licence
 
 Site code MIT. Models released under Apache-2.0.
