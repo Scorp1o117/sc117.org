@@ -1,233 +1,1826 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SC117 — open models, quantization, local inference</title>
-<meta name="description" content="SC117 builds local-first tooling for open models: 51 public quantized releases, the BenchLocal-Results database, and Plinth, a Windows inference app.">
-<link rel="canonical" href="https://sc117.org/en/">
-<link rel="alternate" hreflang="zh-CN" href="https://sc117.org/zh/">
-<link rel="alternate" hreflang="en" href="https://sc117.org/en/">
-<link rel="alternate" hreflang="x-default" href="https://sc117.org/">
-<link rel="icon" type="image/svg+xml" href="../assets/brand/117-avatar-light.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/117-avatar-light-32.png">
-<link rel="icon" type="image/png" sizes="64x64" href="../assets/brand/117-avatar-light-64.png">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="SC117">
-<meta property="og:locale" content="en_US">
-<meta property="og:title" content="SC117 — open models, quantization, local inference">
-<meta property="og:description" content="SC117 builds local-first tooling for open models: 51 public quantized releases, the BenchLocal-Results database, and Plinth, a Windows inference app.">
-<meta property="og:url" content="https://sc117.org/en/">
-<meta property="og:image" content="https://sc117.org/assets/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@Scorp1o_117">
-<meta name="twitter:title" content="SC117 — open models, quantization, local inference">
-<meta name="twitter:description" content="SC117 builds local-first tooling for open models: 51 public quantized releases, the BenchLocal-Results database, and Plinth, a Windows inference app.">
-<meta name="twitter:image" content="https://sc117.org/assets/og.png">
-<link rel="stylesheet" href="../assets/tokens.css">
-<link rel="stylesheet" href="../assets/site.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://sc117.org/#organization",
-      "name": "SC117",
-      "url": "https://sc117.org",
-      "email": "contact@sc117.org",
-      "sameAs": [
-        "https://github.com/Scorp1o117",
-        "https://huggingface.co/SC117",
-        "https://x.com/Scorp1o_117"
-      ]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://sc117.org/#website",
-      "name": "SC117",
-      "url": "https://sc117.org",
-      "inLanguage": ["zh-CN", "en"],
-      "publisher": { "@id": "https://sc117.org/#organization" }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SC117 — open models, quantization, local inference</title>
+  <meta name="description" content="SC117 builds local-first tooling for open models: 51 public quantized releases, the BenchLocal-Results database, and Plinth, a Windows inference app.">
+  <link rel="canonical" href="https://sc117.org/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://sc117.org/zh/">
+  <link rel="alternate" hreflang="en" href="https://sc117.org/en/">
+  <link rel="alternate" hreflang="x-default" href="https://sc117.org/">
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/117-avatar-light.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/117-avatar-light-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/brand/117-avatar-light-64.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SC117">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="SC117 — open models, quantization, local inference">
+  <meta property="og:description" content="SC117 builds local-first tooling for open models: 51 public quantized releases, the BenchLocal-Results database, and Plinth, a Windows inference app.">
+  <meta property="og:url" content="https://sc117.org/en/">
+  <meta property="og:image" content="https://sc117.org/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Scorp1o_117">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg: #06080d;
+      --bg-elevated: rgba(13, 18, 28, 0.72);
+      --bg-card: rgba(15, 21, 33, 0.68);
+      --bg-slab: rgba(10, 14, 22, 0.85);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(51, 190, 246, 0.35);
+      --accent-blue: #2259cf;
+      --accent-cyan: #33bef6;
+      --accent-mint: #69e9c8;
+      --oxide: #e05a36;
+      --grid-color: rgba(51, 190, 246, 0.045);
+      --spotlight: rgba(51, 190, 246, 0.14);
+      --glass-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.65);
     }
-  ]
-}
-</script>
+
+    [data-theme="light"] {
+      --bg: #e8e8e5;
+      --bg-elevated: rgba(244, 244, 241, 0.86);
+      --bg-card: rgba(255, 255, 255, 0.78);
+      --bg-slab: #121417;
+      --text-primary: #131414;
+      --text-secondary: #4a4d48;
+      --text-muted: #6b6f6a;
+      --border: rgba(19, 20, 20, 0.12);
+      --border-strong: rgba(181, 72, 42, 0.42);
+      --oxide: #b5482a;
+      --grid-color: rgba(19, 20, 20, 0.05);
+      --spotlight: rgba(181, 72, 42, 0.11);
+      --glass-shadow: 0 18px 40px -16px rgba(19, 20, 20, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Inter', 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, 'Microsoft YaHei', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text-primary);
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    .mono {
+      font-family: ui-monospace, 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Engineering Blueprint Grid */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 25%, #000 35%, transparent 100%);
+    }
+
+    /* Ambient Cursor Spotlight */
+    .cursor-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(520px circle at var(--cx, 50%) var(--cy, 25%), var(--spotlight), transparent 65%);
+      transition: opacity 0.3s ease;
+    }
+
+    /* Three.js Canvas */
+    #webgl-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.92;
+      transition: opacity 0.4s ease;
+    }
+
+    [data-theme="light"] #webgl-canvas {
+      opacity: 0.78;
+    }
+
+    /* Top Scroll Telemetry Bar */
+    .scroll-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan), var(--accent-mint), var(--oxide));
+      box-shadow: 0 0 12px rgba(51, 190, 246, 0.7);
+      transition: width 0.08s linear;
+    }
+
+    /* Glass Header */
+    .glass-nav {
+      background: var(--bg-elevated);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Animated Brand SVG Sheen */
+    .brand-svg path {
+      transition: filter 0.3s ease;
+    }
+    .brand-link:hover .brand-svg {
+      filter: drop-shadow(0 0 12px rgba(51, 190, 246, 0.65));
+      transform: scale(1.04);
+    }
+    .brand-svg {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+    }
+
+    /* Hero Gradient Text */
+    .brand-gradient-text {
+      background: linear-gradient(115deg, var(--accent-blue) 0%, var(--accent-cyan) 48%, var(--accent-mint) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Glass Card with Spotlight & Border Beam */
+    .cyber-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--glass-shadow);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cyber-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(51, 190, 246, 0.75), rgba(105, 233, 200, 0.25) 45%, transparent 72%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .cyber-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(51, 190, 246, 0.11), transparent 62%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .cyber-card:hover::before,
+    .cyber-card:hover::after {
+      opacity: 1;
+    }
+
+    .cyber-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    /* Magnetic Button */
+    .btn-primary-glow {
+      position: relative;
+      background: linear-gradient(120deg, #1d4ed8, #0284c7, #0ea5e9);
+      color: #ffffff;
+      box-shadow: 0 0 24px -4px rgba(51, 190, 246, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .btn-primary-glow:hover {
+      box-shadow: 0 0 34px -2px rgba(105, 233, 200, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-ghost-cyber {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease;
+    }
+    .btn-ghost-cyber:hover {
+      border-color: var(--accent-cyan);
+    }
+
+    /* Telemetry Slab */
+    .telemetry-slab {
+      background: var(--bg-slab);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      backdrop-filter: blur(16px);
+    }
+
+    /* Pulse Status Dot */
+    .pulse-dot {
+      position: relative;
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+    }
+    .pulse-dot::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: inherit;
+      background: inherit;
+      opacity: 0.45;
+      animation: pulseRing 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.8); opacity: 0.65; }
+      70%, 100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    /* Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Scanline Overlay for Terminal */
+    .terminal-scan {
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.015) 0px,
+        rgba(255, 255, 255, 0.015) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+
+    /* Custom Range Slider */
+    input[type="range"].cyber-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan), var(--accent-mint));
+      outline: none;
+    }
+    input[type="range"].cyber-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2.5px solid var(--accent-cyan);
+      box-shadow: 0 0 12px rgba(51, 190, 246, 0.8);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].cyber-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+
+    /* Command Palette Modal */
+    .cmd-backdrop {
+      background: rgba(3, 6, 12, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
-<body>
-<header class="site-header">
-  <div class="shell header-inner">
-    <a class="brand" href="./">
-      <img class="brand-mark" src="../assets/brand/117-primary.svg" alt="SC117">
-      <span class="brand-name">SC117</span>
-    </a>
-    <nav class="site-nav">
-      <a href="#projects">Projects</a>
-      <a href="#models">Models</a>
-      <a href="#about">About</a>
-    </nav>
-    <div class="header-end">
-      <div class="lang">
-        <span class="lang-current" aria-current="page">EN</span>
-        <a class="lang-link" href="../zh/" hreflang="zh-CN" lang="zh-CN">中</a>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+  <!-- Background Layers -->
+  <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+  <div class="scroll-bar" id="scroll-bar" aria-hidden="true"></div>
+
+  <!-- Sticky Header -->
+  <header class="glass-nav sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="brand-link flex items-center gap-2.5 shrink-0 group">
+        <svg class="brand-svg h-7 w-auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 720" aria-hidden="true">
+          <defs>
+            <linearGradient id="nav-blue-cyan" x1="12%" y1="100%" x2="90%" y2="4%">
+              <stop offset="0" stop-color="#2259CF"/>
+              <stop offset="0.48" stop-color="#268DFA"/>
+              <stop offset="0.77" stop-color="#33BEF6"/>
+              <stop offset="1" stop-color="#69E9C8"/>
+            </linearGradient>
+            <linearGradient id="nav-inner-blue" x1="0%" y1="100%" x2="90%" y2="0%">
+              <stop offset="0" stop-color="#2259CF"/>
+              <stop offset="0.58" stop-color="#298FF7"/>
+              <stop offset="1" stop-color="#46B9F6"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke-width="90" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="url(#nav-inner-blue)" d="M 221.3899 373.1384 L 74.0642 600"/>
+            <path stroke="url(#nav-inner-blue)" d="M 435.3836 323.6707 L 255.9332 600"/>
+          </g>
+          <path fill="url(#nav-blue-cyan)" d="M 195.1351 268.8438 L 610.2628 172.8811 A 25 25 0 0 1 636.8602 210.8547 L 400.0636 575.4913 A 45 45 0 0 0 475.5440 624.5087 L 824.2716 87.5126 A 32 32 0 0 0 790.2269 38.9064 L 174.8649 181.1562 A 45 45 0 0 0 195.1351 268.8438 Z"/>
+        </svg>
+        <span class="font-bold tracking-wider text-base">SC117</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium" style="color: var(--text-secondary);">
+        <a href="#projects" class="hover:text-sky-400 transition-colors" data-i18n="navProjects">项目</a>
+        <a href="#lab" class="hover:text-sky-400 transition-colors" data-i18n="navLab">实验室</a>
+        <a href="#models" class="hover:text-sky-400 transition-colors" data-i18n="navModels">模型</a>
+        <a href="#about" class="hover:text-sky-400 transition-colors" data-i18n="navAbout">关于</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="cmd-trigger" type="button" class="btn-ghost-cyber hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs mono" title="Command Palette">
+          <i data-lucide="terminal" class="w-3.5 h-3.5 text-sky-400"></i>
+          <span>⌘K</span>
+        </button>
+
+        <button id="sfx-toggle" type="button" class="btn-ghost-cyber inline-flex items-center justify-center w-8 h-8 rounded-lg text-xs" title="Toggle Synth UI Sound" aria-label="Toggle Synth UI Sound">
+          <i data-lucide="volume-x" id="sfx-icon" class="w-4 h-4"></i>
+        </button>
+
+        <button id="theme-toggle" type="button" class="btn-ghost-cyber inline-flex items-center justify-center w-8 h-8 rounded-lg text-xs" title="Switch Theme" aria-label="Switch Theme">
+          <i data-lucide="moon" id="theme-icon" class="w-4 h-4"></i>
+        </button>
+
+        <div class="inline-flex rounded-lg p-0.5 text-xs font-semibold mono" style="background: var(--bg-card); border: 1px solid var(--border);">
+          <button id="lang-zh" type="button" class="px-2 py-1 rounded-md transition-all bg-sky-500 text-white">中</button>
+          <button id="lang-en" type="button" class="px-2 py-1 rounded-md transition-all" style="color: var(--text-secondary);">EN</button>
+        </div>
+
+        <a href="https://github.com/Scorp1o117" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1 text-xs font-semibold mono px-2.5 py-1.5 rounded-lg btn-ghost-cyber">
+          <span>GitHub</span>
+          <span>↗</span>
+        </a>
       </div>
-      <a class="header-gh" href="https://github.com/Scorp1o117" rel="noopener">GitHub ↗</a>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+    <!-- HERO SECTION -->
+    <section class="relative pt-14 pb-16 sm:pt-24 sm:pb-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="max-w-3xl">
+          <!-- Interactive Status Pill + Scramble Eyebrow -->
+          <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full mb-7 text-xs mono" style="background: var(--bg-card); border: 1px solid var(--border);">
+            <span class="pulse-dot bg-emerald-400"></span>
+            <span id="eyebrow-text" class="tracking-widest uppercase font-semibold text-sky-400 cursor-pointer" data-scramble="OPEN MODELS · LOCAL INFERENCE · QUANTIZATION">OPEN MODELS · LOCAL INFERENCE · QUANTIZATION</span>
+          </div>
+
+          <!-- Kinetic Headline -->
+          <h1 class="text-4xl sm:text-6xl lg:text-[64px] font-extrabold tracking-tight leading-[1.05] mb-6">
+            <span id="hero-line-1" class="block">把本地模型的</span>
+            <span class="block mt-1">
+              <span id="hero-line-2" class="brand-gradient-text">地基打好</span><em class="not-italic" style="color: var(--oxide);">。</em>
+            </span>
+          </h1>
+
+          <p id="hero-lede" class="text-base sm:text-lg leading-relaxed max-w-2xl mb-9" style="color: var(--text-secondary);">
+            SC117 做三件事：把开源权重量化到能跑，把跑起来的模型摆进真实评测，把这一切做成 Windows 上双击就能用的东西。
+          </p>
+
+          <!-- Magnetic Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5 mb-10">
+            <a href="#projects" class="magnetic btn-primary-glow inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+              <span data-i18n="ctaProjects">看项目</span>
+            </a>
+            <a href="https://huggingface.co/SC117" target="_blank" rel="noopener" class="magnetic btn-ghost-cyber inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm">
+              <i data-lucide="box" class="w-4 h-4 text-sky-400"></i>
+              <span data-i18n="ctaModels">模型库 ↗</span>
+            </a>
+            <a href="#lab" class="magnetic btn-ghost-cyber inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm">
+              <i data-lucide="cpu" class="w-4 h-4 text-emerald-400"></i>
+              <span data-i18n="ctaLab">量化模拟</span>
+            </a>
+          </div>
+
+          <!-- Live 3D Topology & WebGL Control HUD -->
+          <div class="inline-flex flex-wrap items-center gap-2 p-2 rounded-xl text-xs mono" style="background: var(--bg-card); border: 1px solid var(--border); backdrop-filter: blur(12px);">
+            <span class="px-2 text-[11px] uppercase tracking-wider" style="color: var(--text-muted);" data-i18n="hud3d">场形态</span>
+            <button type="button" data-topo="lattice" class="topo-btn px-2.5 py-1 rounded-lg border border-transparent hover:border-sky-500/30 transition-all" style="color: var(--text-secondary);">LATTICE</button>
+            <button type="button" data-topo="torus" class="topo-btn px-2.5 py-1 rounded-lg border border-transparent hover:border-sky-500/30 transition-all" style="color: var(--text-secondary);">TORUS</button>
+            <button type="button" data-topo="wave" class="topo-btn px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-500 border border-sky-500/40 font-semibold transition-all">WAVE</button>
+            <span class="w-px h-4 mx-1" style="background: var(--border);"></span>
+            <button id="motion-toggle" type="button" class="px-2.5 py-1 rounded-lg hover:text-sky-400 transition-colors inline-flex items-center gap-1" style="color: var(--text-secondary);">
+              <i data-lucide="pause" id="motion-icon" class="w-3.5 h-3.5"></i>
+              <span id="motion-label">60 FPS</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELEMETRY SLAB (Spring Count-Up) -->
+    <section class="telemetry-slab py-9 reveal" aria-label="概览">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+          <div class="flex flex-col gap-1">
+            <span class="mono text-3xl sm:text-4xl font-bold tracking-tight text-white count-up" data-target="51" data-format="int">51</span>
+            <span class="text-xs sm:text-sm text-slate-400 mono" data-i18n="slabModels">公开模型</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="mono text-3xl sm:text-4xl font-bold tracking-tight text-sky-400 count-up" data-target="6.10" data-format="millions">6.10M</span>
+            <span class="text-xs sm:text-sm text-slate-400 mono" data-i18n="slabDownloads">下载</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="mono text-3xl sm:text-4xl font-bold tracking-tight text-emerald-300 count-up" data-target="3156" data-format="comma">3,156</span>
+            <span class="text-xs sm:text-sm text-slate-400 mono">likes</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="mono text-3xl sm:text-4xl font-bold tracking-tight" style="color: #f97316;">2026-12</span>
+            <span class="text-xs sm:text-sm text-slate-400 mono" data-i18n="slabUpdated">数据更新</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCALE STATS -->
+    <section class="py-10 reveal" aria-label="规模">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="cyber-card p-5 flex items-start gap-4">
+            <span class="mono text-3xl font-extrabold text-sky-400 shrink-0 count-up" data-target="4" data-format="int">4</span>
+            <div>
+              <div class="text-sm font-semibold mb-0.5" data-i18n="stat1Title">推理引擎适配</div>
+              <div class="text-xs mono" style="color: var(--text-secondary);">llama.cpp / Strata / PolyStrata / Basalt</div>
+            </div>
+          </div>
+          <div class="cyber-card p-5 flex items-start gap-4">
+            <span class="mono text-3xl font-extrabold text-emerald-400 shrink-0 count-up" data-target="14" data-format="int">14</span>
+            <div>
+              <div class="text-sm font-semibold mb-0.5" data-i18n="stat2Title">FIT-GGUF 体积档位</div>
+              <div class="text-xs mono" style="color: var(--text-secondary);">7–13.5 GiB · 22/22 零字节误差</div>
+            </div>
+          </div>
+          <div class="cyber-card p-5 flex items-start gap-4">
+            <span class="mono text-3xl font-extrabold shrink-0" style="color: var(--oxide);">0</span>
+            <div>
+              <div class="text-sm font-semibold mb-0.5" data-i18n="stat3Title">第三方请求 · 全站静态</div>
+              <div class="text-xs mono" style="color: var(--text-secondary);" data-i18n="stat3Desc">纯静态部署 · 零追踪</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION (3D Tilt Holographic Cards) -->
+    <section id="projects" class="py-14 sm:py-20 reveal">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="mono text-xs tracking-widest uppercase text-sky-400 mb-1.5">// 01 · PROJECTS</p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="projectsHeading">项目</h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Plinth -->
+          <article class="cyber-card tilt-card p-6 flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
+                    <i data-lucide="terminal-square" class="w-4 h-4"></i>
+                  </div>
+                  <h3 class="text-lg font-bold">Plinth</h3>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] mono font-semibold bg-amber-500/15 text-amber-400 border border-amber-400/30">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                  <span data-i18n="plinthChip">v0.1 · 开发中</span>
+                </span>
+              </div>
+              <p class="text-sm leading-relaxed" style="color: var(--text-secondary);" data-i18n="plinthDesc">
+                Windows 本地大模型一站式推理：先体检硬件，再判断模型能不能跑，然后下载、起引擎，最后给你一个固定的 <code class="mono px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 text-xs">127.0.0.1:17870/v1</code>。
+              </p>
+            </div>
+            <div class="pt-3 border-t flex items-center justify-between" style="border-color: var(--border);">
+              <a href="https://plinth.sc117.org" target="_blank" rel="noopener" class="mono text-xs font-semibold text-sky-400 hover:underline inline-flex items-center gap-1">
+                plinth.sc117.org <span>↗</span>
+              </a>
+              <button type="button" data-terminal-cmd="plinth doctor" class="text-[11px] mono px-2 py-1 rounded-md hover:bg-sky-500/15 text-sky-400 transition-colors" data-i18n="tryInTerm">终端查看 →</button>
+            </div>
+          </article>
+
+          <!-- BenchLocal-Results -->
+          <article class="cyber-card tilt-card p-6 flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
+                    <i data-lucide="activity" class="w-4 h-4"></i>
+                  </div>
+                  <h3 class="text-lg font-bold">BenchLocal-Results</h3>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] mono font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-400/30">
+                  <span class="pulse-dot bg-emerald-400" style="width:6px;height:6px;"></span>
+                  <span data-i18n="benchChip">在线</span>
+                </span>
+              </div>
+              <p class="text-sm leading-relaxed" style="color: var(--text-secondary);" data-i18n="benchDesc">
+                可追溯的本地模型评测数据库：固定硬件上跑同一套题，评分口径公开，每个模型一页，能查来源。
+              </p>
+            </div>
+            <div class="pt-3 border-t flex items-center justify-between" style="border-color: var(--border);">
+              <a href="https://bench.sc117.org" target="_blank" rel="noopener" class="mono text-xs font-semibold text-emerald-400 hover:underline inline-flex items-center gap-1">
+                bench.sc117.org <span>↗</span>
+              </a>
+              <span class="text-[11px] mono" style="color: var(--text-muted);">FIXED HARDWARE</span>
+            </div>
+          </article>
+
+          <!-- FIT-GGUF -->
+          <article class="cyber-card tilt-card p-6 flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-orange-500/15 border border-orange-400/30 flex items-center justify-center" style="color: var(--oxide);">
+                    <i data-lucide="sliders" class="w-4 h-4"></i>
+                  </div>
+                  <h3 class="text-lg font-bold">FIT-GGUF</h3>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] mono font-semibold bg-sky-500/15 text-sky-400 border border-sky-400/30">
+                  <span data-i18n="fitChip">工具链</span>
+                </span>
+              </div>
+              <p class="text-sm leading-relaxed" style="color: var(--text-secondary);" data-i18n="fitDesc">
+                给一个目标体积，做 tensor 级混合精度，产出可复现的 GGUF。Qwen3.8-27B 首发 14 档，22/22 目标零字节误差。
+              </p>
+            </div>
+            <div class="pt-3 border-t flex items-center justify-between" style="border-color: var(--border);">
+              <a href="https://github.com/Scorp1o117/FIT-GGUF" target="_blank" rel="noopener" class="mono text-xs font-semibold text-sky-400 hover:underline inline-flex items-center gap-1">
+                github.com/Scorp1o117/FIT-GGUF <span>↗</span>
+              </a>
+              <a href="#lab" class="text-[11px] mono px-2 py-1 rounded-md hover:bg-sky-500/15 text-sky-400 transition-colors" data-i18n="tryInLab">交互模拟 →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE ENGINEERING LAB (FIT-GGUF Visualizer + Plinth Terminal) -->
+    <section id="lab" class="py-14 sm:py-20 reveal">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="mb-8">
+          <p class="mono text-xs tracking-widest uppercase text-emerald-400 mb-1.5">// 02 · LAB</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="labHeading">实验室</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- FIT-GGUF Live Mixed-Precision Tensor Visualizer -->
+          <div class="cyber-card p-6 flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="text-base font-bold flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                    <span data-i18n="fitSimTitle">FIT-GGUF 混合精度张量分配</span>
+                  </h3>
+                  <p class="text-xs mono mt-0.5" style="color: var(--text-muted);">Qwen3.8-27B · 14 Size Tiers (7.0–13.5 GiB)</p>
+                </div>
+                <span class="mono text-xs px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-400/30">
+                  Δ = 0 B
+                </span>
+              </div>
+
+              <!-- Tier Slider -->
+              <div class="p-3.5 rounded-xl mb-4" style="background: rgba(15, 23, 42, 0.35); border: 1px solid var(--border);">
+                <div class="flex items-center justify-between text-xs mono mb-2">
+                  <span style="color: var(--text-secondary);" data-i18n="targetSize">目标体积档位</span>
+                  <span class="text-base font-bold text-sky-400"><span id="tier-gib">10.5</span> GiB <span class="text-xs font-normal" style="color: var(--text-muted);">(<span id="tier-bpw">3.19</span> bpw)</span></span>
+                </div>
+                <input id="fit-slider" type="range" min="0" max="13" step="1" value="7" class="cyber-slider w-full" aria-label="FIT-GGUF size tier">
+                <div class="flex justify-between text-[10px] mono mt-1.5" style="color: var(--text-muted);">
+                  <span>Tier 01 · 7.0 GiB</span>
+                  <span>Tier 08 · 10.5 GiB</span>
+                  <span>Tier 14 · 13.5 GiB</span>
+                </div>
+              </div>
+
+              <!-- Live Tensor Matrix Canvas -->
+              <div class="relative rounded-xl overflow-hidden border" style="border-color: var(--border); background: #070b13; height: 196px;">
+                <canvas id="tensor-canvas" class="w-full h-full block"></canvas>
+                <div id="tensor-tooltip" class="pointer-events-none absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md text-[11px] mono bg-slate-950/90 text-sky-300 border border-sky-500/30">
+                  Layer 00–63 · Qwen3.8-27B
+                </div>
+              </div>
+            </div>
+
+            <!-- Precision Legend -->
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] mono pt-1" style="color: var(--text-secondary);">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-[#1e40af] inline-block"></i>Q2_K</span>
+                <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-[#2563eb] inline-block"></i>Q3_K</span>
+                <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-[#0ea5e9] inline-block"></i>Q4_K_M</span>
+                <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-[#14b8a6] inline-block"></i>Q5_K</span>
+                <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-[#69e9c8] inline-block"></i>Q6_K</span>
+                <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-[#e05a36] inline-block"></i>Q8_0</span>
+              </div>
+              <span id="tier-mix" class="text-sky-400">Attn: Q6_K · FFN: Q4_K_M</span>
+            </div>
+          </div>
+
+          <!-- Plinth Local Inference Interactive Terminal -->
+          <div class="cyber-card flex flex-col overflow-hidden" style="background: rgba(7, 10, 17, 0.92); color: #e2e8f0;">
+            <div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+                <span class="mono text-xs text-slate-400 ml-2">plinth-cli — 127.0.0.1:17870/v1</span>
+              </div>
+              <span class="mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">LOCAL READY</span>
+            </div>
+
+            <!-- Quick Command Chips -->
+            <div class="px-4 py-2.5 border-b border-slate-800/80 flex flex-wrap gap-1.5">
+              <button type="button" data-terminal-cmd="plinth doctor" class="mono text-[11px] px-2.5 py-1 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700 transition-colors">plinth doctor</button>
+              <button type="button" data-terminal-cmd="plinth engines" class="mono text-[11px] px-2.5 py-1 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700 transition-colors">plinth engines</button>
+              <button type="button" data-terminal-cmd="plinth fit 10.5G" class="mono text-[11px] px-2.5 py-1 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700 transition-colors">plinth fit 10.5G</button>
+              <button type="button" data-terminal-cmd="curl /v1/models" class="mono text-[11px] px-2.5 py-1 rounded-md bg-slate-800/90 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-slate-700 transition-colors">curl /v1/models</button>
+            </div>
+
+            <!-- Terminal Output -->
+            <div id="terminal-output" class="terminal-scan p-4 mono text-xs leading-relaxed h-60 overflow-y-auto space-y-1.5 text-slate-300">
+              <div class="text-sky-400">Plinth v0.1 · <span class="text-emerald-300">127.0.0.1:17870/v1</span></div>
+              <div class="text-slate-500">$ plinth status</div>
+              <div><span class="text-emerald-400">[OK]</span> Endpoint bound: <span class="text-sky-300">http://127.0.0.1:17870/v1</span></div>
+              <div><span class="text-emerald-400">[OK]</span> Engines ready: llama.cpp · Strata · PolyStrata · Basalt</div>
+            </div>
+
+            <!-- Terminal Input -->
+            <form id="terminal-form" class="px-4 py-2.5 border-t border-slate-800 flex items-center gap-2 bg-slate-950/70">
+              <span class="mono text-xs text-emerald-400 font-bold">$</span>
+              <input id="terminal-input" type="text" autocomplete="off" placeholder="输入命令 (help / plinth doctor / clear)..." class="w-full bg-transparent border-none outline-none mono text-xs text-slate-100 placeholder:text-slate-600">
+              <button type="submit" class="mono text-[11px] px-2.5 py-1 rounded bg-sky-500/20 text-sky-300 hover:bg-sky-500/30 transition-colors">RUN</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODELS LEADERBOARD SECTION -->
+    <section id="models" class="py-14 sm:py-20 reveal">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <p class="mono text-xs tracking-widest uppercase text-sky-400 mb-1.5">// 03 · MODELS</p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="modelsHeading">模型</h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="relative">
+              <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2" style="color: var(--text-muted);"></i>
+              <input id="model-search" type="text" placeholder="筛选模型..." class="pl-8 pr-3 py-1.5 rounded-lg text-xs mono outline-none transition-colors" style="background: var(--bg-card); border: 1px solid var(--border); color: var(--text-primary);">
+            </div>
+            <div class="inline-flex rounded-lg p-0.5 text-xs mono" style="background: var(--bg-card); border: 1px solid var(--border);">
+              <button id="sort-downloads" type="button" class="px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-400 font-semibold" data-i18n="sortDownloads">按下载</button>
+              <button id="sort-likes" type="button" class="px-2.5 py-1 rounded-md" style="color: var(--text-secondary);" data-i18n="sortLikes">按 Likes</button>
+            </div>
+            <a href="https://huggingface.co/SC117" target="_blank" rel="noopener" class="mono text-xs font-semibold text-sky-400 hover:underline px-2">Hugging Face ↗</a>
+          </div>
+        </div>
+
+        <div class="cyber-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b text-xs mono uppercase tracking-wider" style="border-color: var(--border); color: var(--text-muted);">
+                  <th class="py-3.5 px-5" data-i18n="colModel">模型</th>
+                  <th class="py-3.5 px-5 text-right" data-i18n="colDownloads">下载</th>
+                  <th class="py-3.5 px-5 text-right">Likes</th>
+                  <th class="py-3.5 px-5 text-right" data-i18n="colAction">操作</th>
+                </tr>
+              </thead>
+              <tbody id="models-tbody" class="divide-y" style="border-color: var(--border);">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-14 sm:py-20 reveal">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="cyber-card p-7 sm:p-10 relative overflow-hidden">
+          <div class="max-w-3xl relative z-10">
+            <p class="mono text-xs tracking-widest uppercase text-sky-400 mb-2">// 04 · ABOUT</p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-4" data-i18n="aboutHeading">关于</h2>
+            <p class="text-base leading-relaxed mb-6" style="color: var(--text-secondary);" data-i18n="aboutProse">
+              SC117 是一个小规模的开源项目集合：量化与消融实验、公开评测数据、Windows 推理工具。模型与代码都开源，每个数字的口径和限制写在各自仓库里。
+            </p>
+            <div class="flex flex-wrap gap-2.5 text-xs mono">
+              <button type="button" data-copy="contact@sc117.org" class="btn-ghost-cyber px-3.5 py-2 rounded-lg inline-flex items-center gap-2">
+                <i data-lucide="mail" class="w-3.5 h-3.5 text-sky-400"></i>
+                <span>contact@sc117.org</span>
+              </button>
+              <button type="button" data-copy="dev@sc117.org" class="btn-ghost-cyber px-3.5 py-2 rounded-lg inline-flex items-center gap-2">
+                <i data-lucide="code-2" class="w-3.5 h-3.5 text-emerald-400"></i>
+                <span>dev@sc117.org</span>
+              </button>
+              <a href="https://x.com/Scorp1o_117" target="_blank" rel="noopener" class="btn-ghost-cyber px-3.5 py-2 rounded-lg inline-flex items-center gap-2">
+                <span>X @Scorp1o_117 ↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 mt-8 border-t" style="background: #080a0f; border-color: rgba(255,255,255,0.08); color: #94a3b8;">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5 text-white font-bold tracking-wider text-sm">
+        <svg class="h-5 w-auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 720" aria-hidden="true">
+          <g fill="none" stroke="#ffffff" stroke-width="90" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 221.3899 373.1384 L 74.0642 600"/>
+            <path d="M 435.3836 323.6707 L 255.9332 600"/>
+          </g>
+          <path fill="#ffffff" d="M 195.1351 268.8438 L 610.2628 172.8811 A 25 25 0 0 1 636.8602 210.8547 L 400.0636 575.4913 A 45 45 0 0 0 475.5440 624.5087 L 824.2716 87.5126 A 32 32 0 0 0 790.2269 38.9064 L 174.8649 181.1562 A 45 45 0 0 0 195.1351 268.8438 Z"/>
+        </svg>
+        <span>SC117</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs mono">
+        <a href="https://github.com/Scorp1o117" target="_blank" rel="noopener" class="hover:text-white transition-colors">GitHub</a>
+        <a href="https://huggingface.co/SC117" target="_blank" rel="noopener" class="hover:text-white transition-colors">Hugging Face</a>
+        <a href="mailto:contact@sc117.org" class="hover:text-white transition-colors">contact@sc117.org</a>
+        <a href="mailto:dev@sc117.org" class="hover:text-white transition-colors">dev@sc117.org</a>
+        <a href="https://x.com/Scorp1o_117" target="_blank" rel="noopener" class="hover:text-white transition-colors">X @Scorp1o_117</a>
+        <span class="text-slate-500" data-i18n="footerLicense">模型 Apache-2.0 · 站点 MIT</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- COMMAND PALETTE MODAL (⌘K) -->
+  <div id="cmd-modal" class="cmd-backdrop fixed inset-0 z-50 hidden items-start justify-center pt-20 px-4">
+    <div class="w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl border" style="background: #0d1320; border-color: rgba(51, 190, 246, 0.35); color: #f1f5f9;">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-slate-800">
+        <i data-lucide="search" class="w-4 h-4 text-sky-400"></i>
+        <input id="cmd-input" type="text" placeholder="输入命令、跳转板块或切换效果..." class="w-full bg-transparent outline-none text-sm text-white placeholder:text-slate-500">
+        <kbd class="mono text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">ESC</kbd>
+      </div>
+      <div id="cmd-list" class="p-2 max-h-72 overflow-y-auto space-y-1 text-sm">
+        <!-- Populated dynamically -->
+      </div>
     </div>
   </div>
-</header>
 
-<main>
-  <section class="hero">
-    <div class="shell">
-      <p class="eyebrow">OPEN MODELS · LOCAL INFERENCE · QUANTIZATION</p>
-      <h1>Local models,<br>on solid ground<em>.</em></h1>
-      <p class="lede">SC117 does three things: quantize open weights until they run, put the running models through real benchmarks, and wrap all of it into something you double-click on Windows.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#projects">Projects</a>
-        <a class="btn btn-ghost" href="https://huggingface.co/SC117" rel="noopener">Model library ↗</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="slab" aria-label="Overview">
-    <div class="shell slab-inner">
-      <div class="slab-item">
-        <span class="slab-num">51</span>
-        <span class="slab-label">public models</span>
-      </div>
-      <div class="slab-item">
-        <span class="slab-num">6.10M</span>
-        <span class="slab-label">downloads</span>
-      </div>
-      <div class="slab-item">
-        <span class="slab-num">3,156</span>
-        <span class="slab-label">likes</span>
-      </div>
-      <div class="slab-item">
-        <span class="slab-num">2026-12</span>
-        <span class="slab-label">updated</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="stats" aria-label="Scale">
-    <div class="shell stats-inner">
-      <div class="stat">
-        <span class="stat-num">4</span>
-        <span class="stat-label">engine targets (llama.cpp / Strata / PolyStrata / Basalt)</span>
-      </div>
-      <div class="stat">
-        <span class="stat-num">14</span>
-        <span class="stat-label">FIT-GGUF size tiers (7–13.5 GiB)</span>
-      </div>
-      <div class="stat">
-        <span class="stat-num">0</span>
-        <span class="stat-label">third-party requests, fully static</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="projects">
-    <div class="shell">
-      <div class="section-head">
-        <h2>Projects</h2>
-      </div>
-      <div class="cards">
-        <article class="card">
-          <div class="card-top">
-            <h3>Plinth</h3>
-            <span class="chip">v0.1 · in development</span>
-          </div>
-          <p>One Windows app for local models: it checks your hardware, judges whether a model will run before downloading it, fetches the files, starts an engine, and gives every app one fixed address at <code>127.0.0.1:17870/v1</code>.</p>
-          <a class="card-link" href="https://plinth.sc117.org" rel="noopener">plinth.sc117.org</a>
-        </article>
-        <article class="card">
-          <div class="card-top">
-            <h3>BenchLocal-Results</h3>
-            <span class="chip">live</span>
-          </div>
-          <p>A traceable benchmark database: the same task set on fixed hardware, published scoring rules, one page per model, sources included.</p>
-          <a class="card-link" href="https://bench.sc117.org" rel="noopener">bench.sc117.org</a>
-        </article>
-        <article class="card">
-          <div class="card-top">
-            <h3>FIT-GGUF</h3>
-            <span class="chip">toolchain</span>
-          </div>
-          <p>Give it a target size and it mixes tensor precisions to produce a reproducible GGUF. Qwen3.8-27B shipped 14 tiers, 22/22 targets hit with zero byte error.</p>
-          <a class="card-link" href="https://github.com/Scorp1o117/FIT-GGUF" rel="noopener">github.com/Scorp1o117/FIT-GGUF</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="models">
-    <div class="shell">
-      <div class="section-head">
-        <h2>Models</h2>
-        <a class="head-link" href="https://huggingface.co/SC117" rel="noopener">Hugging Face ↗</a>
-      </div>
-      <table class="table">
-        <thead>
-          <tr>
-            <th scope="col">Model</th>
-            <th scope="col" class="num">Downloads</th>
-            <th scope="col" class="num">Likes</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Qwen3.8-Flash-Next-GSQ-RCO-abliterated</td>
-            <td class="num">3,619,092</td>
-            <td class="num">1,063</td>
-          </tr>
-          <tr>
-            <td>Qwen4-35B-A3B-abliterated · UD-GGUF</td>
-            <td class="num">1,578,002</td>
-            <td class="num">394</td>
-          </tr>
-          <tr>
-            <td>Swift-1.5-Qwen3.8-Flash-Next · GSQ-RCO</td>
-            <td class="num">261,344</td>
-            <td class="num">195</td>
-          </tr>
-          <tr>
-            <td>Qwen4-35B-A3B-abliterated · Strata</td>
-            <td class="num">255,666</td>
-            <td class="num">305</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="section" id="about">
-    <div class="shell">
-      <div class="section-head">
-        <h2>About</h2>
-      </div>
-      <p class="prose">SC117 is a small open-source effort: quantization and abliteration work, public benchmark data, and Windows inference tooling. Models and code are open, and the limits of every number are written down in the repositories.</p>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <div class="shell footer-inner">
-    <div class="footer-brand">
-      <img class="footer-mark" src="../assets/brand/117-white.svg" alt="SC117">
-      <span>SC117</span>
-    </div>
-    <div class="footer-links">
-      <a href="https://github.com/Scorp1o117" rel="noopener">GitHub</a>
-      <a href="https://huggingface.co/SC117" rel="noopener">Hugging Face</a>
-      <a href="mailto:contact@sc117.org">contact@sc117.org</a>
-      <a href="mailto:dev@sc117.org">dev@sc117.org</a>
-      <a href="https://x.com/Scorp1o_117" rel="noopener">X @Scorp1o_117</a>
-      <span class="footer-note">models Apache-2.0 · site MIT</span>
-    </div>
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 px-4 py-2.5 rounded-xl mono text-xs font-semibold shadow-xl border border-sky-400/40 bg-slate-900/95 text-sky-200 flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-msg">Copied!</span>
   </div>
-</footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // 1. STATE & GROUNDED DATA
+      // ==========================================
+      const MODELS_DATA = [
+        {
+          id: 'SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated',
+          name: 'Qwen3.8-Flash-Next-GSQ-RCO-abliterated',
+          tag: 'GSQ-RCO',
+          downloads: 3619092,
+          likes: 1063
+        },
+        {
+          id: 'SC117/Qwen4-35B-A3B-abliterated-UD-GGUF',
+          name: 'Qwen4-35B-A3B-abliterated · UD-GGUF',
+          tag: 'UD-GGUF',
+          downloads: 1578002,
+          likes: 394
+        },
+        {
+          id: 'SC117/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO',
+          name: 'Swift-1.5-Qwen3.8-Flash-Next · GSQ-RCO',
+          tag: 'GSQ-RCO',
+          downloads: 261344,
+          likes: 195
+        },
+        {
+          id: 'SC117/Qwen4-35B-A3B-abliterated-Strata',
+          name: 'Qwen4-35B-A3B-abliterated · Strata',
+          tag: 'Strata',
+          downloads: 255666,
+          likes: 305
+        }
+      ];
+
+      const I18N = {
+        zh: {
+          title: 'SC117 — 本地模型、量化与推理工具',
+          navProjects: '项目',
+          navLab: '实验室',
+          navModels: '模型',
+          navAbout: '关于',
+          hero1: '把本地模型的',
+          hero2: '地基打好',
+          heroLede: 'SC117 做三件事：把开源权重量化到能跑，把跑起来的模型摆进真实评测，把这一切做成 Windows 上双击就能用的东西。',
+          ctaProjects: '看项目',
+          ctaModels: '模型库 ↗',
+          ctaLab: '量化模拟',
+          hud3d: '场形态',
+          slabModels: '公开模型',
+          slabDownloads: '下载',
+          slabUpdated: '数据更新',
+          stat1Title: '推理引擎适配',
+          stat2Title: 'FIT-GGUF 体积档位',
+          stat3Title: '第三方请求 · 全站静态',
+          stat3Desc: '纯静态部署 · 零追踪',
+          projectsHeading: '项目',
+          plinthChip: 'v0.1 · 开发中',
+          plinthDesc: 'Windows 本地大模型一站式推理：先体检硬件，再判断模型能不能跑，然后下载、起引擎，最后给你一个固定的 <code class="mono px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 text-xs">127.0.0.1:17870/v1</code>。',
+          tryInTerm: '终端查看 →',
+          benchChip: '在线',
+          benchDesc: '可追溯的本地模型评测数据库：固定硬件上跑同一套题，评分口径公开，每个模型一页，能查来源。',
+          fitChip: '工具链',
+          fitDesc: '给一个目标体积，做 tensor 级混合精度，产出可复现的 GGUF。Qwen3.8-27B 首发 14 档，22/22 目标零字节误差。',
+          tryInLab: '交互模拟 →',
+          labHeading: '实验室',
+          fitSimTitle: 'FIT-GGUF 混合精度张量分配',
+          targetSize: '目标体积档位',
+          modelsHeading: '模型',
+          sortDownloads: '按下载',
+          sortLikes: '按 Likes',
+          colModel: '模型',
+          colDownloads: '下载',
+          colAction: '操作',
+          aboutHeading: '关于',
+          aboutProse: 'SC117 是一个小规模的开源项目集合：量化与消融实验、公开评测数据、Windows 推理工具。模型与代码都开源，每个数字的口径和限制写在各自仓库里。',
+          footerLicense: '模型 Apache-2.0 · 站点 MIT',
+          searchPlaceholder: '筛选模型...',
+          copyId: '复制 ID',
+          copied: '已复制到剪贴板：'
+        },
+        en: {
+          title: 'SC117 — open models, quantization, local inference',
+          navProjects: 'Projects',
+          navLab: 'Lab',
+          navModels: 'Models',
+          navAbout: 'About',
+          hero1: 'Local models,',
+          hero2: 'on solid ground',
+          heroLede: 'SC117 does three things: quantize open weights until they run, put the running models through real benchmarks, and wrap all of it into something you double-click on Windows.',
+          ctaProjects: 'Projects',
+          ctaModels: 'Model library ↗',
+          ctaLab: 'FIT-GGUF Lab',
+          hud3d: 'Field',
+          slabModels: 'public models',
+          slabDownloads: 'downloads',
+          slabUpdated: 'updated',
+          stat1Title: 'Engine targets',
+          stat2Title: 'FIT-GGUF size tiers',
+          stat3Title: 'Third-party requests',
+          stat3Desc: 'Fully static · Zero tracking',
+          projectsHeading: 'Projects',
+          plinthChip: 'v0.1 · in development',
+          plinthDesc: 'One Windows app for local models: it checks your hardware, judges whether a model will run before downloading it, fetches the files, starts an engine, and gives every app one fixed address at <code class="mono px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 text-xs">127.0.0.1:17870/v1</code>.',
+          tryInTerm: 'Open Shell →',
+          benchChip: 'live',
+          benchDesc: 'A traceable benchmark database: the same task set on fixed hardware, published scoring rules, one page per model, sources included.',
+          fitChip: 'toolchain',
+          fitDesc: 'Give it a target size and it mixes tensor precisions to produce a reproducible GGUF. Qwen3.8-27B shipped 14 tiers, 22/22 targets hit with zero byte error.',
+          tryInLab: 'Simulate →',
+          labHeading: 'Lab',
+          fitSimTitle: 'FIT-GGUF Mixed-Precision Allocation',
+          targetSize: 'Target Size Tier',
+          modelsHeading: 'Models',
+          sortDownloads: 'Downloads',
+          sortLikes: 'Likes',
+          colModel: 'Model',
+          colDownloads: 'Downloads',
+          colAction: 'Action',
+          aboutHeading: 'About',
+          aboutProse: 'SC117 is a small open-source effort: quantization and abliteration work, public benchmark data, and Windows inference tooling. Models and code are open, and the limits of every number are written down in the repositories.',
+          footerLicense: 'models Apache-2.0 · site MIT',
+          searchPlaceholder: 'Filter models...',
+          copyId: 'Copy ID',
+          copied: 'Copied to clipboard: '
+        }
+      };
+
+      const state = {
+        lang: 'en',
+        theme: 'light',
+        sortBy: 'downloads',
+        search: '',
+        topology: 'wave',
+        motionPaused: false,
+        sfxEnabled: false,
+        tierIndex: 7 // 10.5 GiB
+      };
+
+      // ==========================================
+      // 2. WEB AUDIO MICRO-SFX SYNTHESIZER
+      // ==========================================
+      let audioCtx = null;
+      function playBlip(freq = 640, duration = 0.045, type = 'sine') {
+        if (!state.sfxEnabled) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.35, audioCtx.currentTime + duration);
+          gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {}
+      }
+
+      // ==========================================
+      // 3. TOAST & CLIPBOARD HELPER
+      // ==========================================
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        const txt = document.getElementById('toast-msg');
+        if (!el || !txt) return;
+        txt.textContent = msg;
+        el.classList.remove('opacity-0', 'translate-y-3');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-3');
+          el.classList.remove('opacity-100', 'translate-y-0');
+        }, 2400);
+      }
+
+      function copyText(text) {
+        playBlip(760, 0.05, 'triangle');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast(I18N[state.lang].copied + text);
+          }).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        showToast(I18N[state.lang].copied + text);
+      }
+
+      // ==========================================
+      // 4. TEXT SCRAMBLE DECODE EFFECT
+      // ==========================================
+      const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789·/#$%';
+      function scrambleText(el, finalText) {
+        if (!el) return;
+        let frame = 0;
+        const totalFrames = 22;
+        clearInterval(el._scrambleTimer);
+        el._scrambleTimer = setInterval(() => {
+          let out = '';
+          for (let i = 0; i < finalText.length; i++) {
+            const ch = finalText[i];
+            if (ch === ' ' || ch === '·') {
+              out += ch;
+            } else if (i < (frame / totalFrames) * finalText.length) {
+              out += ch;
+            } else {
+              out += CHARS[Math.floor(Math.random() * CHARS.length)];
+            }
+          }
+          el.textContent = out;
+          frame++;
+          if (frame > totalFrames) {
+            clearInterval(el._scrambleTimer);
+            el.textContent = finalText;
+          }
+        }, 28);
+      }
+
+      // ==========================================
+      // 5. THREE.JS 3D INTERACTIVE TENSOR FIELD
+      // ==========================================
+      let webglController = { setTopology: () => {}, setTheme: () => {} };
+
+      function initThreeBackground() {
+        const canvas = document.getElementById('webgl-canvas');
+        if (!canvas || typeof THREE === 'undefined') return;
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+        } catch (e) {
+          return;
+        }
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 0.6, 11.5);
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const COUNT = 860;
+        const positions = new Float32Array(COUNT * 3);
+        const colors = new Float32Array(COUNT * 3);
+
+        const targetLattice = new Float32Array(COUNT * 3);
+        const targetTorus = new Float32Array(COUNT * 3);
+        const targetWave = new Float32Array(COUNT * 3);
+
+        const cBlue = new THREE.Color('#2259cf');
+        const cCyan = new THREE.Color('#33bef6');
+        const cMint = new THREE.Color('#69e9c8');
+        const cOxide = new THREE.Color('#e05a36');
+
+        // Build 3 distinct 3D mathematical topologies
+        let idx = 0;
+        const gridN = 9;
+        for (let i = 0; i < COUNT; i++) {
+          const t = i / COUNT;
+          // 1) Lattice (3D Tensor Cube shifted slightly right for hero balance)
+          const gx = (i % gridN) - (gridN - 1) / 2;
+          const gy = (Math.floor(i / gridN) % gridN) - (gridN - 1) / 2;
+          const gz = (Math.floor(i / (gridN * gridN)) % 11) - 5;
+          targetLattice[idx] = gx * 0.85 + 2.4;
+          targetLattice[idx + 1] = gy * 0.72;
+          targetLattice[idx + 2] = gz * 0.65;
+
+          // 2) Torus Knot
+          const u = t * Math.PI * 2 * 3;
+          const p = 2, q = 3;
+          const r = 2.6 + Math.cos(q * u) * 1.1;
+          targetTorus[idx] = r * Math.cos(p * u) + 2.2;
+          targetTorus[idx + 1] = r * Math.sin(p * u);
+          targetTorus[idx + 2] = Math.sin(q * u) * 1.8;
+
+          // 3) Attention Wave Field
+          const col = (i % 30) - 14.5;
+          const row = Math.floor(i / 30) - 14;
+          targetWave[idx] = col * 0.45 + 1.4;
+          targetWave[idx + 1] = Math.sin(col * 0.4) * Math.cos(row * 0.4) * 1.4 - 0.5;
+          targetWave[idx + 2] = row * 0.42;
+
+          // Initial positions = wave
+          positions[idx] = targetWave[idx];
+          positions[idx + 1] = targetWave[idx + 1];
+          positions[idx + 2] = targetWave[idx + 2];
+
+          // Brand gradient colors + occasional oxide attention node
+          const colPick = (i % 19 === 0) ? cOxide : cBlue.clone().lerp(cCyan, t).lerp(cMint, Math.max(0, t - 0.5) * 1.4);
+          colors[idx] = colPick.r;
+          colors[idx + 1] = colPick.g;
+          colors[idx + 2] = colPick.b;
+
+          idx += 3;
+        }
+
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+        const mat = new THREE.PointsMaterial({
+          size: 0.11,
+          vertexColors: true,
+          transparent: true,
+          opacity: state.theme === 'light' ? 0.76 : 0.88,
+          blending: state.theme === 'light' ? THREE.NormalBlending : THREE.AdditiveBlending,
+          depthWrite: false
+        });
+
+        const points = new THREE.Points(geo, mat);
+        scene.add(points);
+
+        // Subtle outer icosahedron wireframe shell
+        const wireGeo = new THREE.IcosahedronGeometry(3.4, 1);
+        const wireMat = new THREE.MeshBasicMaterial({
+          color: state.theme === 'light' ? 0x2259cf : 0x33bef6,
+          wireframe: true,
+          transparent: true,
+          opacity: state.theme === 'light' ? 0.12 : 0.08
+        });
+        const wireMesh = new THREE.Mesh(wireGeo, wireMat);
+        wireMesh.position.set(2.4, 0, 0);
+        scene.add(wireMesh);
+
+        let activeTarget = targetWave;
+        webglController.setTopology = (name) => {
+          if (name === 'torus') activeTarget = targetTorus;
+          else if (name === 'wave') activeTarget = targetWave;
+          else activeTarget = targetLattice;
+        };
+        webglController.setTheme = (theme) => {
+          mat.blending = theme === 'light' ? THREE.NormalBlending : THREE.AdditiveBlending;
+          mat.opacity = theme === 'light' ? 0.76 : 0.88;
+          mat.needsUpdate = true;
+          wireMat.color.setHex(theme === 'light' ? 0x2259cf : 0x33bef6);
+          wireMat.opacity = theme === 'light' ? 0.12 : 0.08;
+        };
+
+        let mouseX = 0, mouseY = 0;
+        window.addEventListener('mousemove', (e) => {
+          mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+          mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+        }, { passive: true });
+
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        const clock = new THREE.Clock();
+        let rafId = null;
+
+        function animate() {
+          rafId = requestAnimationFrame(animate);
+          if (state.motionPaused) return;
+
+          const elapsed = clock.getElapsedTime();
+          const posAttr = geo.attributes.position;
+          const arr = posAttr.array;
+
+          for (let i = 0; i < arr.length; i += 3) {
+            const waveOffset = state.topology === 'wave' ? Math.sin(elapsed * 1.4 + arr[i] * 0.6) * 0.16 : 0;
+            arr[i] += (activeTarget[i] - arr[i]) * 0.055;
+            arr[i + 1] += ((activeTarget[i + 1] + waveOffset) - arr[i + 1]) * 0.055;
+            arr[i + 2] += (activeTarget[i + 2] - arr[i + 2]) * 0.055;
+          }
+          posAttr.needsUpdate = true;
+
+          const scrollRatio = window.scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight);
+          points.rotation.y += (mouseX * 0.45 + elapsed * 0.08 - points.rotation.y) * 0.04;
+          points.rotation.x += (mouseY * 0.28 + scrollRatio * 0.8 - points.rotation.x) * 0.04;
+          wireMesh.rotation.y = -elapsed * 0.07;
+          wireMesh.rotation.x = elapsed * 0.04;
+
+          renderer.render(scene, camera);
+        }
+
+        if (rafId) cancelAnimationFrame(rafId);
+        animate();
+      }
+
+      // ==========================================
+      // 6. FIT-GGUF MIXED-PRECISION TENSOR CANVAS
+      // ==========================================
+      const TIER_GIBS = [7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0, 10.5, 11.0, 11.5, 12.0, 12.5, 13.0, 13.5];
+      const PREC_META = [
+        { name: 'Q2_K', color: '#1e40af', bits: 2.5 },
+        { name: 'Q3_K', color: '#2563eb', bits: 3.1 },
+        { name: 'Q4_K_M', color: '#0ea5e9', bits: 4.1 },
+        { name: 'Q5_K', color: '#14b8a6', bits: 5.1 },
+        { name: 'Q6_K', color: '#69e9c8', bits: 6.2 },
+        { name: 'Q8_0', color: '#e05a36', bits: 8.0 }
+      ];
+
+      let hoveredLayer = -1;
+      const layerBlocks = new Array(64).fill(0).map((_, i) => ({
+        currentLevel: 2,
+        targetLevel: 2,
+        sensitivity: (i < 4 || i > 59) ? 1.0 : (i % 7 === 0 ? 0.82 : 0.35 + ((Math.sin(i * 1.7) + 1) * 0.22))
+      }));
+
+      function updateFitTier(idx) {
+        state.tierIndex = idx;
+        const gib = TIER_GIBS[idx];
+        const ratio = idx / (TIER_GIBS.length - 1); // 0..1
+        const bpw = (2.15 + ratio * 1.98).toFixed(2);
+
+        const gibEl = document.getElementById('tier-gib');
+        const bpwEl = document.getElementById('tier-bpw');
+        const mixEl = document.getElementById('tier-mix');
+        if (gibEl) gibEl.textContent = gib.toFixed(1);
+        if (bpwEl) bpwEl.textContent = bpw;
+
+        let attnPrec = ratio < 0.3 ? 'Q4_K_M' : ratio < 0.7 ? 'Q6_K' : 'Q8_0';
+        let ffnPrec = ratio < 0.25 ? 'Q2_K' : ratio < 0.55 ? 'Q3_K' : ratio < 0.85 ? 'Q4_K_M' : 'Q5_K';
+        if (mixEl) mixEl.textContent = `Attn: ${attnPrec} · FFN: ${ffnPrec}`;
+
+        layerBlocks.forEach((blk, i) => {
+          const score = ratio * 3.8 + blk.sensitivity * 2.1;
+          blk.targetLevel = Math.min(5, Math.max(0, Math.round(score - 0.5)));
+        });
+      }
+
+      function initTensorCanvas() {
+        const canvas = document.getElementById('tensor-canvas');
+        const tooltip = document.getElementById('tensor-tooltip');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+
+        function resize() {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.max(200, Math.floor(rect.width * dpr));
+          canvas.height = Math.max(160, Math.floor(rect.height * dpr));
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        canvas.addEventListener('mousemove', (e) => {
+          const rect = canvas.getBoundingClientRect();
+          const mx = e.clientX - rect.left;
+          const my = e.clientY - rect.top;
+          const cols = 16, rows = 4;
+          const padX = 14, padTop = 38, padBot = 14;
+          const cellW = (rect.width - padX * 2) / cols;
+          const cellH = (rect.height - padTop - padBot) / rows;
+          const c = Math.floor((mx - padX) / cellW);
+          const r = Math.floor((my - padTop) / cellH);
+          if (c >= 0 && c < cols && r >= 0 && r < rows) {
+            hoveredLayer = r * cols + c;
+            const blk = layerBlocks[hoveredLayer];
+            const prec = PREC_META[blk.targetLevel];
+            const role = (hoveredLayer < 4 || hoveredLayer > 59) ? 'Embed/Head' : (hoveredLayer % 2 === 0 ? 'Attn.QKV' : 'FFN.SwiGLU');
+            if (tooltip) tooltip.textContent = `Layer ${String(hoveredLayer).padStart(2, '0')} [${role}] → ${prec.name} (${prec.bits} bpw)`;
+          } else {
+            hoveredLayer = -1;
+          }
+        });
+
+        canvas.addEventListener('mouseleave', () => {
+          hoveredLayer = -1;
+          if (tooltip) tooltip.textContent = 'Layer 00–63 · Qwen3.8-27B';
+        });
+
+        let t = 0;
+        function render() {
+          requestAnimationFrame(render);
+          const rect = canvas.parentElement.getBoundingClientRect();
+          const w = rect.width;
+          const h = rect.height;
+          ctx.clearRect(0, 0, w, h);
+
+          t += 0.03;
+          const cols = 16, rows = 4;
+          const padX = 14, padTop = 38, padBot = 14, gap = 5;
+          const cellW = (w - padX * 2 - gap * (cols - 1)) / cols;
+          const cellH = (h - padTop - padBot - gap * (rows - 1)) / rows;
+
+          for (let i = 0; i < 64; i++) {
+            const blk = layerBlocks[i];
+            blk.currentLevel += (blk.targetLevel - blk.currentLevel) * 0.14;
+            const c = i % cols;
+            const r = Math.floor(i / cols);
+            const x = padX + c * (cellW + gap);
+            const y = padTop + r * (cellH + gap);
+
+            const lvlIdx = Math.min(5, Math.max(0, Math.round(blk.currentLevel)));
+            const prec = PREC_META[lvlIdx];
+            const pulse = state.motionPaused ? 1 : (0.88 + 0.12 * Math.sin(t + i * 0.35));
+
+            ctx.fillStyle = prec.color;
+            ctx.globalAlpha = hoveredLayer === i ? 1 : 0.78 * pulse;
+
+            const fillH = Math.max(6, cellH * (0.35 + (blk.currentLevel / 5) * 0.65));
+            const fy = y + (cellH - fillH);
+
+            // Background slot
+            ctx.fillStyle = 'rgba(148, 163, 184, 0.08)';
+            ctx.fillRect(x, y, cellW, cellH);
+
+            // Precision bar
+            ctx.fillStyle = prec.color;
+            ctx.fillRect(x, fy, cellW, fillH);
+
+            if (hoveredLayer === i) {
+              ctx.strokeStyle = '#ffffff';
+              ctx.lineWidth = 1.5;
+              ctx.strokeRect(x - 1, y - 1, cellW + 2, cellH + 2);
+            }
+          }
+          ctx.globalAlpha = 1;
+        }
+        render();
+      }
+
+      // ==========================================
+      // 7. PLINTH INTERACTIVE TERMINAL
+      // ==========================================
+      const TERM_COMMANDS = {
+        'help': [
+          '<span class="text-sky-400">Available commands:</span>',
+          '  <span class="text-emerald-300">plinth doctor</span>     — Hardware & VRAM pre-flight check',
+          '  <span class="text-emerald-300">plinth engines</span>    — List 4 supported local inference backends',
+          '  <span class="text-emerald-300">plinth fit 10.5G</span>  — Preview FIT-GGUF byte-exact allocation',
+          '  <span class="text-emerald-300">curl /v1/models</span>   — Query local OpenAI-compatible endpoint',
+          '  <span class="text-emerald-300">clear</span>             — Clear shell output'
+        ],
+        'plinth doctor': [
+          '<span class="text-sky-400">[Plinth v0.1]</span> Running Windows local hardware diagnostics...',
+          '<span class="text-emerald-400">✓</span> GPU: CUDA / Vulkan compute pipeline detected',
+          '<span class="text-emerald-400">✓</span> Memory Guard: Fit-before-download estimator active',
+          '<span class="text-emerald-400">✓</span> Fixed API: <span class="text-sky-300">http://127.0.0.1:17870/v1</span> (OpenAI compatible)',
+          '<span class="text-emerald-300">Result:</span> Ready for zero-config double-click launch.'
+        ],
+        'plinth engines': [
+          '<span class="text-sky-400">[Engine Targets — 4 Adapters]</span>',
+          '  1. <span class="text-white">llama.cpp</span>   — GGUF / UD-GGUF universal backend',
+          '  2. <span class="text-white">Strata</span>      — Structured quantized runtime',
+          '  3. <span class="text-white">PolyStrata</span>  — Multi-layer mixed precision engine',
+          '  4. <span class="text-white">Basalt</span>      — Lightweight local inference core'
+        ],
+        'plinth fit 10.5g': [
+          '<span class="text-sky-400">[FIT-GGUF Solver]</span> Target: 10.5 GiB (Qwen3.8-27B · Tier 08/14)',
+          '  • Attention tensors → <span class="text-emerald-300">Q6_K</span>',
+          '  • FFN / MLP tensors → <span class="text-sky-300">Q4_K_M / Q3_K</span>',
+          '  • Byte budget delta → <span class="text-emerald-400 font-bold">0 B error (22/22 targets exact)</span>'
+        ],
+        'curl /v1/models': [
+          '<span class="text-slate-400">GET http://127.0.0.1:17870/v1/models → 200 OK (4ms)</span>',
+          '<span class="text-emerald-300">{"object":"list","data":[</span>',
+          '  {"id":"Qwen3.8-Flash-Next-GSQ-RCO-abliterated","owned_by":"SC117"},',
+          '  {"id":"Qwen4-35B-A3B-abliterated-UD-GGUF","owned_by":"SC117"}',
+          '<span class="text-emerald-300">]}</span>'
+        ]
+      };
+
+      function runTerminalCommand(rawCmd) {
+        const out = document.getElementById('terminal-output');
+        if (!out) return;
+        const cmd = rawCmd.trim();
+        if (!cmd) return;
+        playBlip(540, 0.04, 'square');
+
+        if (cmd.toLowerCase() === 'clear') {
+          out.innerHTML = '<div class="text-slate-500">Terminal cleared. Type <span class="text-emerald-300">help</span> for commands.</div>';
+          return;
+        }
+
+        const promptLine = document.createElement('div');
+        promptLine.className = 'text-slate-400 pt-1';
+        promptLine.textContent = '$ ' + cmd;
+        out.appendChild(promptLine);
+
+        const key = cmd.toLowerCase();
+        const lines = TERM_COMMANDS[key] || [
+          `<span class="text-amber-400">Command not found:</span> ${cmd.replace(/</g, '&lt;')} — try <span class="text-emerald-300">help</span>`
+        ];
+
+        lines.forEach((html, idx) => {
+          setTimeout(() => {
+            const div = document.createElement('div');
+            div.innerHTML = html;
+            out.appendChild(div);
+            out.scrollTop = out.scrollHeight;
+          }, idx * 70);
+        });
+      }
+
+      // ==========================================
+      // 8. MODELS TABLE RENDERING
+      // ==========================================
+      function renderModels() {
+        const tbody = document.getElementById('models-tbody');
+        if (!tbody) return;
+        const q = state.search.trim().toLowerCase();
+        const list = MODELS_DATA
+          .filter(m => !q || m.name.toLowerCase().includes(q) || m.tag.toLowerCase().includes(q))
+          .sort((a, b) => b[state.sortBy] - a[state.sortBy]);
+
+        const maxVal = Math.max(1, ...MODELS_DATA.map(m => m[state.sortBy]));
+
+        if (list.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-xs mono" style="color: var(--text-muted);">No matching models</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = list.map(m => {
+          const pct = Math.round((m[state.sortBy] / maxVal) * 100);
+          return `
+            <tr class="group hover:bg-sky-500/5 transition-colors">
+              <td class="py-4 px-5">
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-semibold text-sm group-hover:text-sky-400 transition-colors">${m.name}</span>
+                    <span class="mono text-[10px] px-2 py-0.5 rounded bg-sky-500/15 text-sky-400 border border-sky-400/25">${m.tag}</span>
+                  </div>
+                  <div class="w-full max-w-xs h-1.5 rounded-full overflow-hidden" style="background: var(--border);">
+                    <div class="h-full rounded-full transition-all duration-500" style="width:${pct}%; background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan), var(--accent-mint));"></div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-4 px-5 text-right mono text-sm font-semibold">${m.downloads.toLocaleString()}</td>
+              <td class="py-4 px-5 text-right mono text-sm text-emerald-400 font-semibold">${m.likes.toLocaleString()}</td>
+              <td class="py-4 px-5 text-right">
+                <button type="button" data-copy="${m.id}" class="mono text-[11px] px-2.5 py-1 rounded-lg btn-ghost-cyber hover:text-sky-400">
+                  ${I18N[state.lang].copyId}
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // ==========================================
+      // 9. I18N & THEME SWITCHING
+      // ==========================================
+      function applyLanguage(lang) {
+        state.lang = lang;
+        const dict = I18N[lang];
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        document.title = dict.title;
+
+        const h1 = document.getElementById('hero-line-1');
+        const h2 = document.getElementById('hero-line-2');
+        const lede = document.getElementById('hero-lede');
+        if (h1) h1.textContent = dict.hero1;
+        if (h2) h2.textContent = dict.hero2;
+        if (lede) lede.textContent = dict.heroLede;
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) {
+            if (key === 'plinthDesc') el.innerHTML = dict[key];
+            else el.textContent = dict[key];
+          }
+        });
+
+        const searchEl = document.getElementById('model-search');
+        if (searchEl) searchEl.placeholder = dict.searchPlaceholder;
+
+        const zhBtn = document.getElementById('lang-zh');
+        const enBtn = document.getElementById('lang-en');
+        if (zhBtn && enBtn) {
+          if (lang === 'zh') {
+            zhBtn.className = 'px-2 py-1 rounded-md transition-all bg-sky-500 text-white';
+            enBtn.className = 'px-2 py-1 rounded-md transition-all text-slate-400';
+          } else {
+            enBtn.className = 'px-2 py-1 rounded-md transition-all bg-sky-500 text-white';
+            zhBtn.className = 'px-2 py-1 rounded-md transition-all text-slate-400';
+          }
+        }
+        renderModels();
+      }
+
+      function applyTheme(theme) {
+        state.theme = theme;
+        document.documentElement.setAttribute('data-theme', theme);
+        webglController.setTheme(theme);
+        const icon = document.getElementById('theme-icon');
+        if (icon) {
+          icon.setAttribute('data-lucide', theme === 'dark' ? 'sun' : 'moon');
+          if (window.lucide) lucide.createIcons();
+        }
+        try { localStorage.setItem('sc117_theme_v2', theme); } catch (e) {}
+      }
+
+      // ==========================================
+      // 10. COMMAND PALETTE (⌘K)
+      // ==========================================
+      const CMD_ITEMS = [
+        { label: '跳转至：项目 (Projects)', keys: 'projects plinth bench fit', run: () => location.hash = '#projects' },
+        { label: '跳转至：实验室 (Lab)', keys: 'lab simulator terminal', run: () => location.hash = '#lab' },
+        { label: '跳转至：模型 (Models)', keys: 'models qwen huggingface', run: () => location.hash = '#models' },
+        { label: '切换 3D 拓扑：LATTICE / TORUS / WAVE', keys: '3d webgl topology', run: () => {
+          const order = ['lattice', 'torus', 'wave'];
+          const next = order[(order.indexOf(state.topology) + 1) % order.length];
+          setTopology(next);
+          showToast('3D Topology → ' + next.toUpperCase());
+        }},
+        { label: '切换配色：Obsidian Cyber / Basalt Light', keys: 'theme dark light', run: () => applyTheme(state.theme === 'dark' ? 'light' : 'dark') },
+        { label: '切换语言：中文 / English', keys: 'lang language zh en', run: () => applyLanguage(state.lang === 'zh' ? 'en' : 'zh') },
+        { label: '复制联系邮箱：contact@sc117.org', keys: 'email mail contact', run: () => copyText('contact@sc117.org') }
+      ];
+
+      function renderCmdList(filter = '') {
+        const list = document.getElementById('cmd-list');
+        if (!list) return;
+        const q = filter.trim().toLowerCase();
+        const matched = CMD_ITEMS.filter(item => !q || item.label.toLowerCase().includes(q) || item.keys.includes(q));
+        list.innerHTML = matched.map((item, i) => `
+          <button type="button" data-cmd-idx="${CMD_ITEMS.indexOf(item)}" class="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-sky-500/20 flex items-center justify-between transition-colors">
+            <span>${item.label}</span>
+            <span class="mono text-[10px] text-slate-500">↵</span>
+          </button>
+        `).join('') || '<div class="px-3.5 py-4 text-xs mono text-slate-500">No matching commands</div>';
+      }
+
+      function toggleCmdModal(show) {
+        const modal = document.getElementById('cmd-modal');
+        const input = document.getElementById('cmd-input');
+        if (!modal) return;
+        if (show) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          renderCmdList('');
+          if (input) { input.value = ''; setTimeout(() => input.focus(), 20); }
+          playBlip(680, 0.04, 'sine');
+        } else {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      }
+
+      function setTopology(name) {
+        state.topology = name;
+        webglController.setTopology(name);
+        document.querySelectorAll('.topo-btn').forEach(btn => {
+          const active = btn.getAttribute('data-topo') === name;
+          if (active) {
+            btn.className = 'topo-btn px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-500 border border-sky-500/40 font-semibold transition-all';
+            btn.style.color = '';
+          } else {
+            btn.className = 'topo-btn px-2.5 py-1 rounded-lg border border-transparent hover:border-sky-500/30 transition-all';
+            btn.style.color = 'var(--text-secondary)';
+          }
+        });
+      }
+
+      // ==========================================
+      // 11. INTERACTIVE MICRO-EFFECTS & INIT
+      // ==========================================
+      function initMicroEffects() {
+        // Spotlight tracking
+        window.addEventListener('mousemove', (e) => {
+          document.documentElement.style.setProperty('--cx', e.clientX + 'px');
+          document.documentElement.style.setProperty('--cy', e.clientY + 'px');
+        }, { passive: true });
+
+        // Card spotlight + 3D tilt
+        document.querySelectorAll('.cyber-card').forEach(card => {
+          card.addEventListener('mousemove', (e) => {
+            const r = card.getBoundingClientRect();
+            const x = e.clientX - r.left;
+            const y = e.clientY - r.top;
+            card.style.setProperty('--mx', x + 'px');
+            card.style.setProperty('--my', y + 'px');
+            if (card.classList.contains('tilt-card') && !state.motionPaused) {
+              const rx = ((y / r.height) - 0.5) * -9;
+              const ry = ((x / r.width) - 0.5) * 9;
+              card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-2px)`;
+            }
+          });
+          card.addEventListener('mouseleave', () => {
+            if (card.classList.contains('tilt-card')) {
+              card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+            }
+          });
+        });
+
+        // Magnetic buttons
+        document.querySelectorAll('.magnetic').forEach(btn => {
+          btn.addEventListener('mousemove', (e) => {
+            if (state.motionPaused) return;
+            const r = btn.getBoundingClientRect();
+            const dx = (e.clientX - r.left - r.width / 2) * 0.16;
+            const dy = (e.clientY - r.top - r.height / 2) * 0.16;
+            btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+          });
+          btn.addEventListener('mouseleave', () => {
+            btn.style.transform = 'translate(0px, 0px)';
+          });
+        });
+
+        // Scroll progress bar
+        window.addEventListener('scroll', () => {
+          const bar = document.getElementById('scroll-bar');
+          if (!bar) return;
+          const pct = (window.scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight)) * 100;
+          bar.style.width = Math.min(100, Math.max(0, pct)) + '%';
+        }, { passive: true });
+
+        // Reveal & Count-Up observer
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('visible');
+            entry.target.querySelectorAll('.count-up').forEach(numEl => {
+              if (numEl.dataset.counted) return;
+              numEl.dataset.counted = '1';
+              const target = parseFloat(numEl.dataset.target);
+              const fmt = numEl.dataset.format;
+              const start = performance.now();
+              const dur = 1100;
+              function step(now) {
+                const p = Math.min(1, (now - start) / dur);
+                const ease = 1 - Math.pow(1 - p, 3);
+                const val = target * ease;
+                if (fmt === 'millions') numEl.textContent = val.toFixed(2) + 'M';
+                else if (fmt === 'comma') numEl.textContent = Math.round(val).toLocaleString();
+                else numEl.textContent = String(Math.round(val));
+                if (p < 1) requestAnimationFrame(step);
+              }
+              requestAnimationFrame(step);
+            });
+          });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+      }
+
+      function bindEvents() {
+        // Scramble eyebrow on init & hover
+        const eyebrow = document.getElementById('eyebrow-text');
+        if (eyebrow) {
+          scrambleText(eyebrow, eyebrow.dataset.scramble);
+          eyebrow.addEventListener('mouseenter', () => {
+            playBlip(820, 0.03, 'sine');
+            scrambleText(eyebrow, eyebrow.dataset.scramble);
+          });
+        }
+
+        // Language switch
+        document.getElementById('lang-zh')?.addEventListener('click', () => { playBlip(600); applyLanguage('zh'); });
+        document.getElementById('lang-en')?.addEventListener('click', () => { playBlip(660); applyLanguage('en'); });
+
+        // Theme switch
+        document.getElementById('theme-toggle')?.addEventListener('click', () => {
+          playBlip(520);
+          applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+        });
+
+        // SFX toggle
+        document.getElementById('sfx-toggle')?.addEventListener('click', () => {
+          state.sfxEnabled = !state.sfxEnabled;
+          const icon = document.getElementById('sfx-icon');
+          if (icon) {
+            icon.setAttribute('data-lucide', state.sfxEnabled ? 'volume-2' : 'volume-x');
+            if (window.lucide) lucide.createIcons();
+          }
+          if (state.sfxEnabled) playBlip(740, 0.06, 'triangle');
+          showToast(state.sfxEnabled ? 'Synth UI SFX: ON' : 'Synth UI SFX: OFF');
+        });
+
+        // 3D Topology buttons
+        document.querySelectorAll('.topo-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            playBlip(620);
+            setTopology(btn.getAttribute('data-topo'));
+          });
+        });
+
+        // Pause/Resume motion
+        document.getElementById('motion-toggle')?.addEventListener('click', () => {
+          state.motionPaused = !state.motionPaused;
+          const icon = document.getElementById('motion-icon');
+          const lbl = document.getElementById('motion-label');
+          if (icon) {
+            icon.setAttribute('data-lucide', state.motionPaused ? 'play' : 'pause');
+            if (window.lucide) lucide.createIcons();
+          }
+          if (lbl) lbl.textContent = state.motionPaused ? 'PAUSED' : '60 FPS';
+        });
+
+        // FIT-GGUF slider
+        document.getElementById('fit-slider')?.addEventListener('input', (e) => {
+          updateFitTier(parseInt(e.target.value, 10));
+          playBlip(440 + parseInt(e.target.value, 10) * 28, 0.025, 'sine');
+        });
+
+        // Terminal form & quick buttons
+        document.getElementById('terminal-form')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const inp = document.getElementById('terminal-input');
+          if (!inp) return;
+          runTerminalCommand(inp.value);
+          inp.value = '';
+        });
+
+        document.addEventListener('click', (e) => {
+          const termBtn = e.target.closest('[data-terminal-cmd]');
+          if (termBtn) {
+            const cmd = termBtn.getAttribute('data-terminal-cmd');
+            const lab = document.getElementById('lab');
+            if (lab && !termBtn.closest('#lab')) lab.scrollIntoView({ behavior: 'smooth' });
+            runTerminalCommand(cmd);
+            return;
+          }
+          const copyBtn = e.target.closest('[data-copy]');
+          if (copyBtn) {
+            copyText(copyBtn.getAttribute('data-copy'));
+            return;
+          }
+          const cmdItem = e.target.closest('[data-cmd-idx]');
+          if (cmdItem) {
+            const idx = parseInt(cmdItem.getAttribute('data-cmd-idx'), 10);
+            toggleCmdModal(false);
+            if (CMD_ITEMS[idx]) CMD_ITEMS[idx].run();
+          }
+        });
+
+        // Models sort & search
+        document.getElementById('model-search')?.addEventListener('input', (e) => {
+          state.search = e.target.value;
+          renderModels();
+        });
+
+        const sortDl = document.getElementById('sort-downloads');
+        const sortLk = document.getElementById('sort-likes');
+        sortDl?.addEventListener('click', () => {
+          state.sortBy = 'downloads';
+          sortDl.className = 'px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-400 font-semibold';
+          sortLk.className = 'px-2.5 py-1 rounded-md text-slate-400';
+          playBlip(600);
+          renderModels();
+        });
+        sortLk?.addEventListener('click', () => {
+          state.sortBy = 'likes';
+          sortLk.className = 'px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-400 font-semibold';
+          sortDl.className = 'px-2.5 py-1 rounded-md text-slate-400';
+          playBlip(680);
+          renderModels();
+        });
+
+        // Command palette triggers
+        document.getElementById('cmd-trigger')?.addEventListener('click', () => toggleCmdModal(true));
+        document.getElementById('cmd-modal')?.addEventListener('click', (e) => {
+          if (e.target.id === 'cmd-modal') toggleCmdModal(false);
+        });
+        document.getElementById('cmd-input')?.addEventListener('input', (e) => renderCmdList(e.target.value));
+
+        window.addEventListener('keydown', (e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            const modal = document.getElementById('cmd-modal');
+            toggleCmdModal(modal.classList.contains('hidden'));
+          } else if (e.key === 'Escape') {
+            toggleCmdModal(false);
+          }
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        try {
+          const savedTheme = localStorage.getItem('sc117_theme_v2');
+          if (savedTheme === 'light' || savedTheme === 'dark') applyTheme(savedTheme);
+        } catch (e) {}
+
+        if (window.lucide) lucide.createIcons();
+        initThreeBackground();
+        updateFitTier(7);
+        initTensorCanvas();
+        applyLanguage('en');
+        initMicroEffects();
+        bindEvents();
+      });
+    })();
+  </script>
 </body>
 </html>
