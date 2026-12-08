@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SC117 — 本地模型、量化与推理工具</title>
+<meta name="description" content="SC117 打磨开源模型的本地推理：51 个公开量化模型、BenchLocal-Results 评测数据库、Windows 推理台 Plinth。">
+<link rel="canonical" href="https://sc117.org/zh/">
+<link rel="alternate" hreflang="zh-CN" href="https://sc117.org/zh/">
+<link rel="alternate" hreflang="en" href="https://sc117.org/en/">
+<link rel="alternate" hreflang="x-default" href="https://sc117.org/">
+<link rel="icon" type="image/svg+xml" href="../assets/brand/117-avatar-light.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/117-avatar-light-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/brand/117-avatar-light-64.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SC117">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="SC117 — 本地模型、量化与推理工具">
+<meta property="og:description" content="SC117 打磨开源模型的本地推理：51 个公开量化模型、BenchLocal-Results 评测数据库、Windows 推理台 Plinth。">
+<meta property="og:url" content="https://sc117.org/zh/">
+<meta property="og:image" content="https://sc117.org/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Scorp1o_117">
+<meta name="twitter:title" content="SC117 — 本地模型、量化与推理工具">
+<meta name="twitter:description" content="SC117 打磨开源模型的本地推理：51 个公开量化模型、BenchLocal-Results 评测数据库、Windows 推理台 Plinth。">
+<meta name="twitter:image" content="https://sc117.org/assets/og.png">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://sc117.org/#organization",
+      "name": "SC117",
+      "url": "https://sc117.org",
+      "sameAs": [
+        "https://github.com/Scorp1o117",
+        "https://huggingface.co/SC117",
+        "https://x.com/Scorp1o_117"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sc117.org/#website",
+      "name": "SC117",
+      "url": "https://sc117.org",
+      "inLanguage": ["zh-CN", "en"],
+      "publisher": { "@id": "https://sc117.org/#organization" }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="./">
+      <img class="brand-mark" src="../assets/brand/117-primary.svg" alt="SC117">
+      <span class="brand-name">SC117</span>
+    </a>
+    <nav class="site-nav">
+      <a href="#projects">项目</a>
+      <a href="#models">模型</a>
+      <a href="#about">关于</a>
+    </nav>
+    <div class="header-end">
+      <div class="lang">
+        <span class="lang-current" aria-current="page">中</span>
+        <a class="lang-link" href="../en/" hreflang="en" lang="en">EN</a>
+      </div>
+      <a class="header-gh" href="https://github.com/Scorp1o117" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="shell">
+      <p class="eyebrow">OPEN MODELS · LOCAL INFERENCE · QUANTIZATION</p>
+      <h1>把本地模型的<br>地基打好<em>。</em></h1>
+      <p class="lede">SC117 做三件事：把开源权重量化到能跑，把跑起来的模型摆进真实评测，把这一切做成 Windows 上双击就能用的东西。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">看项目</a>
+        <a class="btn btn-ghost" href="https://huggingface.co/SC117" rel="noopener">模型库 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="slab" aria-label="概览">
+    <div class="shell slab-inner">
+      <div class="slab-item">
+        <span class="slab-num">51</span>
+        <span class="slab-label">公开模型</span>
+      </div>
+      <div class="slab-item">
+        <span class="slab-num">6.10M</span>
+        <span class="slab-label">下载</span>
+      </div>
+      <div class="slab-item">
+        <span class="slab-num">3,156</span>
+        <span class="slab-label">likes</span>
+      </div>
+      <div class="slab-item">
+        <span class="slab-num">2026-12</span>
+        <span class="slab-label">数据更新</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="规模">
+    <div class="shell stats-inner">
+      <div class="stat">
+        <span class="stat-num">4</span>
+        <span class="stat-label">推理引擎适配（llama.cpp / Strata / PolyStrata / Basalt）</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">14</span>
+        <span class="stat-label">FIT-GGUF 体积档位（7–13.5 GiB）</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">0</span>
+        <span class="stat-label">第三方请求 · 全站静态</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="shell">
+      <div class="section-head">
+        <h2>项目</h2>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-top">
+            <h3>Plinth</h3>
+            <span class="chip">v0.1 · 开发中</span>
+          </div>
+          <p>Windows 本地大模型一站式推理：先体检硬件，再判断模型能不能跑，然后下载、起引擎，最后给你一个固定的 <code>127.0.0.1:17870/v1</code>。</p>
+          <a class="card-link" href="https://plinth.sc117.org" rel="noopener">plinth.sc117.org</a>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <h3>BenchLocal-Results</h3>
+            <span class="chip">在线</span>
+          </div>
+          <p>可追溯的本地模型评测数据库：固定硬件上跑同一套题，评分口径公开，每个模型一页，能查来源。</p>
+          <a class="card-link" href="https://bench.sc117.org" rel="noopener">bench.sc117.org</a>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <h3>FIT-GGUF</h3>
+            <span class="chip">工具链</span>
+          </div>
+          <p>给一个目标体积，做 tensor 级混合精度，产出可复现的 GGUF。Qwen3.8-27B 首发 14 档，22/22 目标零字节误差。</p>
+          <a class="card-link" href="https://github.com/Scorp1o117/FIT-GGUF" rel="noopener">github.com/Scorp1o117/FIT-GGUF</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="models">
+    <div class="shell">
+      <div class="section-head">
+        <h2>模型</h2>
+        <a class="head-link" href="https://huggingface.co/SC117" rel="noopener">Hugging Face ↗</a>
+      </div>
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">模型</th>
+            <th scope="col" class="num">下载</th>
+            <th scope="col" class="num">likes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Qwen3.8-Flash-Next-GSQ-RCO-abliterated</td>
+            <td class="num">3,619,092</td>
+            <td class="num">1,063</td>
+          </tr>
+          <tr>
+            <td>Qwen4-35B-A3B-abliterated · UD-GGUF</td>
+            <td class="num">1,578,002</td>
+            <td class="num">394</td>
+          </tr>
+          <tr>
+            <td>Swift-1.5-Qwen3.8-Flash-Next · GSQ-RCO</td>
+            <td class="num">261,344</td>
+            <td class="num">195</td>
+          </tr>
+          <tr>
+            <td>Qwen4-35B-A3B-abliterated · Strata</td>
+            <td class="num">255,666</td>
+            <td class="num">305</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="shell">
+      <div class="section-head">
+        <h2>关于</h2>
+      </div>
+      <p class="prose">SC117 是一个小规模的开源项目集合：量化与消融实验、公开评测数据、Windows 推理工具。模型与代码都开源，每个数字的口径和限制写在各自仓库里。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <div class="footer-brand">
+      <img class="footer-mark" src="../assets/brand/117-white.svg" alt="SC117">
+      <span>SC117</span>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/Scorp1o117" rel="noopener">GitHub</a>
+      <a href="https://huggingface.co/SC117" rel="noopener">Hugging Face</a>
+      <a href="https://x.com/Scorp1o_117" rel="noopener">X @Scorp1o_117</a>
+      <span class="footer-note">模型 Apache-2.0 · 站点 MIT</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
