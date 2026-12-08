@@ -3,6 +3,9 @@
 Static brand site for SC117. No build step, no framework, no third-party requests — the
 files in `public/` are the deployable artifact.
 
+A push to `main` deploys: Cloudflare Workers Builds deploys the assets-only Worker
+`sc117-org` from `wrangler.jsonc` (see `INFRASTRUCTURE.md` §3 for the connection status).
+
 ## Preview
 
 ```sh
@@ -48,7 +51,9 @@ and the contract disagree, the contract wins.
 `INFRASTRUCTURE.md` is the source of truth for domains, DNS, TLS, deployment, rollback and
 costs. It is replayable: the zone records live in `infra/dns.json` (applied with
 dry-run-by-default `node infra/dns-apply.mjs`), the `www → apex` redirect rule in
-`infra/redirect-www.json`, and `scripts/deploy.sh` publishes `public/` to the Pages project.
+`infra/redirect-www.json`, the Worker definition in `wrangler.jsonc`, and
+`scripts/deploy.sh` is the emergency `wrangler deploy` for when the automatic build is
+unavailable.
 
 ## Licence
 

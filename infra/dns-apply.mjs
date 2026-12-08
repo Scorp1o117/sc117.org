@@ -14,7 +14,15 @@
 //     from infra/dns.json ("managed-by: sc117-infra").
 //   * Records without that prefix are never created over, updated or deleted.
 //     If one squats on a name/type we want, the plan reports it as blocked.
-//   * Deletions only happen with --apply AND --prune. --apply alone never deletes.
+//   * Records the applier must not own are declared as such:
+//       - `worker_managed` in infra/dns.json: Cloudflare-created records such as
+//         the sc117.org AAAA placeholder that backs a Worker custom domain. They
+//         are read-only in the API, so they are shown for context and skipped;
+//         a managed record may never share their name/type.
+//       - `"managed": false` on an entry inside `records`: skipped, with the same
+//         protection (never created, updated, pruned or diffed).
+//   * Deletions only happen with --apply AND --prune. --apply alone never deletes,
+//     and skipped names are never prunable.
 //
 // Exit codes: 0 success (including a dry run with blocked items), 1 failure
 // (live state unreadable, bad dns.json, or an API call failed).
@@ -144,7 +152,10 @@ const HELP = `infra/dns-apply.mjs — idempotent DNS applier for sc117.org
   --zone <name>   zone to read (default: "zone" in infra/dns.json, else sc117.org)
 
 Only records whose comment starts with "managed-by: sc117-infra" are ever
-touched. Live state is read with: cf dns records list -z <zone> --per-page 1000`;
+touched. Records listed in "worker_managed" (or flagged "managed": false) are
+Cloudflare-owned, e.g. the sc117.org apex AAAA that backs the Worker custom
+domain, and are never created, updated or deleted here.
+Live state is read with: cf dns records list -z <zone> --per-page 1000`;
 
 // ---------- spec ----------------------------------------------------------
 
@@ -166,14 +177,39 @@ function loadSpec() {
     fail('infra/dns.json needs a non-empty "managed_comment_prefix" string');
   }
   const records = Array.isArray(spec.records) ? spec.records : fail('infra/dns.json needs a "records" array');
-  const seen = new Set();
-  const desired = records.map((rec, index) => {
+  const seen = new Map();
+  const desired = [];
+  const skipped = [];
+  records.forEach((rec, index) => {
     const where = `infra/dns.json records[${index}]`;
     if (!rec || typeof rec !== 'object') fail(`${where} must be an object`);
     const name = String(rec.name ?? '').trim().toLowerCase();
     const type = String(rec.type ?? '').trim().toUpperCase();
     if (!name) fail(`${where} is missing "name"`);
     if (!type) fail(`${where} (${name}) is missing "type"`);
+    const key = `${name}|${type}`;
+    if (seen.has(key)) fail(`${where} duplicates ${name} ${type} (also declared ${seen.get(key)})`);
+    seen.set(key, `records[${index}]`);
+
+    // Opt-out escape hatch: "managed": false means "describe it, never own it".
+    if (rec.managed === false) {
+      skipped.push({
+        name,
+        type,
+        key,
+        content: typeof rec.content === 'string' ? rec.content.trim() : null,
+        proxied: rec.proxied === true,
+        ttl: Number.isInteger(rec.ttl) ? rec.ttl : 1,
+        owner: typeof rec.owner === 'string' ? rec.owner : 'not managed by this tool ("managed": false)',
+        why: typeof rec.why === 'string' ? rec.why : '',
+        note: typeof rec.note === 'string' ? rec.note : '',
+      });
+      return;
+    }
+    if (rec.managed !== undefined && rec.managed !== true) {
+      fail(`${where} (${name} ${type}) "managed" must be true or false when present`);
+    }
+
     if (typeof rec.content !== 'string' || rec.content.trim() === '') {
       fail(`${where} (${name} ${type}) is missing "content"`);
     }
@@ -181,23 +217,74 @@ function loadSpec() {
     if (!comment.startsWith(prefix)) {
       fail(`${where} (${name} ${type}) comment must start with "${prefix}"`);
     }
-    const proxied = rec.proxied === true;
-    const ttl = Number.isInteger(rec.ttl) ? rec.ttl : 1;
-    const key = `${name}|${type}`;
-    if (seen.has(key)) fail(`${where} duplicates ${name} ${type}`);
-    seen.add(key);
-    return {
+    desired.push({
       name,
       type,
       content: rec.content.trim(),
-      proxied,
-      ttl,
+      proxied: rec.proxied === true,
+      ttl: Number.isInteger(rec.ttl) ? rec.ttl : 1,
       comment,
       why: typeof rec.why === 'string' ? rec.why : '',
       key,
+    });
+  });
+
+  // Cloudflare-owned records (Worker custom domains and friends). Declared so the
+  // file describes the whole zone, skipped so the applier never fights Cloudflare.
+  const workerList = spec.worker_managed === undefined ? [] : spec.worker_managed;
+  if (!Array.isArray(workerList)) fail('infra/dns.json "worker_managed" must be an array when present');
+  const workerManaged = workerList.map((rec, index) => {
+    const where = `infra/dns.json worker_managed[${index}]`;
+    if (!rec || typeof rec !== 'object') fail(`${where} must be an object`);
+    const name = String(rec.name ?? '').trim().toLowerCase();
+    const type = String(rec.type ?? '').trim().toUpperCase();
+    if (!name) fail(`${where} is missing "name"`);
+    if (!type) fail(`${where} (${name}) is missing "type"`);
+    const key = `${name}|${type}`;
+    if (seen.has(key)) {
+      fail(
+        `${where} (${name} ${type}) is Cloudflare-owned but also declared as ${seen.get(key)}; ` +
+          'a Worker-managed name must not be a managed record — move it out of "records".',
+      )
+    }
+    // A CNAME/A/AAAA on a Worker-owned name is the exact failure this guard exists for:
+    // Cloudflare would recreate its placeholder and the two records would fight.
+    const addressish = new Set(['A', 'AAAA', 'CNAME']);
+    if (addressish.has(type)) {
+      const collision = [...seen.entries()].find(
+        ([otherKey, where]) => !where.startsWith('worker_managed') && otherKey.split('|')[0] === name && addressish.has(otherKey.split('|')[1].toUpperCase()),
+      );
+      if (collision) {
+        fail(
+          `${where} (${name} ${type}) is a Cloudflare-owned Worker custom domain but ` +
+            `${collision[1]} already claims ${name} with an address/CNAME record; ` +
+            'the applier would fight Cloudflare for the same name — remove that record from "records".',
+        );
+      }
+    }
+    seen.set(key, `worker_managed[${index}]`);
+    return {
+      name,
+      type,
+      key,
+      content: typeof rec.content === 'string' ? rec.content.trim() : null,
+      proxied: rec.proxied === true,
+      ttl: Number.isInteger(rec.ttl) ? rec.ttl : 1,
+      owner: typeof rec.owner === 'string' ? rec.owner : 'Cloudflare-owned',
+      why: typeof rec.why === 'string' ? rec.why : '',
+      note: typeof rec.note === 'string' ? rec.note : '',
     };
   });
-  return { prefix, desired, zone: typeof spec.zone === 'string' ? spec.zone : null };
+
+  const skippedKeys = new Set([...skipped, ...workerManaged].map((rec) => rec.key));
+  return {
+    prefix,
+    desired,
+    skipped,
+    workerManaged,
+    skippedKeys,
+    zone: typeof spec.zone === 'string' ? spec.zone : null,
+  };
 }
 
 // ---------- live records --------------------------------------------------
@@ -242,11 +329,24 @@ function diffFields(live, want) {
   return changes;
 }
 
-function buildPlan({ prefix, desired, live }) {
+function buildPlan({ prefix, desired, live, workerManaged = [], skipped = [], skippedKeys = new Set() }) {
   const ours = live.filter((rec) => rec.comment.startsWith(prefix));
   const theirs = live.filter((rec) => !rec.comment.startsWith(prefix));
   const desiredKeys = new Set(desired.map((rec) => rec.key));
-  const plan = { creates: [], updates: [], unchanged: [], blocked: [], prunable: [], foreign: [] };
+  const plan = {
+    creates: [],
+    updates: [],
+    unchanged: [],
+    blocked: [],
+    prunable: [],
+    foreign: [],
+    skipped: [],
+    worker: [],
+  };
+
+  // Not ours: Cloudflare owns these, we only report what the zone looks like.
+  for (const rec of workerManaged) plan.worker.push({ want: rec, live: live.find((l) => l.key === rec.key) ?? null });
+  for (const rec of skipped) plan.skipped.push({ want: rec, live: live.find((l) => l.key === rec.key) ?? null });
 
   for (const want of desired) {
     const ownedMatch = ours.find((rec) => rec.key === want.key);
@@ -263,9 +363,11 @@ function buildPlan({ prefix, desired, live }) {
 
   for (const rec of ours) {
     if (desiredKeys.has(rec.key)) continue;
+    // A name declared as not-ours is never prunable, even if a stray tagged record sits on it.
+    if (skippedKeys.has(rec.key)) continue;
     plan.prunable.push({ live: rec });
   }
-  plan.foreign = theirs.filter((rec) => !desiredKeys.has(rec.key));
+  plan.foreign = theirs.filter((rec) => !desiredKeys.has(rec.key) && !skippedKeys.has(rec.key));
   return plan;
 }
 
@@ -315,18 +417,32 @@ function printPlan({ zone, plan, specCount, liveCount, taggedCount, prefix, opts
     out(`      ${target(live)}  [${verdict}]`);
   }
 
-  if (plan.foreign.length) {
-    out(`  · not ours    ${plan.foreign.length}  (no "${prefix}" prefix — never modified)`);
-    for (const rec of plan.foreign) out(`      ${target(rec)}  comment: ${quote(rec.comment)}`);
+  const unmanaged = [...plan.worker, ...plan.skipped];
+  out(`  · not ours    ${unmanaged.length + plan.foreign.length}  (never created, updated or deleted by this tool)`);
+  for (const { want, live } of unmanaged) {
+    const declared = `${want.name} ${want.type}`;
+    const expected =
+      want.content === null
+        ? 'declared without a fixed target'
+        : `declared -> ${want.content} proxied=${want.proxied} ttl=${ttlLabel(want.ttl)}`;
+    if (!live) {
+      out(`      ${declared}  [absent from the live zone; ${want.owner || 'Cloudflare-owned'}]`);
+      out(`        expected: ${expected}`);
+    } else {
+      const changes = want.content === null ? [] : diffFields(live, { ...want, comment: live.comment });
+      const match = changes.length === 0 ? 'live matches' : 'live differs (informational only)';
+      out(`      ${target(live)}  [${match}; ${want.owner || 'Cloudflare-owned'}]`);
+    }
+    if (want.why) out(`        why:     ${want.why}`);
   }
+  for (const rec of plan.foreign) out(`      ${target(rec)}  comment: ${quote(rec.comment)}`);
 
   out('');
   const deletes = opts.prune ? plan.prunable.length : 0;
   const changes = plan.creates.length + plan.updates.length + deletes;
   if (changes === 0 && plan.blocked.length === 0) {
     out('  result: nothing to do; live state already matches infra/dns.json for every managed record.');
-  } else if (changes === 0) {
-    out(
+  } else if (changes === 0) {    out(
       `  result: no managed changes; ${plan.blocked.length} untagged record(s) block adoption. ` +
         'Tag them once with the commands above, then re-run.',
     );
@@ -450,7 +566,14 @@ if (opts.help) {
 const spec = loadSpec();
 const zone = opts.zone || spec.zone || 'sc117.org';
 const live = readLive(zone);
-const plan = buildPlan({ prefix: spec.prefix, desired: spec.desired, live });
+const plan = buildPlan({
+  prefix: spec.prefix,
+  desired: spec.desired,
+  live,
+  workerManaged: spec.workerManaged,
+  skipped: spec.skipped,
+  skippedKeys: spec.skippedKeys,
+});
 
 printPlan({
   zone,
