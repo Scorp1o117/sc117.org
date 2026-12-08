@@ -1,0 +1,28 @@
+{
+  "$schema_note": "The www -> apex Redirect Rule as data, mirroring the live zone entrypoint ruleset in the http_request_dynamic_redirect phase (ruleset 'www to apex', version 1). Read it back with: cf rulesets entrypoint get http_request_dynamic_redirect -z sc117.org. There is no bundled applier for this file: redirect rules are edited in the dashboard or with cf rulesets entrypoint update, and the owner prefers not to script that yet.",
+  "phase": "http_request_dynamic_redirect",
+  "ruleset": {
+    "name": "www to apex",
+    "description": "",
+    "kind": "zone"
+  },
+  "rule": {
+    "description": "301 www.sc117.org -> sc117.org",
+    "expression": "(http.host eq \"www.sc117.org\")",
+    "action": "redirect",
+    "enabled": true,
+    "action_parameters": {
+      "from_value": {
+        "status_code": 301,
+        "preserve_query_string": true,
+        "target_url": {
+          "expression": "concat(\"https://sc117.org\", http.request.uri.path)"
+        }
+      }
+    }
+  },
+  "expected_behaviour": [
+    "https://www.sc117.org/zh/?a=1&b=2 -> 301 https://sc117.org/zh/?a=1&b=2 (path kept, query kept)",
+    "plain http://www.sc117.org/ is answered by Always Use HTTPS first, then this rule"
+  ]
+}
