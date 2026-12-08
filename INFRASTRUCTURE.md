@@ -44,7 +44,9 @@ Cloudflare certificate strategy. Expected serving behaviour, verified with `curl
 
 | Request | Response |
 |---|---|
+| `https://sc117.org/` | `200` (Pages) |
 | `https://sc117.org/zh/` | `200` (Pages) |
+| `https://sc117.org/assets/og.png` | `200` (`image/png`, via Pages) |
 | `http://sc117.org/` | `301 → https://sc117.org/` (Always Use HTTPS) |
 | `https://www.sc117.org/zh/?a=1&b=2` | `301 → https://sc117.org/zh/?a=1&b=2` (path + query preserved) |
 | `https://plinth.sc117.org/` | `200` from `Server: GitHub.com` |
@@ -59,13 +61,15 @@ Cloudflare certificate strategy. Expected serving behaviour, verified with `curl
 | Project hostname | `sc117-site.pages.dev` |
 | Custom domains on the project | `sc117.org` only (`sc117-site.pages.dev` + `sc117.org`); `www.sc117.org` is **not** a Pages custom domain — it is a DNS record plus a Redirect Rule |
 | Production branch | `main` |
-| Build config | none: no build command, no root dir, no destination dir — direct upload of `public/` |
+| Build config | `build_config.destination_dir = "public"`, build command **empty**, no root dir — the site has no build step, so a Git-connected build publishes `public/` as-is. Manual `ad_hoc` uploads carry their own null build config and are unaffected. |
 | Functions | `false` — pure static assets |
 | Latest deployment at time of writing | `cb2f6b71-78ed-42d8-b51b-e8fdb18aef17`, production, `2026-12-08T05:38:44Z`, commit `4c134ed`, trigger type **`ad_hoc`** |
 | Preview deployments | the project supports them (`--branch` ≠ `main`), but none are published automatically |
 
-`ad_hoc` is the important bit: **deployments are uploaded by hand from a laptop, not by a
-git integration.** Nothing in the project configuration references GitHub today.
+`ad_hoc` is the important bit: **the latest deployment was uploaded by hand from a laptop,
+not by a git integration.** Nothing in the project configuration references GitHub yet; the
+owner has chosen the Pages GitHub App (§3) but has not authorized it in the dashboard, so a
+push to `main` still does not deploy.
 
 ## 3. How the site is deployed today
 
@@ -91,18 +95,50 @@ Deploy checklist, in order:
 3. Open `https://sc117.org/zh/` and `https://sc117.org/en/` once; the deployment URL and
    `https://sc117.org/assets/og.png` should both return 200.
 
-### Automatic deploys — not set up
+### Automatic deploys — option 1 chosen, awaiting owner authorization
 
-Neither of these exists today, and that is intentional for now. Pick one when it is worth
-the setup cost; the site has no build step, so either works unchanged.
+Two options were considered. **Option 1 (Cloudflare Pages GitHub App) is the chosen path**;
+the owner will authorize it in the dashboard. **Option 2 (GitHub Action + API token) stays
+documented as the fallback** if the App integration is ever unavailable or unwanted. Both
+work unchanged because the site has no build step.
 
-| Option | What it needs | Trade-offs |
-|---|---|---|
-| **Cloudflare Pages GitHub integration** | a one-time authorization by the repo owner in the Cloudflare dashboard (Workers & Pages → `sc117-site` → *Connect to Git*), choosing repo `Scorp1o117/sc117.org`, branch `main`, empty build command, output dir `public` | every push to `main` deploys; PR branches get preview URLs for free. To be done by the **owner** only — it changes account-level project settings, not something a worker should do. |
-| **GitHub Action + API token** | repo secret `CLOUDFLARE_API_TOKEN` (Pages: Edit) and a workflow running `wrangler pages deploy public --project-name sc117-site --branch main` | deploy only from CI, no dashboard authorization, token rotation is the owner's job; more moving parts to keep working (`infra/` files stay authoritative). |
+| Option | Status | What it needs | Trade-offs |
+|---|---|---|---|
+| **1. Cloudflare Pages GitHub integration** | **chosen** — authorization pending | a one-time authorization by the repo owner in the Cloudflare dashboard (see [Connect the repository](#connect-the-repository-one-time-owner-action)), choosing repo `Scorp1o117/sc117.org`, branch `main`, empty build command, output dir `public` | every push to `main` deploys; PR branches get preview URLs for free. To be done by the **owner** only — it changes account-level project settings, not something a worker should do. |
+| **2. GitHub Action + API token** | **fallback** | repo secret `CLOUDFLARE_API_TOKEN` (Pages: Edit) and a workflow running `wrangler pages deploy public --project-name sc117-site --branch main` | deploy only from CI, no dashboard authorization, token rotation is the owner's job; more moving parts to keep working (`infra/` files stay authoritative). |
 
-Until one of those is added, **a push to `main` changes nothing live** — the site only changes
-when someone runs `scripts/deploy.sh`.
+### Connect the repository (one-time, owner action)
+
+The repository is already prepared: the Pages project's `build_config` points at `public/`
+and the build command is empty, so the wizard needs no build step.
+
+1. Open the dashboard at **Workers & Pages → `sc117-site` → Settings → Builds & deployments
+   → Connect to Git** (account `2d8c4bd8…7cfb83`).
+2. Authorize the **Cloudflare Pages GitHub App** for the owner's GitHub account and grant it
+   access to `Scorp1o117/sc117.org`.
+3. Fill the wizard with exactly:
+
+   | Wizard field | Value |
+   |---|---|
+   | Repository | `Scorp1o117/sc117.org` |
+   | Framework preset | **None** |
+   | Build command | **empty** (no build step) |
+   | Build output directory | `public` |
+   | Production branch | `main` |
+
+4. Save. Do not change the custom domains or the DNS records; `sc117.org` stays the Pages
+   custom domain and `www` keeps its Redirect Rule.
+5. Verify afterwards:
+
+   * push a commit to `main`;
+   * in **Deployments** a new production deployment appears within a minute with trigger
+     type **`git:main`** (not `ad_hoc`), building with no build command and deploying
+     `public/`;
+   * `curl -sI https://sc117.org/` returns `200`, and `https://sc117.org/zh/` plus
+     `https://sc117.org/assets/og.png` still return `200`.
+
+Until that authorization is done, **a push to `main` changes nothing live** — the site only
+changes when someone runs `scripts/deploy.sh`.
 
 ## 4. TLS
 
@@ -116,17 +152,22 @@ when someone runs `scripts/deploy.sh`.
 * **Always Use HTTPS** is on (`always_use_https: on`); `http://` requests to the apex and to
   `www` are answered by Cloudflare with a 301 before anything reaches the origin.
   Automatic HTTPS Rewrites are on too.
-* Zone SSL mode is **Full** (`ssl: full`), not Full (strict). Pages presents a valid
-  certificate, so strict would work; switching is a one-line change in the dashboard and is
-  listed as an optional hardening, not a bug.
-* Minimum TLS version is **1.0** (the default). Raising it to 1.2 is the other optional
-  hardening.
-* The two DNS-only subdomains are **not** covered by Universal SSL in practice: Cloudflare
-  is not in the path. GitHub Pages issues and renews a Let's Encrypt certificate per custom
-  domain (`CN=plinth.sc117.org`, `CN=bench.sc117.org`, Let's Encrypt `YR2`, valid until
-  `2027-03-08`) and "Enforce HTTPS" is on in both repos — that setting is what produces the
-  `http → https` 301 on those hosts. Do not add a Cloudflare proxy to those records without
-  changing that plan first.
+* Zone SSL mode is **Full (strict)** (`ssl: strict`; changed `2026-12-08T06:09:57Z`). Pages
+  presents a valid certificate chain, so strict mode verifies the origin certificate end to
+  end — there is no insecure-origin fallback left.
+* Minimum TLS version is **1.2** (`min_tls_version: 1.2`). TLS 1.0/1.1 handshakes against
+  the `sc117.org` zone are refused at the edge. Both settings are the hardened state, not
+  pending work.
+* Verified after hardening with `curl -sI`: `https://sc117.org/`, `https://sc117.org/zh/` and
+  `https://sc117.org/assets/og.png` all return `200` with a valid chain, and
+  `https://www.sc117.org/` still answers `301 → https://sc117.org/`.
+* The two DNS-only subdomains are **not covered by Universal SSL and are unaffected by the
+  zone TLS settings**: `plinth` and `bench` are DNS only, so Cloudflare never terminates TLS
+  for them and `ssl` / `min_tls_version` never applied. GitHub Pages issues and renews a
+  Let's Encrypt certificate per custom domain (`CN=plinth.sc117.org`,
+  `CN=bench.sc117.org`, Let's Encrypt `YR2`, valid until `2027-03-08`) and "Enforce HTTPS"
+  is on in both repos — that setting is what produces the `http → https` 301 on those hosts.
+  Do not add a Cloudflare proxy to those records without changing that plan first.
 
 ## 5. The `www → apex` redirect
 
@@ -234,8 +275,9 @@ What would start costing money:
 * **Cloudflare Pro ($20/mo+)** — needed for WAF custom rules, image optimisation, more
   Redirect Rules than the free 10, page-level cache rules, or a higher Universal SSL
   guarantee. None of that is required here.
-* **Pages build overage** — 500 build-minutes/month if the GitHub integration is enabled and
-  the project starts building often (with an empty build command each build is seconds).
+* **Pages build overage** — 500 build-minutes/month once the GitHub integration is
+  connected and the project starts building often (with an empty build command each build is
+  seconds).
 * **Bandwidth egress on GitHub Pages** — only if a public repo exceeds ~100 GB/month; this
   is a soft limit and a warning, not an invoice.
 * **Extra zones / Registrar** — the domain registration itself (renewal) is the one recurring
@@ -307,16 +349,18 @@ document.
 
 Recorded honestly so the next person does not have to rediscover them:
 
-* **No automatic deploys.** The Pages project has no git integration (`ad_hoc` deployments
-  only). Both options in §3 are unimplemented.
+* **Automatic deploys are wired but not yet authorized.** The Pages project has no git
+  integration yet (latest deployment is `ad_hoc`). The owner chose option 1 in §3 and will
+  authorize it in the dashboard; option 2 remains the documented fallback.
 * **DNS records are not tagged yet.** They still carry Phase 1/2 comments, so
   `infra/dns-apply.mjs` reports them as blocked until someone adopts them once (§6).
 * **`www` is not a custom domain on the Pages project.** It works purely through the DNS
   record plus the Redirect Rule; if someone adds it as a Pages custom domain later, the
   redirect rule keeps winning for browsers (rule runs before the origin) — worth knowing
   before "fixing" it.
-* **SSL mode is Full, not Full (strict)**, and minimum TLS is 1.0. Both are Cloudflare
-  defaults, both are deliberate hardening candidates, neither is documented as a decision.
+* **TLS is hardened, not default.** Zone `ssl` is `strict` and `min_tls_version` is `1.2`
+  (both set 2026-12-08). The DNS-only `plinth` / `bench` hostnames never go through
+  Cloudflare TLS, so those settings do not describe them.
 * **The like count on the page is stale** by 3 (3,156 shown vs 3,159 measured).
 * `public/assets/og.png` is generated by hand from `public/assets/og.html`; there is no build
   step that regenerates it, so a copy change can silently desync the OG image.
