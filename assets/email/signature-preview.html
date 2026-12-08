@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>SC117 signature preview</title>
+<style>
+  body{margin:0;padding:32px;background:#EEEFEF;font-family:'Segoe UI',system-ui,'Microsoft YaHei',sans-serif;}
+  .mail{max-width:640px;margin:0 auto 24px;background:#fff;border:1px solid #E2E3E3;border-radius:10px;padding:28px 30px;box-shadow:0 12px 30px rgba(20,20,20,.06);}
+  .hdr{font-size:12px;color:#7A7D7F;letter-spacing:.08em;text-transform:uppercase;margin:0 0 14px;}
+  .body{font-size:14px;line-height:1.65;color:#3A3C3E;margin:0 0 26px;}
+  .hr{height:1px;background:#E2E3E3;margin:0 0 22px;border:0;}
+  .lbl{font-size:11px;color:#9A9D9F;letter-spacing:.1em;text-transform:uppercase;margin:28px 0 10px;}
+  .dark{background:#14263E;border-color:#14263E;}
+  .dark .body{color:#D7E3F0;}
+</style></head>
+<body>
+  <div class="mail">
+    <p class="hdr">Light — 常规邮件</p>
+    <p class="body">Hi,<br><br>测试一下签名在浅色背景下的样子。这一行是正文，用来观察签名和正文之间的间距是否合适。</p>
+    <hr class="hr">
+    <!-- SC117 email signature — paste from <table> to </table> into your mail client's signature box.
+     Images are absolute URLs on sc117.org; inline styles only; no web fonts; table layout for Outlook. -->
+<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Microsoft YaHei',sans-serif;">
+  <tr>
+    <td valign="top" style="padding:0 16px 0 0;">
+      <a href="https://sc117.org/" style="text-decoration:none;">
+        <img src="https://sc117.org/assets/brand/117-avatar-light-256.png" width="64" height="64" alt="SC117"
+             style="display:block;width:64px;height:64px;border:0;border-radius:14px;outline:none;text-decoration:none;">
+      </a>
+    </td>
+    <td valign="top" style="padding:0;">
+      <div style="font-size:15px;line-height:20px;font-weight:700;color:#131414;letter-spacing:-0.2px;">SC117</div>
+      <div style="font-size:12.5px;line-height:18px;color:#5F6360;padding-top:2px;">开源模型 · 本地推理 · 量化</div>
+      <div style="font-size:12.5px;line-height:18px;color:#5F6360;">Open models · local inference · quantization</div>
+      <div style="height:10px;line-height:10px;font-size:0;">&nbsp;</div>
+      <div style="font-size:12.5px;line-height:18px;color:#3A3C3E;">
+        <a href="https://sc117.org/" style="color:#131414;text-decoration:none;border-bottom:1px solid #D3D4CE;">sc117.org</a>
+        <span style="color:#B5482A;padding:0 6px;">·</span>
+        <a href="https://github.com/Scorp1o117" style="color:#131414;text-decoration:none;border-bottom:1px solid #D3D4CE;">GitHub</a>
+        <span style="color:#B5482A;padding:0 6px;">·</span>
+        <a href="https://huggingface.co/SC117" style="color:#131414;text-decoration:none;border-bottom:1px solid #D3D4CE;">Hugging Face</a>
+      </div>
+      <div style="font-size:12.5px;line-height:18px;color:#3A3C3E;padding-top:4px;">
+        <a href="mailto:dev@sc117.org" style="color:#B5482A;text-decoration:none;">dev@sc117.org</a>
+        <span style="color:#C9CBC6;padding:0 6px;">|</span>
+        <a href="mailto:contact@sc117.org" style="color:#B5482A;text-decoration:none;">contact@sc117.org</a>
+      </div>
+    </td>
+  </tr>
+</table>
+
+  </div>
+  <div class="mail dark">
+    <p class="hdr" style="color:#8FA6BE">Dark — 深色模式</p>
+    <p class="body">深色模式下，签名里的深色文字会看不清 —— 所以签名块自带浅色底（见下），这是邮件签名的通行做法。</p>
+    <hr class="hr" style="background:#28405E">
+    <div style="background:#EEEFEF;border-radius:10px;padding:16px;">
+      <!-- SC117 email signature — paste from <table> to </table> into your mail client's signature box.
+     Images are absolute URLs on sc117.org; inline styles only; no web fonts; table layout for Outlook. -->
+<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Microsoft YaHei',sans-serif;">
+  <tr>
+    <td valign="top" style="padding:0 16px 0 0;">
+      <a href="https://sc117.org/" style="text-decoration:none;">
+        <img src="https://sc117.org/assets/brand/117-avatar-light-256.png" width="64" height="64" alt="SC117"
+             style="display:block;width:64px;height:64px;border:0;border-radius:14px;outline:none;text-decoration:none;">
+      </a>
+    </td>
+    <td valign="top" style="padding:0;">
+      <div style="font-size:15px;line-height:20px;font-weight:700;color:#131414;letter-spacing:-0.2px;">SC117</div>
+      <div style="font-size:12.5px;line-height:18px;color:#5F6360;padding-top:2px;">开源模型 · 本地推理 · 量化</div>
+      <div style="font-size:12.5px;line-height:18px;color:#5F6360;">Open models · local inference · quantization</div>
+      <div style="height:10px;line-height:10px;font-size:0;">&nbsp;</div>
+      <div style="font-size:12.5px;line-height:18px;color:#3A3C3E;">
+        <a href="https://sc117.org/" style="color:#131414;text-decoration:none;border-bottom:1px solid #D3D4CE;">sc117.org</a>
+        <span style="color:#B5482A;padding:0 6px;">·</span>
+        <a href="https://github.com/Scorp1o117" style="color:#131414;text-decoration:none;border-bottom:1px solid #D3D4CE;">GitHub</a>
+        <span style="color:#B5482A;padding:0 6px;">·</span>
+        <a href="https://huggingface.co/SC117" style="color:#131414;text-decoration:none;border-bottom:1px solid #D3D4CE;">Hugging Face</a>
+      </div>
+      <div style="font-size:12.5px;line-height:18px;color:#3A3C3E;padding-top:4px;">
+        <a href="mailto:dev@sc117.org" style="color:#B5482A;text-decoration:none;">dev@sc117.org</a>
+        <span style="color:#C9CBC6;padding:0 6px;">|</span>
+        <a href="mailto:contact@sc117.org" style="color:#B5482A;text-decoration:none;">contact@sc117.org</a>
+      </div>
+    </td>
+  </tr>
+</table>
+
+    </div>
+  </div>
+</body></html>
