@@ -1,0 +1,6 @@
+# Infrastructure files must keep LF endings: scripts/deploy.sh is executed by bash,
+# and a CRLF checkout breaks both the shebang and every line's trailing token.
+*.sh    text eol=lf
+*.mjs   text eol=lf
+*.json  text eol=lf
+*.md    text eol=lf
