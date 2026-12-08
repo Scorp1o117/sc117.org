@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 720"><defs>
+    <linearGradient id="blue-cyan" x1="12%" y1="100%" x2="90%" y2="4%">
+      <stop offset="0" stop-color="#2259CF"/>
+      <stop offset="0.48" stop-color="#268DFA"/>
+      <stop offset="0.77" stop-color="#33BEF6"/>
+      <stop offset="1" stop-color="#69E9C8"/>
+    </linearGradient>
+    <linearGradient id="inner-blue" x1="0%" y1="100%" x2="90%" y2="0%">
+      <stop offset="0" stop-color="#2259CF"/>
+      <stop offset="0.58" stop-color="#298FF7"/>
+      <stop offset="1" stop-color="#46B9F6"/>
+    </linearGradient>
+  </defs><g fill="none" stroke-width="90" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Parallel descending strokes share one lower baseline and equal perpendicular spacing.
+         The two 1 tops follow the rise of the upper bar; both top gaps match the lower edge gap. -->
+    <path stroke="url(#inner-blue)" d="M 221.3899 373.1384 L 74.0642 600"/>
+    <path stroke="url(#inner-blue)" d="M 435.3836 323.6707 L 255.9332 600"/>
+  </g>
+  <!-- All three descending limbs and the upper bar share 90-unit straight sections; the outer edges meet in a small rounded tip. -->
+  <path fill="url(#blue-cyan)" d="M 195.1351 268.8438 L 610.2628 172.8811 A 25 25 0 0 1 636.8602 210.8547 L 400.0636 575.4913 A 45 45 0 0 0 475.5440 624.5087 L 824.2716 87.5126 A 32 32 0 0 0 790.2269 38.9064 L 174.8649 181.1562 A 45 45 0 0 0 195.1351 268.8438 Z"/></svg>
