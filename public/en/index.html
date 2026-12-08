@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SC117 — open models, quantization, local inference</title>
+<meta name="description" content="SC117 builds local-first tooling for open models: 51 public quantized releases, the BenchLocal-Results database, and Plinth, a Windows inference app.">
+<link rel="canonical" href="https://sc117.org/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://sc117.org/zh/">
+<link rel="alternate" hreflang="en" href="https://sc117.org/en/">
+<link rel="alternate" hreflang="x-default" href="https://sc117.org/">
+<link rel="icon" type="image/svg+xml" href="../assets/brand/117-avatar-light.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/117-avatar-light-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/brand/117-avatar-light-64.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SC117">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="SC117 — open models, quantization, local inference">
+<meta property="og:description" content="SC117 builds local-first tooling for open models: 51 public quantized releases, the BenchLocal-Results database, and Plinth, a Windows inference app.">
+<meta property="og:url" content="https://sc117.org/en/">
+<meta property="og:image" content="https://sc117.org/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Scorp1o_117">
+<meta name="twitter:title" content="SC117 — open models, quantization, local inference">
+<meta name="twitter:description" content="SC117 builds local-first tooling for open models: 51 public quantized releases, the BenchLocal-Results database, and Plinth, a Windows inference app.">
+<meta name="twitter:image" content="https://sc117.org/assets/og.png">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://sc117.org/#organization",
+      "name": "SC117",
+      "url": "https://sc117.org",
+      "sameAs": [
+        "https://github.com/Scorp1o117",
+        "https://huggingface.co/SC117",
+        "https://x.com/Scorp1o_117"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sc117.org/#website",
+      "name": "SC117",
+      "url": "https://sc117.org",
+      "inLanguage": ["zh-CN", "en"],
+      "publisher": { "@id": "https://sc117.org/#organization" }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="./">
+      <img class="brand-mark" src="../assets/brand/117-primary.svg" alt="SC117">
+      <span class="brand-name">SC117</span>
+    </a>
+    <nav class="site-nav">
+      <a href="#projects">Projects</a>
+      <a href="#models">Models</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="header-end">
+      <div class="lang">
+        <span class="lang-current" aria-current="page">EN</span>
+        <a class="lang-link" href="../zh/" hreflang="zh-CN" lang="zh-CN">中</a>
+      </div>
+      <a class="header-gh" href="https://github.com/Scorp1o117" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="shell">
+      <p class="eyebrow">OPEN MODELS · LOCAL INFERENCE · QUANTIZATION</p>
+      <h1>Local models,<br>on solid ground<em>.</em></h1>
+      <p class="lede">SC117 does three things: quantize open weights until they run, put the running models through real benchmarks, and wrap all of it into something you double-click on Windows.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">Projects</a>
+        <a class="btn btn-ghost" href="https://huggingface.co/SC117" rel="noopener">Model library ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="slab" aria-label="Overview">
+    <div class="shell slab-inner">
+      <div class="slab-item">
+        <span class="slab-num">51</span>
+        <span class="slab-label">public models</span>
+      </div>
+      <div class="slab-item">
+        <span class="slab-num">6.10M</span>
+        <span class="slab-label">downloads</span>
+      </div>
+      <div class="slab-item">
+        <span class="slab-num">3,156</span>
+        <span class="slab-label">likes</span>
+      </div>
+      <div class="slab-item">
+        <span class="slab-num">2026-12</span>
+        <span class="slab-label">updated</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Scale">
+    <div class="shell stats-inner">
+      <div class="stat">
+        <span class="stat-num">4</span>
+        <span class="stat-label">engine targets (llama.cpp / Strata / PolyStrata / Basalt)</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">14</span>
+        <span class="stat-label">FIT-GGUF size tiers (7–13.5 GiB)</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">0</span>
+        <span class="stat-label">third-party requests, fully static</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="shell">
+      <div class="section-head">
+        <h2>Projects</h2>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-top">
+            <h3>Plinth</h3>
+            <span class="chip">v0.1 · in development</span>
+          </div>
+          <p>One Windows app for local models: it checks your hardware, judges whether a model will run before downloading it, fetches the files, starts an engine, and gives every app one fixed address at <code>127.0.0.1:17870/v1</code>.</p>
+          <a class="card-link" href="https://plinth.sc117.org" rel="noopener">plinth.sc117.org</a>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <h3>BenchLocal-Results</h3>
+            <span class="chip">live</span>
+          </div>
+          <p>A traceable benchmark database: the same task set on fixed hardware, published scoring rules, one page per model, sources included.</p>
+          <a class="card-link" href="https://bench.sc117.org" rel="noopener">bench.sc117.org</a>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <h3>FIT-GGUF</h3>
+            <span class="chip">toolchain</span>
+          </div>
+          <p>Give it a target size and it mixes tensor precisions to produce a reproducible GGUF. Qwen3.8-27B shipped 14 tiers, 22/22 targets hit with zero byte error.</p>
+          <a class="card-link" href="https://github.com/Scorp1o117/FIT-GGUF" rel="noopener">github.com/Scorp1o117/FIT-GGUF</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="models">
+    <div class="shell">
+      <div class="section-head">
+        <h2>Models</h2>
+        <a class="head-link" href="https://huggingface.co/SC117" rel="noopener">Hugging Face ↗</a>
+      </div>
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">Model</th>
+            <th scope="col" class="num">Downloads</th>
+            <th scope="col" class="num">Likes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Qwen3.8-Flash-Next-GSQ-RCO-abliterated</td>
+            <td class="num">3,619,092</td>
+            <td class="num">1,063</td>
+          </tr>
+          <tr>
+            <td>Qwen4-35B-A3B-abliterated · UD-GGUF</td>
+            <td class="num">1,578,002</td>
+            <td class="num">394</td>
+          </tr>
+          <tr>
+            <td>Swift-1.5-Qwen3.8-Flash-Next · GSQ-RCO</td>
+            <td class="num">261,344</td>
+            <td class="num">195</td>
+          </tr>
+          <tr>
+            <td>Qwen4-35B-A3B-abliterated · Strata</td>
+            <td class="num">255,666</td>
+            <td class="num">305</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="shell">
+      <div class="section-head">
+        <h2>About</h2>
+      </div>
+      <p class="prose">SC117 is a small open-source effort: quantization and abliteration work, public benchmark data, and Windows inference tooling. Models and code are open, and the limits of every number are written down in the repositories.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <div class="footer-brand">
+      <img class="footer-mark" src="../assets/brand/117-white.svg" alt="SC117">
+      <span>SC117</span>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/Scorp1o117" rel="noopener">GitHub</a>
+      <a href="https://huggingface.co/SC117" rel="noopener">Hugging Face</a>
+      <a href="https://x.com/Scorp1o_117" rel="noopener">X @Scorp1o_117</a>
+      <span class="footer-note">models Apache-2.0 · site MIT</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

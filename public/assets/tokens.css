@@ -1,0 +1,20 @@
+/* SC117 — Basalt design tokens.
+   Single source of truth for colour and geometry. Do not introduce colours here:
+   the 117 mark is the only place brand blue appears. */
+:root{
+  color-scheme: light;
+  --paper:#E8E8E5;
+  --paper-raised:#F4F4F1;
+  --surface:#FFFFFF;
+  --ink:#131414;
+  --slab-1:#0B0C0C;
+  --slab-2:#2A2C2C;
+  --oxide:#B5482A;
+  --text:#4A4D48;
+  --muted:#5F6360;
+  --faint:#83867F;
+  --line:#D3D4CE;
+  --line-soft:#DDDED8;
+  --radius:11px;
+  --shell:1180px;
+}
