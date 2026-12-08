@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Banners &amp; Shards — HD-2D Lane-Strategy RTS by SC117</title>
+  <meta name="description" content="Banners &amp; Shards is an HD-2D medieval fantasy lane-strategy RTS built in Three.js and TypeScript: 24 sprite-stacked voxel units, 35 stages, Endless Defense, and a deterministic 30 Hz simulation." />
+  <link rel="canonical" href="https://sc117.org/games/banners-and-shards/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SC117" />
+  <meta property="og:title" content="Banners &amp; Shards — HD-2D Lane-Strategy RTS" />
+  <meta property="og:description" content="Playable WebGL2 HD-2D medieval lane-strategy RTS with 24 voxel-stacked units, 35 campaign &amp; challenge stages, Endless Defense, and deterministic simulation." />
+  <meta property="og:url" content="https://sc117.org/games/banners-and-shards/" />
+  <meta property="og:image" content="https://sc117.org/games/banners-and-shards/play/assets/menu-keyart.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@Scorp1o_117" />
+  <meta name="twitter:title" content="Banners &amp; Shards — HD-2D Lane-Strategy RTS" />
+  <meta name="twitter:description" content="Playable WebGL2 HD-2D medieval lane-strategy RTS by SC117." />
+  <meta name="twitter:image" content="https://sc117.org/games/banners-and-shards/play/assets/menu-keyart.webp" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l12 4v10c0 8-5 12-12 14C9 28 4 24 4 16V6z' fill='%232f5fb3' stroke='%232b2118' stroke-width='2'/%3E%3Cpath d='M16 7l3 5 5 1-3.5 4 1 5-5.5-3-5.5 3 1-5L8 13l5-1z' fill='%23e8b64c'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0c1218;
+      --surface: #131d26;
+      --surface-2: #182530;
+      --border: #283a47;
+      --gold: #d8b873;
+      --gold-bright: #f2d99b;
+      --gold-dim: rgba(216, 184, 115, 0.14);
+      --blue: #3f7be0;
+      --text: #edf1ea;
+      --muted: #a8b5be;
+      --maxw: 1120px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: radial-gradient(circle at 20% 0%, #172536 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { color: var(--gold-bright); }
+    .shell { width: min(100% - 32px, var(--maxw)); margin: 0 auto; }
+
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(12, 18, 24, 0.86);
+      border-bottom: 1px solid rgba(40, 58, 71, 0.7);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 62px; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      color: var(--text); font-weight: 700; letter-spacing: 0.04em;
+    }
+    .brand img { height: 22px; width: auto; display: block; }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 14px; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 22px; border-radius: 6px; font-weight: 700; font-size: 15px;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      cursor: pointer; border: 1px solid transparent;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(180deg, #e5c67f 0%, #c89f4e 100%);
+      color: #12181f; border-color: #f6e3ac;
+      box-shadow: 0 6px 24px rgba(216, 184, 115, 0.25);
+    }
+    .btn-primary:hover { color: #0b0f14; background: linear-gradient(180deg, #f1d898 0%, #d3ab5a 100%); }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text); border-color: var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold-bright); }
+    .btn-sm { padding: 7px 14px; font-size: 13px; }
+
+    .hero { padding: 52px 0 40px; }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 36px; align-items: center;
+    }
+    .eyebrow {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      background: var(--gold-dim); border: 1px solid rgba(216, 184, 115, 0.35);
+      color: var(--gold-bright); font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; margin-bottom: 16px;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 4.6vw, 52px); line-height: 1.1; letter-spacing: -0.01em;
+      color: #faf3dc; margin-bottom: 10px;
+    }
+    .subtitle-zh {
+      font-size: 16px; color: var(--gold); letter-spacing: 0.14em; margin-bottom: 16px;
+      font-weight: 600;
+    }
+    .lede { font-size: 16px; color: var(--muted); margin-bottom: 24px; max-width: 52ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .hero-note { font-size: 13px; color: #8c9da8; }
+    .keyart-frame {
+      position: relative; border-radius: 10px; overflow: hidden;
+      border: 1px solid rgba(216, 184, 115, 0.45);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55);
+      background: #0a1016;
+    }
+    .keyart-frame img { display: block; width: 100%; height: auto; }
+    .keyart-badge {
+      position: absolute; bottom: 12px; right: 12px;
+      background: rgba(12, 18, 24, 0.86); border: 1px solid var(--border);
+      padding: 5px 10px; border-radius: 4px; font-size: 12px; color: var(--gold-bright);
+    }
+
+    .stats {
+      margin: 12px 0 44px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    }
+    .stat {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: 18px 20px;
+    }
+    .stat-num {
+      display: block; font-size: 28px; font-weight: 800; color: var(--gold-bright);
+      line-height: 1.15; margin-bottom: 4px; font-variant-numeric: tabular-nums;
+    }
+    .stat-label { font-size: 13px; color: var(--muted); }
+
+    section { padding: 34px 0; }
+    .section-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px;
+    }
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px; color: #f6ead0; font-weight: 700;
+    }
+    .section-sub { font-size: 14px; color: var(--muted); }
+
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .cards-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: 20px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .card h3 { font-size: 17px; color: #f4e6c2; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+    .tag {
+      font-size: 12px; padding: 2px 8px; border-radius: 4px;
+      background: var(--surface-2); border: 1px solid var(--border); color: #cdd7df;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .controls-table {
+      width: 100%; border-collapse: collapse; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+      font-size: 14px;
+    }
+    .controls-table th, .controls-table td {
+      text-align: left; padding: 11px 16px; border-bottom: 1px solid rgba(40, 58, 71, 0.65);
+    }
+    .controls-table th { color: var(--gold-bright); background: var(--surface-2); font-weight: 700; }
+    .controls-table tr:last-child td { border-bottom: none; }
+    kbd {
+      display: inline-block; padding: 2px 6px; border-radius: 4px;
+      background: #0d151d; border: 1px solid #395061; color: #f4e6c2;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px;
+    }
+
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .shot {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      overflow: hidden;
+    }
+    .shot img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .shot figcaption { padding: 10px 12px; font-size: 13px; color: var(--muted); }
+
+    .cta-banner {
+      margin: 28px 0 12px; padding: 28px 30px; border-radius: 10px;
+      background: linear-gradient(135deg, #162638 0%, #101923 100%);
+      border: 1px solid rgba(216, 184, 115, 0.4);
+      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    }
+    .cta-banner h3 { font-family: Georgia, serif; font-size: 22px; color: #faf0d4; margin-bottom: 4px; }
+    .cta-banner p { font-size: 14px; color: var(--muted); max-width: 56ch; }
+
+    footer {
+      margin-top: 36px; border-top: 1px solid var(--border); padding: 24px 0 36px;
+      font-size: 13px; color: var(--muted);
+    }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .cards, .cards-2, .gallery { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell nav">
+      <a class="brand" href="https://sc117.org/en/">
+        <img src="../../assets/brand/117-white.svg" alt="SC117" />
+        <span>SC117 Games</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#controls">Controls</a>
+        <a href="#gallery">Realms</a>
+        <a href="#pipeline">Agentic Pipeline</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="./play/">Play in Browser &rarr;</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Playable WebGL2 Build &middot; Zero Install</span>
+          <h1>Banners &amp; Shards</h1>
+          <div class="subtitle-zh">魔晶战线 &middot; HD-2D Lane-Strategy RTS</div>
+          <p class="lede">
+            Harvest arcane crystal shards, muster 24 sprite-stacked voxel units—from shield infantry and knights to mages and dragons—and march down curved medieval stone lanes to shatter the crimson fortress.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="./play/">Play Now in Browser &rarr;</a>
+            <a class="btn btn-ghost" href="#pipeline">Our Agentic Dev Tools</a>
+          </div>
+          <p class="hero-note">
+            Runs locally in any WebGL2 browser (Chrome, Edge, Safari, Firefox) with desktop mouse/keyboard and mobile touch HUD support. In-game UI is currently in Chinese; English localization is next on our roadmap.
+          </p>
+        </div>
+        <div class="keyart-frame">
+          <img src="./play/assets/menu-keyart.webp" alt="Banners and Shards key art showing medieval crystal lanes and fortress" />
+          <span class="keyart-badge">Three.js &middot; TypeScript &middot; 30 Hz Deterministic Sim</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats" aria-label="Game highlights">
+      <div class="stat">
+        <span class="stat-num">35 + Endless</span>
+        <span class="stat-label">25 campaign, 5 challenge, 5 rescue stages + Endless Defense</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">24 Units</span>
+        <span class="stat-label">Parametric voxel sprite-stacked troops (8-dir &times; idle/walk/attack)</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">9 Realms</span>
+        <span class="stat-label">Custom spline stone lanes, crystal mines, gates, and lighting moods</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">30 Hz Sim</span>
+        <span class="stat-label">Headless seeded deterministic core for automated AI playtesting</span>
+      </div>
+    </div>
+
+    <section id="features">
+      <div class="section-head">
+        <h2>Core Gameplay &amp; Architecture</h2>
+        <span class="section-sub">Built from scratch in Three.js + Vite + TypeScript</span>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>Tactical Lane Deployment &amp; Rally Flags</h3>
+          <p>Click cards to deploy at your gate, or drag units directly onto a curved lane for forward positioning with quadratic shard-cost scaling. Drag lane chips to plant a Rally Flag (+30% surge for 12s).</p>
+          <div class="tag-row"><span class="tag">gather / siege / defense</span><span class="tag">off-road mining</span></div>
+        </article>
+        <article class="card">
+          <h3>HD-2D Voxel Sprite-Stacking</h3>
+          <p>3D medieval dioramas (castles, farms, crystal veins, torches) paired with baked 8-direction voxel-stacked billboards, selective 1px ink outlines, bloom, tilt-shift depth of field, and procedural WebAudio SFX.</p>
+          <div class="tag-row"><span class="tag">WebGL2</span><span class="tag">Three.js PostFX</span><span class="tag">WebAudio</span></div>
+        </article>
+        <article class="card">
+          <h3>Zero-DOM Deterministic Simulation</h3>
+          <p>Strict separation between pure TypeScript simulation (<code>src/sim/</code>) and read-only rendering (<code>src/render/</code>). Seeded PRNG and symmetric 3-phase ticks ensure identical replays across headless tests and live browsers.</p>
+          <div class="tag-row"><span class="tag">mulberry32</span><span class="tag">Vitest</span><span class="tag">Puppeteer E2E</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="controls">
+      <div class="section-head">
+        <h2>Quick Controls (English Reference)</h2>
+        <span class="section-sub">Works with mouse, keyboard, and touch screens</span>
+      </div>
+      <table class="controls-table">
+        <thead>
+          <tr><th>Input</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Click unit card or <kbd>1</kbd>–<kbd>4</kbd></td><td>Deploy unit onto the active stone lane</td></tr>
+          <tr><td>Drag unit card onto battlefield</td><td>Snap-deploy forward along the nearest lane (small shard surcharge)</td></tr>
+          <tr><td>Click lane / <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd> / <kbd>&larr;</kbd> <kbd>&rarr;</kbd></td><td>Switch active deployment lane</td></tr>
+          <tr><td>Drag lane chip onto a lane</td><td>Plant a Rally Flag (+30% speed &amp; charge burst, 12s duration / 18s cooldown)</td></tr>
+          <tr><td>Left drag / Right drag / Scroll</td><td>Pan camera / Orbit yaw / Zoom (pinch &amp; two-finger rotate on touch)</td></tr>
+          <tr><td><kbd>Space</kbd> / <kbd>F</kbd> / <kbd>M</kbd></td><td>Pause &middot; Toggle 1&times;/2&times; speed &middot; Mute audio</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="gallery">
+      <div class="section-head">
+        <h2>Campaign Realms &amp; Endless Mode</h2>
+        <span class="section-sub">In-game key art and biome banners</span>
+      </div>
+      <div class="gallery">
+        <figure class="shot">
+          <img src="./play/assets/art/act-1.webp" alt="Act I: Heartland Frontier" />
+          <figcaption>Act I &mdash; Emerald Frontier &amp; Crystal Mines</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="./play/assets/art/act-2.webp" alt="Act II: River Crossing" />
+          <figcaption>Act II &mdash; Timberland Bridges &amp; Flank Lanes</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="./play/assets/art/act-3.webp" alt="Act III: Twilight Highland" />
+          <figcaption>Act III &mdash; Arcane Peaks &amp; Aerial Threats</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="./play/assets/art/act-4.webp" alt="Act IV: Ashen Citadel" />
+          <figcaption>Act IV &mdash; Siege Gates &amp; Heavy Armor Waves</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="./play/assets/art/act-5.webp" alt="Act V: Crimson Stronghold" />
+          <figcaption>Act V &mdash; Final Citadel Assault</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="./play/assets/art/endless-banner.webp" alt="Endless Defense Mode" />
+          <figcaption>Endless Defense &mdash; Persistent Army &amp; Between-Wave Upgrades</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="pipeline">
+      <div class="section-head">
+        <h2>Our Agentic Game Dev Pipeline</h2>
+        <span class="section-sub">Two open-source AI agents extracted directly from building Banners &amp; Shards</span>
+      </div>
+      <div class="cards-2">
+        <article class="card">
+          <h3>Playtest Sentinel &mdash; Auto-Playtest &amp; Minimal-Repro Agent</h3>
+          <p>Connects to any deterministic game via a structured State/Action interface, hunts down balance inversions, softlocks, and cheese strategies, shrinks failing runs with Delta-Debugging, verifies replay hashes, and emits ready-to-run Vitest regression tests.</p>
+          <div class="tag-row"><span class="tag">Web QA Studio</span><span class="tag">Node CLI</span><span class="tag">stdio MCP Server</span></div>
+        </article>
+        <article class="card">
+          <h3>VoxelStack Forge &mdash; HD-2D Voxel Creation &amp; Audit Agent</h3>
+          <p>Generates parametric 3D slice-stack models and 8-direction pixel turntables, audits every baked asset against 7 geometric, outline, shadow, and performance-budget invariants, and revises specs in a closed feedback loop until all gates pass.</p>
+          <div class="tag-row"><span class="tag">7-Rule Auditor</span><span class="tag">Three.js Loader Codegen</span><span class="tag">stdio MCP Server</span></div>
+        </article>
+      </div>
+    </section>
+
+    <div class="cta-banner">
+      <div>
+        <h3>Jump Straight Into the Battlefield</h3>
+        <p>Launch the live WebGL2 build directly in your browser&mdash;no account, no download, instant 30 Hz combat.</p>
+      </div>
+      <a class="btn btn-primary" href="./play/">Launch Banners &amp; Shards &rarr;</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <div>&copy; 2026 SC117 &middot; Indie Game &amp; Open-Model Tooling</div>
+      <div class="footer-links">
+        <a href="https://sc117.org/en/">sc117.org</a>
+        <a href="mailto:dev@sc117.org">dev@sc117.org</a>
+        <a href="https://github.com/Scorp1o117" rel="noopener">GitHub</a>
+        <a href="https://x.com/Scorp1o_117" rel="noopener">X @Scorp1o_117</a>
+        <a href="https://huggingface.co/SC117" rel="noopener">Hugging Face</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
