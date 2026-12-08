@@ -1,25 +1,28 @@
 {
-  "$schema_note": "Declarative DNS records for the sc117.org zone. Plain JSON on purpose: no parser dependency, nothing to install. ttl 1 means 'auto' in the Cloudflare API. `comment` starts with the managed-by prefix so infra/dns-apply.mjs knows it owns the record; `why` is the one-line reason the record exists and is not sent to the API.",
+  "$schema_note": "Declarative DNS records for the sc117.org zone. Plain JSON on purpose: no parser dependency, nothing to install. ttl 1 means 'auto' in the Cloudflare API. `comment` starts with the managed-by prefix so infra/dns-apply.mjs knows it owns the record; `why` is the one-line reason the record exists and is not sent to the API. Records in `worker_managed` belong to Cloudflare (represented here only so the file describes the whole zone) and are never created, updated or deleted by the applier; an entry inside `records` may also opt out with \"managed\": false.",
   "zone": "sc117.org",
   "managed_comment_prefix": "managed-by: sc117-infra",
-  "records": [
+  "worker_managed": [
     {
       "name": "sc117.org",
-      "type": "CNAME",
-      "content": "sc117-site.pages.dev",
+      "type": "AAAA",
+      "content": "100::",
       "proxied": true,
       "ttl": 1,
-      "comment": "managed-by: sc117-infra: Cloudflare Pages sc117-site apex (proxied)",
-      "why": "Apex must resolve to the Pages project; proxied so Universal SSL and Always Use HTTPS apply."
-    },
+      "owner": "Cloudflare (Worker custom domain: sc117-org, declared in wrangler.jsonc)",
+      "why": "Cloudflare creates this placeholder AAAA at the apex when sc117.org is attached to the sc117-org Worker as a custom domain. It is read_only in the API, has no comment and cannot be edited by hand, so the applier must skip it: writing a sc117-site.pages.dev CNAME here would fight the Worker and break the apex.",
+      "note": "Recreated automatically by Cloudflare whenever the Worker route/custom domain is (re)deployed. Removing it in the dashboard detaches the apex from the Worker; the way to change it is wrangler.jsonc, not this file."
+    }
+  ],
+  "records": [
     {
       "name": "www.sc117.org",
       "type": "CNAME",
-      "content": "sc117-site.pages.dev",
+      "content": "sc117.org",
       "proxied": true,
       "ttl": 1,
       "comment": "managed-by: sc117-infra: www -> apex 301 via Redirect Rule (proxied)",
-      "why": "www is proxied to the same Pages host so the zone Redirect Rule can answer with a 301 to the apex, keeping path and query."
+      "why": "www is proxied to the apex so the zone Redirect Rule can answer with a 301 to the apex, keeping path and query; the apex itself is served by the sc117-org Worker."
     },
     {
       "name": "plinth.sc117.org",

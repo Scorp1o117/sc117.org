@@ -1,33 +1,46 @@
 #!/usr/bin/env bash
-# scripts/deploy.sh — one command to publish public/ to the Cloudflare Pages
-# project sc117-site (production branch: main).
+# scripts/deploy.sh — EMERGENCY deploy of the sc117.org site.
 #
-#   CLOUDFLARE_API_TOKEN=... ./scripts/deploy.sh            # deploy
+# Normal deploys are automatic: pushing to main builds and deploys the Worker
+# `sc117-org` with Cloudflare Workers Builds, driven by wrangler.jsonc. You do
+# not need this script for a normal release — see INFRASTRUCTURE.md §3 for the
+# current connection status.
+#
+# Use it only when that pipeline is broken or unavailable (Workers Builds out of
+# build minutes, a stuck build, a hotfix while the push is blocked). It runs
+# `wrangler deploy` from the repo root against the same wrangler.jsonc, so the
+# result is the same Worker, the same assets directory and the same custom domain
+# — it just skips CI.
+#
+#   CLOUDFLARE_API_TOKEN=... ./scripts/deploy.sh            # deploy now
 #   ./scripts/deploy.sh --dry-run                           # plan only, no network
 #   ./scripts/deploy.sh --help
 #
 # The token is read from CLOUDFLARE_API_TOKEN and is never echoed, logged or
-# written to disk. Without it the script refuses to run (a --dry-run plan still
+# written to disk. Without it the script refuses to deploy (a --dry-run plan still
 # works, and says the real deploy would be refused).
 #
-# Project: sc117-site   Directory: public/   Branch: main
+# Worker: sc117-org   Assets: public/   Custom domain: sc117.org (wrangler.jsonc)
 # See INFRASTRUCTURE.md for the deployment model, rollback and costs.
 
 set -euo pipefail
 
-PROJECT_NAME="sc117-site"
-BRANCH="main"
-PAGES_HOST="sc117-site.pages.dev"
+WORKER_NAME="sc117-org"
+CONFIG_FILE="wrangler.jsonc"
+SITE_HOST="sc117.org"
 
 DRY_RUN=0
 
 usage() {
   cat <<'EOF'
-scripts/deploy.sh — deploy public/ to the Cloudflare Pages project sc117-site
+scripts/deploy.sh — emergency deploy of the sc117.org Worker (sc117-org)
 
-  CLOUDFLARE_API_TOKEN=... scripts/deploy.sh            deploy public/ to production
-  CLOUDFLARE_API_TOKEN=... scripts/deploy.sh --dry-run  print the plan, make no request
-                                                        (works without a token)
+Normal deploys are automatic: pushing to main triggers Cloudflare Workers Builds.
+Use this only when that pipeline is unavailable.
+
+  CLOUDFLARE_API_TOKEN=... scripts/deploy.sh            deploy the Worker now
+  scripts/deploy.sh --dry-run                           print the plan, make no
+                                                        request (no token needed)
 
 Flags:
   -n, --dry-run   Validate inputs and print what would run; nothing is uploaded.
@@ -59,6 +72,7 @@ die() { echo "error: $*" >&2; exit 1; }
 
 # ---------- preflight (no network) -----------------------------------------
 
+[ -f "$CONFIG_FILE" ] || die "missing $CONFIG_FILE — wrangler deploy needs it to know the Worker name, assets dir and custom domain."
 [ -d "$PUBLIC_DIR" ] || die "missing $PUBLIC_DIR/ — run this from the repo checkout."
 
 required=(
@@ -78,6 +92,13 @@ if [ ! -f "$PUBLIC_DIR/assets/og.png" ]; then
   echo "warning: $PUBLIC_DIR/assets/og.png is missing; OG/Twitter tags point at it." >&2
 fi
 
+# The Worker name in wrangler.jsonc must match what this script reports.
+CONFIG_NAME="$(grep -Eo '"name"[[:space:]]*:[[:space:]]*"[^"]+"' "$CONFIG_FILE" | head -n 1 | sed -E 's/.*"name"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/')"
+[ -n "$CONFIG_NAME" ] || die "$CONFIG_FILE has no \"name\"; refusing to guess which Worker to deploy."
+if [ "$CONFIG_NAME" != "$WORKER_NAME" ]; then
+  die "$CONFIG_FILE declares Worker \"$CONFIG_NAME\" but this script expects \"$WORKER_NAME\" — fix one of them before deploying."
+fi
+
 FILE_COUNT="$(find "$PUBLIC_DIR" -type f | wc -l | tr -d ' ')"
 SIZE="$(du -sh "$PUBLIC_DIR" | cut -f1)"
 
@@ -89,18 +110,18 @@ fi
 # ---------- dry run --------------------------------------------------------
 
 if [ "$DRY_RUN" -eq 1 ]; then
-  echo "sc117.org deploy — DRY RUN"
+  echo "sc117.org deploy — DRY RUN (emergency path; normal deploys are on push to main)"
   echo "  repo            $REPO_ROOT"
+  echo "  config          $CONFIG_FILE (worker $WORKER_NAME)"
   echo "  source dir      $PUBLIC_DIR/ ($FILE_COUNT files, $SIZE)"
-  echo "  pages project   $PROJECT_NAME"
-  echo "  branch          $BRANCH  (production)"
+  echo "  custom domain   $SITE_HOST (declared in $CONFIG_FILE; Cloudflare owns its DNS record)"
   echo "  token           $([ "$HAS_TOKEN" -eq 1 ] && echo 'CLOUDFLARE_API_TOKEN is set (value not shown)' || echo 'CLOUDFLARE_API_TOKEN is NOT set')"
   echo ""
   echo "  would run:"
-  echo "    npx -y wrangler@4 pages deploy $PUBLIC_DIR --project-name $PROJECT_NAME --branch $BRANCH --commit-dirty=true"
+  echo "    wrangler deploy   # from $REPO_ROOT, reads $CONFIG_FILE"
   echo ""
   if [ "$HAS_TOKEN" -eq 1 ]; then
-    echo "  dry run: no request was made. Re-run without --dry-run to upload."
+    echo "  dry run: no request was made. Re-run without --dry-run to deploy."
   else
     echo "  dry run: no request was made."
     echo "  note: without CLOUDFLARE_API_TOKEN the real deploy would refuse to run."
@@ -114,8 +135,9 @@ if [ "$HAS_TOKEN" -ne 1 ]; then
   cat >&2 <<'EOF'
 error: CLOUDFLARE_API_TOKEN is not set — refusing to deploy.
 
-Create a token with the "Cloudflare Pages: Edit" permission on the account that
-owns the sc117-site project, then:
+Create a token with "Workers Scripts: Edit" on the account that owns the
+sc117-org Worker. If the custom domain has to be (re)attached, the token also
+needs "Workers Routes: Edit" and "DNS: Edit" on the sc117.org zone. Then:
 
   export CLOUDFLARE_API_TOKEN=...      # or: CLOUDFLARE_API_TOKEN=... scripts/deploy.sh
 
@@ -134,37 +156,30 @@ else
   echo "note: no local wrangler found; using npx -y wrangler@4" >&2
 fi
 
-echo "deploying $PUBLIC_DIR/ ($FILE_COUNT files, $SIZE) to $PROJECT_NAME ($BRANCH)"
+echo "deploying worker $WORKER_NAME from $PUBLIC_DIR/ ($FILE_COUNT files, $SIZE)"
 
-# Capture output so we can extract the deployment URL; echo it back verbatim.
+# Capture output so we can extract the version id; echo it back verbatim.
 LOG="$(mktemp)"
 cleanup() { rm -f "$LOG"; }
 trap cleanup EXIT
 
 status=0
-if ! "${WRANGLER[@]}" pages deploy "$PUBLIC_DIR" \
-      --project-name "$PROJECT_NAME" \
-      --branch "$BRANCH" \
-      --commit-dirty=true 2>&1 | tee "$LOG"; then
+if ! "${WRANGLER[@]}" deploy 2>&1 | tee "$LOG"; then
   status=1
 fi
 
 if [ "$status" -ne 0 ]; then
-  echo "error: wrangler pages deploy failed; nothing was published." >&2
+  echo "error: wrangler deploy failed; the live site was not changed." >&2
   exit 1
 fi
 
-# Prefer the immutable per-deployment URL, fall back to the project hostname.
-DEPLOY_URL="$(grep -Eo "https://[A-Za-z0-9._-]+\.${PAGES_HOST//./\\.}" "$LOG" | tail -n 1 || true)"
-if [ -z "$DEPLOY_URL" ]; then
-  DEPLOY_URL="$(grep -Eo 'https://[A-Za-z0-9._-]+\.pages\.dev' "$LOG" | tail -n 1 || true)"
-fi
+VERSION_ID="$(grep -Eo 'Current Version ID: *[0-9a-f-]{8,}' "$LOG" | tail -n 1 | sed -E 's/.*: *//' || true)"
 
 echo ""
-if [ -n "$DEPLOY_URL" ]; then
-  echo "deployed: $DEPLOY_URL"
-  echo "live:     https://sc117.org  (custom domain on the same project)"
+if [ -n "$VERSION_ID" ]; then
+  echo "deployed: worker $WORKER_NAME, version $VERSION_ID"
 else
-  echo "deployed, but the deployment URL was not found in wrangler output." >&2
-  echo "check the latest deployment: cf pages deployments list --project-name $PROJECT_NAME" >&2
+  echo "deployed: worker $WORKER_NAME (version id not found in wrangler output)"
 fi
+echo "live:     https://$SITE_HOST  (custom domain on the Worker)"
+echo "verify:   curl -sI https://$SITE_HOST/ && curl -sI https://$SITE_HOST/zh/"
