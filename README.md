@@ -3,7 +3,7 @@
 Static brand site for SC117. No build step, no framework, no third-party requests — the
 files in `public/` are the deployable artifact.
 
-A push to `main` deploys: Cloudflare Workers Builds deploys the assets-only Worker
+A push to `main` deploys: Cloudflare Workers Builds deploys the static-assets Worker
 `sc117-org` from `wrangler.jsonc` (see `INFRASTRUCTURE.md` §3 for the connection status).
 
 ## Preview

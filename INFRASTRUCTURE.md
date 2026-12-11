@@ -67,20 +67,23 @@ Expected serving behaviour, verified with `curl -I` on 2026-12-08:
 
 ## 2. Hosting: the `sc117-org` Worker
 
-The site is an **assets-only Worker**: no server code, no build step, no runtime handler.
-`public/` is uploaded as static assets and Cloudflare serves them directly.
+The site is a static-assets Worker: no build step and almost no server code. `public/` is
+uploaded as static assets and Cloudflare serves them directly. The one script,
+`src/hf-banner.js`, answers only `/support/hf-banner` (the image Hugging Face model cards
+embed) and hands every other request back to the assets, so all other URLs behave exactly as
+before.
 
 | Field | Value |
 |---|---|
 | Worker | `sc117-org` (id `4ed798f6-…-a64c51b4`, script tag `sc117-org`) |
 | Config file | `wrangler.jsonc` at the repo root — the only deploy configuration |
 | `compatibility_date` | `2026-12-08` |
-| Assets | `assets.directory = "./public"`; `html_handling: auto-trailing-slash`, `not_found_handling: none`, `run_worker_first: false`, `base_path: /` |
+| Assets | `assets.directory = "./public"`, `assets.binding = "ASSETS"`; `html_handling: auto-trailing-slash`, `not_found_handling: none`, `run_worker_first: false`, `base_path: /` |
 | Custom domain | `routes: [{ "pattern": "sc117.org", "custom_domain": true }]` — Cloudflare creates and owns the apex DNS record (§1) |
 | `workers.dev` subdomain | **disabled** (`subdomain.enabled = false`); the Worker answers only on `sc117.org` |
 | Live version | version `10` (`4a99e105-…`), deployed `2026-12-08T06:35:00Z` |
-| Observability | off (no logs, no traces) — nothing to observe in an assets-only Worker |
-| Functions / SSR | none; there is no Worker script to invoke, so every request is a static-asset request |
+| Observability | off (no logs, no traces) |
+| Functions / SSR | none, except `/support/hf-banner` (`src/hf-banner.js`), which picks a banner image and falls through to the assets for everything else |
 
 `wrangler.jsonc` is committed and authoritative. Because there is no build step, the file
 does not need a `build` section: `wrangler deploy` uploads `public/` as-is.
@@ -89,7 +92,8 @@ does not need a `build` section: `wrangler deploy` uploads `public/` as-is.
 {
   "name": "sc117-org",
   "compatibility_date": "2026-12-08",
-  "assets": { "directory": "./public" },
+  "main": "src/hf-banner.js",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
   "routes": [{ "pattern": "sc117.org", "custom_domain": true }]
 }
 ```

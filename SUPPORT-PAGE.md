@@ -1,7 +1,8 @@
 # /support — sponsor page (Ko-fi + 爱发电)
 
-Branch `Scorp1o117/support-page`. Nothing pushed, merged or deployed. The site has no build step:
-`public/` is the artifact, so "builds" means `wrangler deploy --dry-run` reads it (verified, see below).
+Branch `Scorp1o117/support-page`, merged into `main` by fast-forward and deployed by Workers
+Builds. The site has no build step: `public/` is the artifact, so "builds" means
+`wrangler deploy --dry-run` reads it (verified, see below).
 
 Link the Hugging Face banners to **`https://sc117.org/support/`** (with the trailing slash) so the
 request is not a redirect.
@@ -18,6 +19,8 @@ request is not a redirect.
 | `public/assets/support/sky-fill.webp`, `sky-fill@2x.webp` | cloud tile cut from the same artwork, continues the sky below the photo (15 and 14 KB) |
 | `public/assets/support/sticker-{kofi,afdian}.webp` | transparent chibi stickers for the two cards (15 and 18 KB) |
 | `public/assets/support/og-banner.jpg`, `og-banner-zh.jpg`, `og.jpg`, `og-zh.jpg`, `og.html` | finished 3:1 banners and their 1200×630 Open Graph letterboxes; `og.html` is the source |
+| `src/hf-banner.js` | the only server code on the site: `/support/hf-banner` (see below) |
+| `public/support/banners/<style>-<lang>.{webp,jpg}` | the six Hugging Face banners (cafe, night, watercolor × en, zh) at 1600×533, 147–339 KB WebP and 186–237 KB JPEG |
 | `public/sitemap.xml` | one added `<url>` for `/support/` with zh / en / x-default alternates |
 | `docs/support-page/` | evidence: screenshots, `evidence.json`, interaction checks, viewport matrix, layout and contrast checks, rendered audits |
 
@@ -167,8 +170,35 @@ The pay button never moves within a tier, and the order control is always visibl
   three system roles with fallbacks; the two "ease-in" hits are continuous loops (sparkles, skeleton
   sheen) that must ease in and out; the 520 ms swap is a large surface; thirteen radius values are
   the chip / card / embed / panel / pill steps.
-- `wrangler deploy --dry-run` reads 111 files from `public/` and makes no request;
+- `wrangler deploy --dry-run` reads 124 files from `public/` and makes no request;
   `scripts/deploy.sh --dry-run` passes its preflight.
+
+## Hugging Face banner endpoint
+
+Model cards embed:
+
+```html
+<a href="https://sc117.org/support/?from=hf"><img src="https://sc117.org/support/hf-banner?r=REPO_NAME"></a>
+```
+
+`GET /support/hf-banner` is answered by `src/hf-banner.js`, the only script on the site; every
+other request still goes straight to the static assets.
+
+- **Language.** The first `Accept-Language` preference decides (highest `q`, header order for
+  ties): `zh`, `zh-CN`, `zh-TW`, `zh-HK`… → the Chinese banner; everything else, including no
+  header at all → the English one.
+- **Style.** One of `cafe`, `night`, `watercolor`, picked at random per request. The `pop`
+  banner is not used.
+- **Format.** `image/webp` when `Accept` lists `image/webp` with a non-zero `q`, otherwise the
+  JPEG fallback. `Content-Type` always matches what is sent.
+- **Headers.** `Cache-Control: public, max-age=600`, `Vary: Accept, Accept-Language`.
+- **`?r=`.** Informational only: it is never read, and no value of it can make the request fail.
+- **Fixed images.** `/support/banners/<style>-<lang>.webp` and `.jpg` are plain static assets,
+  for when one specific picture is wanted.
+
+Checked against `wrangler dev` before the release: 13 header combinations returned the expected
+language, format and headers; 30 requests spread over all three styles; `/`, `/zh/`, `/en/`,
+`/support/`, `/support/zh/`, `/assets/site.css` and `/nope-test` (404) answered as before.
 
 ## Design
 
@@ -225,8 +255,8 @@ here with sharp. The Nano Banana files copied in earlier are gone from the repo.
   `og-banner.jpg` / `og-banner-zh.jpg` (1600×533), letterboxed to 1200×630 in `og.jpg` and
   `og-zh.jpg` so Twitter, Facebook and LinkedIn do not crop their sides. The page's own tags use
   `og.jpg`; `og-zh.jpg` is served by the share link `/support/zh/`.
-- Not used on the page: the night, pop and watercolor banner variants, and the two 3:1 platform
-  headers.
+- Not used on the page itself: the night and watercolor banner variants (the banner endpoint
+  serves them) and the two 3:1 platform headers. The pop variant is not used anywhere.
 
 All page text and every button are real HTML; nothing textual is baked into a page image.
 
