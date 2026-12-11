@@ -1,0 +1,13 @@
+ok   1440x900 cn    runs=42 worst=4.24:1 (needs 3) "SC117" .latin 46px gradient
+ok   1440x900 intl  runs=41 worst=4.54:1 (needs 3) "Support SC117" .grad 46px gradient
+ok   1280x800 cn    runs=41 worst=4.22:1 (needs 3) "SC117" .latin 36px gradient
+ok   1280x800 intl  runs=40 worst=4.52:1 (needs 3) "Support SC117" .grad 36px gradient
+ok   1024x768 cn    runs=41 worst=4.22:1 (needs 3) "SC117" .latin 36px gradient
+ok   1024x768 intl  runs=40 worst=4.43:1 (needs 3) "Support SC117" .grad 36px gradient
+ok   390x844 cn    runs=41 worst=4.48:1 (needs 3) "支持" .grad 26.52px gradient
+ok   390x844 intl  runs=40 worst=4.53:1 (needs 3) "Support SC117" .grad 26.52px gradient
+ok   360x640 cn    runs=41 worst=4.41:1 (needs 3) "支持" .grad 26px gradient
+ok   360x640 intl  runs=38 worst=5.87:1 (needs 4.5) "¥5" .chip-text 15px rgb(26, 79, 214)
+ok   768x1024 cn    runs=41 worst=4.56:1 (needs 3) "支持" .grad 30px gradient
+ok   768x1024 intl  runs=40 worst=4.6:1 (needs 3) "Support SC117" .grad 30px gradient
+every text run passes WCAG AA against the rendered background

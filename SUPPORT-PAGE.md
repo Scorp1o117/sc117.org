@@ -10,15 +10,16 @@ request is not a redirect.
 
 | File | What |
 |---|---|
-| `public/support/index.html` | the page: bilingual markup, inline pre-paint script, Ko-fi iframe, Afdian deep link |
+| `public/support/index.html` | the page: bilingual markup, inline pre-paint script, the sky layer, Ko-fi iframe, Afdian deep link |
 | `public/assets/support.css` | all styles for `/support` only (the home pages keep `tokens.css` / `site.css`) |
-| `public/assets/support.js` | manual controls: language, swap, amount, Ko-fi ready state, iframe focus ring |
+| `public/assets/support.js` | manual controls: language, swap, amount, Ko-fi ready state, iframe focus ring, sky parallax |
 | `public/support/zh/index.html` | Chinese share link: carries the Chinese Open Graph card, then sends the visitor to `/support/?lang=zh&region=cn` |
-| `public/assets/support/hero-{640,960,1280,1600}.webp` | hero art, one picture in four sizes (34 / 64 / 88 / 118 KB) |
+| `public/assets/support/sky-{640,960,1280,1600,1920,2560}.{avif,webp}`, `sky-1280.jpg` | the full-page sky background, one picture in six sizes (AVIF 28–121 KB, WebP 30–176 KB, one JPEG fallback) |
+| `public/assets/support/sky-fill.webp`, `sky-fill@2x.webp` | cloud tile cut from the same artwork, continues the sky below the photo (15 and 14 KB) |
 | `public/assets/support/sticker-{kofi,afdian}.webp` | transparent chibi stickers for the two cards (15 and 18 KB) |
 | `public/assets/support/og-banner.jpg`, `og-banner-zh.jpg`, `og.jpg`, `og-zh.jpg`, `og.html` | finished 3:1 banners and their 1200×630 Open Graph letterboxes; `og.html` is the source |
 | `public/sitemap.xml` | one added `<url>` for `/support/` with zh / en / x-default alternates |
-| `docs/support-page/` | evidence: screenshots, `evidence.json`, interaction checks, viewport matrix, rendered audits |
+| `docs/support-page/` | evidence: screenshots, `evidence.json`, interaction checks, viewport matrix, layout and contrast checks, rendered audits |
 
 No analytics, no third-party script, no CDN, no web font. The only third-party request the page
 makes is the Ko-fi iframe; inside that frame Ko-fi loads its own things (PayPal, Google Tag Manager,
@@ -38,7 +39,7 @@ shift: 0 on all four main shots).
    Everything else → Ko-fi first, English UI.
 
 Both cards are always on the page; the region only decides which one is first, and the first one
-gets the gradient hairline, the "推荐 / Recommended" badge and the tinted surface. The swap control
+gets the gradient hairline, the "推荐 / Recommended" badge and the stronger shadow. The swap control
 (`换一下 / Swap`) flips the order, animates the two cards past each other on opposite arcs, announces
 the change in a live region, and remembers the choice. The language links are real links
 (`?lang=…`), so they also work without JavaScript.
@@ -47,20 +48,35 @@ Checked with ten locale / time-zone pairs (en-US + New York, zh-CN + Shanghai, e
 zh-TW + New York, en-GB + London, ja-JP + Tokyo, en-US + Hong Kong, en-US + Taipei, en-US +
 Singapore, fr-FR + Paris): all ten produced the expected language and order.
 
-### Screen height
+### Layout and screen size
+
+The sky picture is the background of the whole page: a fixed layer that always spans the viewport
+width and is anchored top-left, so the girl keeps her place while the page scrolls. The title block
+and the two cards are frosted glass on top of it.
+
+- **Desktop (≥ 900 px).** The left 44.5 % of the page is the girl's; the title block and the cards
+  sit in the right column over the open sky. From 1180 px the two cards are side by side (324 px
+  each at 1280, 369 px at 1440); from 900 to 1179 px they stack in the right column, where they
+  have room. The order control sits in the title block's top-right corner.
+- **Phones and tablets (< 900 px).** The photo is a band in the top 52 % of the viewport: her face
+  shows between the header and the title block, which sits at 31 % of the band; the cards follow
+  over the sky. The order control moves into the header row, left of the language switch.
 
 The Ko-fi panel is 560 px tall and its pay button ends 498 px into it, so what sits above the panel
 decides whether paying needs a scroll. The page removes the least important thing first:
 
-| Viewport height | What changes |
+| Viewport | What changes |
 |---|---|
-| ≥ 840 px | full hero with the art band |
-| < 840 px | no art band; on desktop the headline and the two support lines share one row |
-| < 765 px | the reassurance line moves under the cards; tighter header, deck head and cards |
-| < ~710 px (phones) / 716 px (desktop) | with Ko-fi first the hero is hidden (the panel carries its own "Support SC117" line); with 爱发电 first the headline stays |
-| < ~640 px (phones) / 660 px (desktop) | the swap control moves into the header row |
+| desktop, ≥ 840 px high | eyebrow, headline, tagline and the reassurance line in the title block |
+| desktop, < 840 px high | no eyebrow, no reassurance line (it moves under the cards); tighter title block |
+| desktop, < 740 px high | with Ko-fi first the title block is hidden (the panel carries its own "Support SC117" line); with 爱发电 first it stays |
+| desktop, < 660 px high | the order control moves into the header row |
+| phones, ≥ 840 px high | headline and tagline over the photo |
+| phones, < 840 px high | with Ko-fi first the title block is hidden; with 爱发电 first it stays |
+| any, < 765 px high | tighter cards; the sticker ends above the second line of the lede |
+| any, ≤ 340 px wide | the lede drops to 13 px and the sticker to 72 px, so the lede stays on one line |
 
-The swap control and the pay button never move.
+The pay button never moves within a tier, and the order control is always visible.
 
 ## What was verified
 
@@ -94,7 +110,9 @@ The swap control and the pay button never move.
 
 - The embed `https://ko-fi.com/sc117/?hidefeed=true&widget=true&embed=true&preview=true` returns
   200 **without** `X-Frame-Options` to a normal browser user agent, and the panel renders inside the
-  page: "Support SC117", One time / Monthly, amount, Display name, Your message, "Tip $5".
+  page: "Support SC117", One time / Monthly, amount, Display name, Your message, "Tip $5". In the
+  narrowest card used here (a 1280 px window, where the frame is 288 px wide) the panel still
+  renders in full.
 - The panel posts a postrobot handshake from origin `https://ko-fi.com` to its parent once it is up
   (about 3.3 s after navigation in the tests). The page uses that message as its ready signal: the
   skeleton fades out when it arrives, and if no message arrives within 9 s the page shows "支付面板
@@ -106,25 +124,39 @@ The swap control and the pay button never move.
   `X-Frame-Options: SAMEORIGIN`). It did so for headless default user agents every time, and for a
   normal user agent after several rapid loads from one address. That is why the fallback notice and
   the always-visible link exist. The screenshots in `docs/support-page/screenshots/` were taken
-  with a normal Chrome/Edge user agent, where the panel loaded every time.
+  with a normal Chrome/Edge user agent; the script retries a shot until the panel is up (1–3
+  attempts) and records the attempt count in `evidence.json`.
 
 ### Render checks (real Edge through playwright-core, local static server)
 
 - `docs/support-page/screenshots/`: desktop 1440×900 and mobile 390×844 in zh and en, the loaded
   panel on its own, the first paint with the skeleton, the blocked fallback, the swap mid-flight,
   the no-JavaScript page, and the 1024×768 and 360×640 layouts.
-- `evidence.json`: per shot the detected language and region, paint timings, layout shift (0), card
-  and button boxes, and where the Ko-fi pay button ended up in the viewport.
+- `evidence.json`: per shot the detected language and region, paint timings, largest contentful
+  paint, layout shift (0), card and button boxes, and where the Ko-fi pay button ended up in the
+  viewport.
 - `viewport-matrix.txt`: 17 viewports × both regions. The primary pay control is inside the first
   screen in every case from 360×640 up, with no horizontal overflow anywhere. Ko-fi pay button
-  bottom: 893 px at 1440×900, 830 px at 390×844, 796 px at 360×844, 595 px at 360×640, 758 px at
-  1024×768. The one miss is 320×568 with Ko-fi first (button at 578–624 px), below the 360 px
-  floor in the brief.
-- `interaction-checks.txt`: 41 of 41 pass — detection for ten locales, swap (order, DOM order,
-  hint, live region, persistence, URL clean-up, mid-flight motion), amount chips and custom amount
-  (link, label, invalid amounts blocked with focus moved to the field), language switch, URL
-  parameters beating the stored choice, same-tab payment links, tab order and focus rings, arrow
-  keys in the amount group, no-JavaScript fallback, reduced motion.
+  bottom: 795 px at 1440×900, 802 px at 390×844, 799 px at 360×844, 634 px at 360×640, 737 px at
+  1024×768, 755 px at 1280×800 and at 1366×768. The one miss is 320×568 with Ko-fi first (button at
+  588–634 px), below the 360 px floor in the brief.
+- `layout-checks.txt`: 20 viewports × both regions. Nothing covers the title, a badge, a link, the
+  order control, the amount chips, a pay button, the lede, a trust item or the "why" list; no text
+  leaves its box; the content column starts clear of the girl (her body ends at about 41 % of the
+  photo's width, the column starts at 44.5 %); no horizontal overflow. The stickers are 100 px tall
+  on desktop (80 px on phones, 78 px on short screens, 72 px below 340 px) in each card's top-right
+  corner.
+- `contrast-checks.txt`: every visible text run in six viewports × both regions, measured against
+  the lightest (or darkest) pixel actually painted behind it. All pass WCAG AA; the worst large
+  text is the gradient headline at 4.22:1 (needs 3:1) and the worst body text is the selected amount
+  chip at 5.87:1 (needs 4.5:1).
+- `interaction-checks.txt`: 47 of 47 pass — detection for ten locales, swap (order, DOM order,
+  hint, live region, persistence, URL clean-up, motion through many in-between positions on an
+  arc), amount chips and custom amount (link, label, invalid amounts blocked with focus moved to
+  the field), language switch, URL parameters beating the stored choice, same-tab payment links, tab
+  order and focus rings, arrow keys in the amount group, no-JavaScript fallback, sky parallax
+  (follows the scroll, eases in, settles without lean, starts unshifted), reduced motion (swap is
+  instant, ambient animation off, the sky does not drift).
 - `rendered-audit-without-kofi.md`: design-director rendered audit with the Ko-fi frame replaced by
   a local stub of the same size — **passed** at 1440×900, 1024×768, 390×844, 360×640 and 320×568
   (0 overflow, 0 contrast failures, 0 small targets, 0 missing or obscured focus, 0 console errors,
@@ -135,29 +167,37 @@ The swap control and the pay button never move.
   three system roles with fallbacks; the two "ease-in" hits are continuous loops (sparkles, skeleton
   sheen) that must ease in and out; the 520 ms swap is a large surface; thirteen radius values are
   the chip / card / embed / panel / pill steps.
-- `wrangler deploy --dry-run` reads 100 files from `public/` and makes no request;
+- `wrangler deploy --dry-run` reads 111 files from `public/` and makes no request;
   `scripts/deploy.sh --dry-run` passes its preflight.
 
 ## Design
 
-Direction: the banner, made usable. Ice-blue ground, saturated blue gradient, white cards, the heavy
-italic display line, sparkles and diagonal light streaks all come from the Hugging Face banner the
-visitor just clicked; the payment controls are the plainest, most solid things on the page (one
-saturated button, one white panel). The hero is the sky picture with the headline on its open sky
-inside a frosted panel, the same construction as the finished banners. Typography is system-only:
-Segoe UI Variable / system-ui for display and text, a monospace for the eyebrow and the wordmark.
+Direction: the banner, made usable, with the approved sky artwork as the whole page. The picture is
+fixed behind everything; the title block, the two cards and the line under the cards are frosted
+glass (a white tint over a blur, with a 95 % white fallback where `backdrop-filter` is missing, as
+in old WeChat or QQ webviews). Ice-blue ground, saturated blue gradient, the heavy italic display
+line and the sparkles come from the Hugging Face banner the visitor just clicked; the payment
+controls are still the plainest, most solid things on the page (one saturated button, one white
+panel, nothing decorative near them). Typography is system-only: Segoe UI Variable / system-ui for
+display and text, a monospace for the eyebrow and the wordmark.
+
+The headline's gradient span is an inline-block with room on its right: an italic glyph leans past
+its advance width, and with `background-clip: text` the overhang has no background to paint on, so
+the last "7" of SC117 lost its top-right corner. The fix was checked on zoomed crops of the
+rendered title at 1440, 390 and 360 px in both languages.
 
 Motion is physical and never in front of a payment control: the selected chip's marker slides with a
 slight overshoot, the button's arrow travels on a curve because x and y ease differently, the two
-cards swap along opposite arcs, sparkles and the skeleton sheen ease in and out. Nothing on the
-payment path animates in on load. `prefers-reduced-motion: reduce` turns all of it into instant
-state changes.
+cards swap along opposite arcs, sparkles and the skeleton sheen ease in and out, and the sky drifts
+up slightly slower than the page scrolls — it follows the scroll position with an eased step and
+leans a few pixels sideways while it moves, so it starts and stops softly on a slight curve.
+Nothing on the payment path animates in on load. `prefers-reduced-motion: reduce` turns all of it
+into instant state changes and the sky stays put.
 
 Accessibility: one `h1`, labelled landmarks, a skip link, visible focus rings on every control
 including the iframe (the parent document gets no focus event when the focus enters a frame, so
 `support.js` marks it one tab stop ahead), 44 px touch targets, labelled iframe, live region for the
-swap, `color-scheme: light`. Text contrast was measured: white on the button gradient stays at or
-above 5.2:1, body text at 7.9:1 and the faintest text at 5.0:1 on the canvas.
+swap, `color-scheme: light`. Text contrast was measured on the rendered page (see above).
 
 **Conflict with the old contract, on purpose.** `SPEC.md` and `README.md` (both older than the
 current home pages) say brand blue may appear only inside the 117 mark. The brief for this page asks
@@ -170,11 +210,17 @@ touch nothing else. If the Basalt rule is still binding, this page is the file t
 The page uses the GPT Image set from `D:\Workspace\sc117-assets\sponsor-2026-12\gpt\`, converted
 here with sharp. The Nano Banana files copied in earlier are gone from the repo.
 
-- hero: `hero-sky.png` (1672×941) → four WebP sizes, one picture with `srcset` / `sizes` and a
-  responsive preload. It is the LCP image: 34–64 KB on phones, 88 KB on a 1× desktop.
+- sky: `hero-sky.png` (1672×941), cropped to its right 1472 px so the girl sits in the left ~41 %
+  of the frame → six AVIF and six WebP sizes plus one JPEG fallback, as a `<picture>` with
+  `srcset` / `sizes` and a preload of the AVIF set. It is the largest paint on the page: 28–48 KB
+  on phones, 67–80 KB on a 1× desktop. The old four hero sizes are deleted.
+- continuation: the bottom-right quarter of the same picture (clouds) as `sky-fill.webp` and a 2×
+  size, flipped so the cloud sea continues the bottom edge of the photo where the photo is shorter
+  than the viewport (phones, 4:3 windows).
 - cards: `sticker-kofi-mug.png` and `sticker-afdian-heart.png`, trimmed and scaled to 228 px high
-  WebP with alpha (15 and 18 KB). Each stands on its card's top-left corner, out of flow, so the
-  head row keeps its height and the pay button does not move.
+  WebP with alpha (15 and 18 KB). Each peeks out of its card's top-right corner, out of flow and
+  behind the Ko-fi panel, and the lede's first line is kept clear of it by a float the width of
+  the sticker, so no text or control is covered and the pay button does not move.
 - Open Graph: `hf-banner-en-cafe.png` and `hf-banner-zh-cafe.png` (2172×724, text baked in) →
   `og-banner.jpg` / `og-banner-zh.jpg` (1600×533), letterboxed to 1200×630 in `og.jpg` and
   `og-zh.jpg` so Twitter, Facebook and LinkedIn do not crop their sides. The page's own tags use
@@ -194,11 +240,20 @@ All page text and every button are real HTML; nothing textual is baked into a pa
    English default.
 2. **WeChat crops share images to 5:4**, which would cut the sides of the 3:1 banner inside the
    letterbox. A 5:4 card would be a separate asset.
-3. **Short phones with Ko-fi first.** Below about 640 px of viewport height (for example an iPhone SE
-   in Safari with both toolbars showing) the Tip button is partly below the fold; the panel is
-   visible and a short scroll reaches it. With 爱发电 first every tested size fits.
+3. **Short phones with Ko-fi first.** Below 840 px of viewport height (for example an iPhone SE in
+   Safari with both toolbars showing) the title block is hidden so the Tip button stays in the
+   first screen, and the photo is then only visible through the frosted card and in the gaps. With
+   爱发电 first the title block stays at every height tested.
 4. **Ko-fi panel language.** The panel is English only; the Chinese card says "面板为英文界面".
 5. **Dark mode** is not implemented (light only), as the brief allowed.
-6. **The check scripts** (server, screenshot, matrix, interaction and audit drivers) are in
-   `D:\Workspace\_scratch\pw`, outside the repo, because they need `playwright-core`, `sharp` and a
-   local Edge. Say if they should be committed.
+6. **The check scripts** (server, screenshot, matrix, layout, contrast, interaction and audit
+   drivers) are in `D:\Workspace\_scratch\pw`, outside the repo, because they need
+   `playwright-core`, `sharp` and a local Edge. Say if they should be committed.
+7. **Largest contentful paint on wide desktop windows.** With the photo covering the whole
+   viewport, Chromium defers it to the compositor and reports the cloud tile as the LCP element
+   (96–148 ms locally, once 588 ms on a cold browser); on narrower or taller windows and on phones
+   it reports the photo itself (100–132 ms). The photo is preloaded with high priority either way.
+8. **Narrow desktop windows.** Between 900 and 1179 px the cards stack in the right column, so the
+   second card's pay control is below the fold (the first card's is in the first screen). From
+   1180 px both are side by side. At 1280 px the English lede on the 爱发电 card wraps to three
+   lines because of the sticker.

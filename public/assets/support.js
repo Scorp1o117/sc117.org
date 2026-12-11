@@ -256,6 +256,48 @@
   document.addEventListener('focusin', syncEmbedFocus);
   document.addEventListener('focusout', syncEmbedFocusSoon);
 
+  /* ---------- sky parallax ---------- */
+
+  /* The sky layer is fixed to the viewport. As the page scrolls it drifts up a little slower
+     than the content, following the scroll position with an eased step, so it starts and stops
+     softly; while it moves it leans a few pixels sideways and settles back, so the path is a
+     slight curve. Transform only, so nothing reflows. Nothing moves with reduced motion. */
+  var skyLayer = document.getElementById('sky-layer');
+
+  if (skyLayer && !reduceMotion) {
+    var SHIFT = 56;
+    var pos = 0;
+    var target = 0;
+    var raf = 0;
+
+    var readScroll = function () {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      target = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    };
+
+    var paint = function () {
+      var lean = Math.max(-6, Math.min(6, (target - pos) * 150));
+      skyLayer.style.transform = 'translate3d(' + lean.toFixed(2) + 'px,' + (-pos * SHIFT).toFixed(2) + 'px,0) scale(1.03)';
+    };
+
+    var step = function () {
+      pos += (target - pos) * 0.09;
+      if (Math.abs(target - pos) < 0.0006) { pos = target; raf = 0; }
+      paint();
+      if (raf) raf = requestAnimationFrame(step);
+    };
+
+    var kick = function () {
+      readScroll();
+      if (!raf) raf = requestAnimationFrame(step);
+    };
+
+    window.addEventListener('scroll', kick, { passive: true });
+    window.addEventListener('resize', kick, { passive: true });
+    readScroll();
+    paint();
+  }
+
   /* ---------- init ---------- */
 
   orderDom();

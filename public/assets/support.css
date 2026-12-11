@@ -1,12 +1,12 @@
 /* SC117 — /support (sponsor page).
    Self-contained: the home pages keep tokens.css / site.css, this file only styles /support.
 
-   AESTHETIC RATIONALE: the palette, the diagonal light streaks, the sparkles and the heavy
-   italic display line are taken from the Hugging Face banner that links to this page
-   (ice-blue ground, saturated blue gradient, white cards, the 117 mark). A visitor who
-   clicks "Support on Ko-fi" in a model card should land in the same world, not in a
-   different design system. The payment controls are therefore the plainest, most solid
-   things on the page: one saturated button, one white panel, nothing decorative near them. */
+   AESTHETIC RATIONALE: the palette, the sparkles and the heavy italic display line are taken
+   from the Hugging Face banner that links to this page (ice-blue ground, saturated blue
+   gradient, white cards, the 117 mark). The approved sky artwork is the background of the
+   whole page; every panel on top of it is frosted glass, so the page reads as one picture.
+   The payment controls are still the plainest, most solid things on the page: one saturated
+   button, one white panel, nothing decorative near them. */
 
 :root {
   color-scheme: light;
@@ -39,6 +39,9 @@
   --sp-shell: 1180px;
   --sp-gutter: clamp(14px, 4vw, 40px);
   --sp-radius: 20px;
+  /* the sky photo on phones: the girl sits in the top band, behind the header and the title */
+  --sky-h: 52vh;
+  --header-h: 44px;
   /* type */
   --sp-display: 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
   --sp-text: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
@@ -130,16 +133,104 @@ html[data-region="cn"] .card--kofi { order: 2; }
 html[data-region="intl"] .card--kofi { order: 1; }
 html[data-region="intl"] .card--afdian { order: 2; }
 
+/* ---------- full-bleed sky ----------
+   assets/support/sky-*.{avif,webp}: one picture in six sizes, the girl in the left ~41% and
+   open sky on the right. The layer is fixed to the viewport and the photo always spans the
+   viewport width, anchored top-left, so the girl keeps her place while the page scrolls and
+   the title and the cards stay over the open sky. Where the photo is shorter than the layer
+   (phones, 4:3 windows) it melts into a cloud tile cut from the same artwork. support.js adds
+   a slight eased parallax on scroll; without it the layer simply stays put. */
+
+.sky {
+  position: fixed;
+  inset: 0;
+  /* behind the content, in front of the page background */
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(180deg, #5E9BEA 0%, #9CC3F5 42%, #DCE9FB 100%);
+}
+
+.sky-layer {
+  position: absolute;
+  inset: 0 0 -80px 0;
+  /* a little larger than the viewport, so the sideways lean never shows an edge */
+  transform: scale(1.03);
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* the photo box is exactly as tall as the picture, so the tile can start where the fade does */
+.sky-photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+}
+
+/* positioned after the tile in the DOM, so the photo is painted on top of it */
+.sky-photo picture { display: block; position: relative; }
+
+/* the cloud tile below the photo: an <img>, so the browser finds it as early as the photo */
+.sky-fill {
+  position: absolute;
+  top: 84%;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: calc(100vh + 80px);
+  object-fit: cover;
+  object-position: 50% 100%;
+  /* flipped, so the cloud sea continues the bottom edge of the photo */
+  transform: scaleY(-1);
+}
+
+/* never taller than the viewport: on wide windows the picture is cropped at the bottom
+   instead of running past the fold */
+.sky-photo-img {
+  width: 100%;
+  height: auto;
+  max-height: 100vh;
+  object-fit: cover;
+  object-position: 0 0;
+}
+
+/* the photo does not reach the bottom of the layer: fade it into the cloud tile */
+@media (max-aspect-ratio: 1564/1000) {
+  .sky-photo-img {
+    -webkit-mask-image: linear-gradient(180deg, #000 0 84%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0 84%, transparent 100%);
+  }
+}
+
+/* ---------- frosted glass ----------
+   White tint strong enough for every text on it to pass WCAG AA over the darkest part of the
+   sky. Browsers without backdrop-filter (old WeChat / QQ webviews) get the solid fallback. */
+
+.glass {
+  border: 1px solid rgba(255, 255, 255, .82);
+  background: rgba(255, 255, 255, .95);
+  box-shadow: 0 18px 40px -26px rgba(8, 28, 72, .6), inset 0 1px 0 rgba(255, 255, 255, .7);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: rgba(255, 255, 255, .8);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+  }
+}
+
 /* ---------- header ---------- */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(244, 249, 255, .9);
+  background: rgba(244, 249, 255, .92);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
   backdrop-filter: blur(14px) saturate(160%);
-  border-bottom: 1px solid var(--sp-hair-2);
+  border-bottom: 1px solid rgba(255, 255, 255, .7);
 }
 
 .header-inner {
@@ -147,7 +238,7 @@ html[data-region="intl"] .card--afdian { order: 2; }
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 44px;
+  min-height: var(--header-h);
 }
 
 .brand {
@@ -207,84 +298,36 @@ html[data-lang="en"] .lang-link[data-set-lang="en"] {
   color: #fff;
 }
 
-/* ---------- hero ---------- */
+/* ---------- page column ----------
+   Desktop: the left 44.5% of the page belongs to the girl, the title and the cards sit in the
+   right column over the open sky. Phones: one column, the title over the top of the photo. */
 
-.hero {
+.page {
   position: relative;
-  overflow: hidden;
 }
 
-/* diagonal light streaks, top right, as on the banner */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(118deg, rgba(51, 190, 246, 0) 0 22px, rgba(51, 190, 246, .11) 22px 26px, rgba(51, 190, 246, 0) 26px 50px);
-  -webkit-mask-image: radial-gradient(62% 130% at 100% 0%, #000 0%, transparent 72%);
-  mask-image: radial-gradient(62% 130% at 100% 0%, #000 0%, transparent 72%);
-}
-
-/* dot grid, top right */
-.hero::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 240px;
-  height: 130px;
-  pointer-events: none;
-  background-image: radial-gradient(rgba(34, 89, 207, .26) 1.2px, transparent 1.4px);
-  background-size: 12px 12px;
-  -webkit-mask-image: radial-gradient(72% 92% at 100% 0%, #000 0%, transparent 74%);
-  mask-image: radial-gradient(72% 92% at 100% 0%, #000 0%, transparent 74%);
-}
-
-.hero-inner {
+.page-col {
   position: relative;
-  z-index: 1;
-  display: grid;
-  gap: 8px;
-  padding-bottom: 8px;
-}
-
-/* Art layer: assets/support/hero-{640,960,1280,1600}.webp, one picture in four sizes, mascot on
-   the left and open sky on the right for the headline. It is hidden on short screens so the
-   payment controls stay in the first viewport. To change the art, replace the four files. */
-.hero-art {
-  position: relative;
-  display: none;
-  height: 100px;
-  margin-inline: calc(-1 * var(--sp-gutter));
-  overflow: hidden;
-}
-
-.hero-art img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 17%;
-}
-
-.hero-art::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 34%;
-  background: linear-gradient(180deg, rgba(244, 249, 255, 0), var(--sp-canvas));
-}
-
-.hero-copy {
-  position: relative;
-  display: grid;
-  gap: 6px;
   min-width: 0;
+  padding-inline: var(--sp-gutter);
+}
+
+/* ---------- title block ---------- */
+
+.title {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  margin-top: calc(var(--sky-h) * .31 - var(--header-h));
+  padding: 10px 12px;
+  border-radius: 16px;
 }
 
 .eyebrow {
   display: none;
   margin: 0;
-  color: var(--sp-ink-3);
+  color: var(--sp-ink-2);
   font-family: var(--sp-mono);
   font-size: 11px;
   line-height: 1.5;
@@ -294,7 +337,7 @@ html[data-lang="en"] .lang-link[data-set-lang="en"] {
 .hero-title {
   margin: 0;
   font-family: var(--sp-display);
-  font-size: clamp(34px, 9vw, 46px);
+  font-size: clamp(24px, 6.8vw, 30px);
   font-style: italic;
   font-weight: 850;
   line-height: 1.04;
@@ -315,12 +358,19 @@ html[data-lang="zh"] .hero-title {
   letter-spacing: -.03em;
 }
 
-/* gradient display line; a solid colour is the fallback when background-clip is missing */
-.grad { color: var(--sp-action); }
+/* gradient display line; a solid colour is the fallback when background-clip is missing.
+   The span is an inline-block with room on the right: an italic glyph leans past its advance
+   width, and with background-clip: text the overhang has no background to paint on, so the last
+   "7" of SC117 lost its top-right corner. */
+.grad {
+  display: inline-block;
+  padding-right: .14em;
+  color: var(--sp-action);
+}
 
 @supports ((background-clip: text) or (-webkit-background-clip: text)) {
   .grad {
-    background: linear-gradient(100deg, #1A4FD6 0%, #1B63E6 52%, #1C86EE 100%);
+    background: linear-gradient(100deg, #1A4FD6 0%, #1B63E6 52%, #1A6BE0 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -330,7 +380,7 @@ html[data-lang="zh"] .hero-title {
 .tagline {
   margin: 0;
   color: var(--sp-ink);
-  font-size: clamp(17px, 4.6vw, 22px);
+  font-size: clamp(14px, 3.9vw, 18px);
   font-weight: 750;
   line-height: 1.25;
   letter-spacing: -.005em;
@@ -342,21 +392,32 @@ html[data-lang="zh"] .hero-title {
   gap: 8px;
   margin: 2px 0 0;
   color: var(--sp-ink-2);
-  font-size: 13.5px;
+  font-size: clamp(12px, 3.2vw, 14px);
   line-height: 1.5;
   text-wrap: balance;
 }
 
 .reassure-icon {
   flex: none;
-  width: 10px;
-  height: 10px;
-  margin-top: 6px;
+  width: 8px;
+  height: 8px;
+  margin-top: 5px;
   fill: currentColor;
   color: var(--sp-cyan-deep);
 }
 
-.reassure--below { display: none; }
+/* phones keep the line under the cards, so the title block stays short */
+.title .reassure { display: none; }
+
+.reassure--below {
+  display: none;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 13.5px;
+}
+
+.reassure--below .reassure-icon { width: 10px; height: 10px; margin-top: 6px; }
 
 /* Chinese has no spaces: keep each sentence whole so a wrap never splits a word */
 .nb { display: inline-block; }
@@ -375,32 +436,29 @@ html[data-lang="zh"] .reassure { text-wrap: normal; }
   animation: sp-twinkle 6.4s var(--sp-ease-in-out) infinite;
 }
 
-.spark--a { top: -2px; right: 0; }
-.spark--b { top: 44px; right: 7%; width: 11px; height: 11px; color: var(--sp-action-2); animation-duration: 7.8s; animation-delay: -2.2s; }
-.spark--c { bottom: -4px; right: 2%; width: 13px; height: 13px; color: var(--sp-mint); animation-duration: 5.6s; animation-delay: -4.1s; }
+.spark--a { top: -10px; left: -8px; }
+.spark--b { top: auto; bottom: -8px; right: 12%; width: 11px; height: 11px; color: var(--sp-action-2); animation-duration: 7.8s; animation-delay: -2.2s; }
+.spark--c { display: none; }
 
 @keyframes sp-twinkle {
   0%, 100% { opacity: .22; transform: scale(.82) rotate(-6deg); }
   50% { opacity: .95; transform: scale(1) rotate(8deg); }
 }
 
-/* ---------- deck ---------- */
-
-.deck { padding: 2px 0 44px; }
+/* ---------- order control ----------
+   Desktop: the hint and the Swap button sit in the title block's top-right corner, so they
+   cost no height above the cards. Phones: the button moves into the header row. */
 
 .deck-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 44px;
-  margin-bottom: 4px;
+  min-height: 0;
+  margin: 0;
 }
 
 .deck-hint {
   margin: 0;
-  color: var(--sp-ink-3);
+  color: var(--sp-ink-2);
   font-size: 13px;
+  line-height: 26px;
 }
 
 .deck-hint b { color: var(--sp-ink); font-weight: 750; }
@@ -438,20 +496,23 @@ html[data-lang="zh"] .reassure { text-wrap: normal; }
 
 .swap:active { transform: scale(.97); }
 
+/* ---------- deck ---------- */
+
+.deck { padding: 12px 0 44px; }
+
 .deck-grid { display: grid; gap: 14px; }
 
 /* ---------- card ---------- */
 
 .card {
   position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   gap: 10px;
   min-width: 0;
   padding: 12px;
-  border: 1px solid var(--sp-hair);
   border-radius: var(--sp-radius);
-  background: var(--sp-surface);
   transition: box-shadow .35s var(--sp-ease-out), background-color .35s ease, border-color .35s ease;
 }
 
@@ -471,14 +532,13 @@ html[data-lang="zh"] .reassure { text-wrap: normal; }
   transition: opacity .35s var(--sp-ease-out);
 }
 
-html[data-region="cn"] .card--afdian,
-html[data-region="intl"] .card--kofi {
-  background: linear-gradient(180deg, var(--sp-surface-tint) 0%, var(--sp-surface) 46%);
-  box-shadow: 0 26px 50px -32px rgba(26, 79, 214, .6), 0 2px 6px -2px rgba(11, 27, 58, .08);
-}
-
 html[data-region="cn"] .card--afdian::before,
 html[data-region="intl"] .card--kofi::before { opacity: 1; }
+
+html[data-region="cn"] .card--afdian,
+html[data-region="intl"] .card--kofi {
+  box-shadow: 0 26px 50px -30px rgba(26, 79, 214, .7), 0 2px 6px -2px rgba(11, 27, 58, .1), inset 0 1px 0 rgba(255, 255, 255, .7);
+}
 
 .card-head {
   display: flex;
@@ -486,7 +546,8 @@ html[data-region="intl"] .card--kofi::before { opacity: 1; }
   align-items: center;
   gap: 2px 10px;
   min-height: 30px;
-  padding-left: 44px;
+  /* keeps the title, the badge and the link clear of the sticker in the corner */
+  padding-right: 43px;
 }
 
 .card-title {
@@ -519,15 +580,16 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
 
 .card-head-link { margin-left: auto; }
 
-/* sticker: a chibi standing on the card's top-left corner. It is out of flow, so the head row
-   keeps its height and the pay button does not move. */
+/* sticker: a chibi peeking out of the card's top-right corner. It is out of flow, sits behind
+   the Ko-fi panel and ends above the second line of the lede, so it never covers text or a
+   control and the pay button does not move. */
 .sticker {
   position: absolute;
-  top: -4px;
-  left: 8px;
-  z-index: 2;
+  top: -7px;
+  right: -6px;
+  z-index: 1;
   width: auto;
-  height: 52px;
+  height: 80px;
   pointer-events: none;
   filter: drop-shadow(0 6px 8px rgba(8, 28, 72, .28));
 }
@@ -540,6 +602,15 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
   color: var(--sp-ink-2);
   font-size: 14px;
   line-height: 1.55;
+}
+
+/* a float the width of the sticker keeps the first line of the lede clear of it; the following
+   lines run under the sticker, which has already ended above them */
+.card-lede::before {
+  content: "";
+  float: right;
+  width: 43px;
+  height: 21px;
 }
 
 /* ---------- amount chips ---------- */
@@ -770,12 +841,12 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
 .why {
   margin-top: auto;
   padding-top: 14px;
-  border-top: 1px solid var(--sp-hair-2);
+  border-top: 1px solid var(--sp-hair);
 }
 
 .why-title {
   margin: 0 0 10px;
-  color: var(--sp-ink-3);
+  color: var(--sp-ink-2);
   font-size: 12.5px;
   font-weight: 750;
 }
@@ -794,7 +865,7 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
   gap: 10px;
   padding: 9px 12px;
   border-radius: 12px;
-  background: var(--sp-canvas);
+  background: rgba(244, 249, 255, .92);
   color: var(--sp-ink-2);
   font-size: 13px;
   line-height: 1.5;
@@ -819,7 +890,7 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
   font-size: 13.5px;
   font-weight: 700;
   text-decoration: underline;
-  text-decoration-color: var(--sp-hair);
+  text-decoration-color: var(--sp-ink-3);
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   transition: color .2s ease, text-decoration-color .2s ease;
@@ -832,6 +903,7 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
 
 .embed {
   position: relative;
+  z-index: 2;
   height: 560px;
   overflow: hidden;
   border: 1px solid var(--sp-hair-2);
@@ -941,13 +1013,16 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
 
 .noscript-note {
   margin: 14px 0 0;
-  color: var(--sp-ink-3);
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: var(--sp-ink-2);
   font-size: 12.5px;
 }
 
 /* ---------- footer ---------- */
 
 .site-footer {
+  position: relative;
   background: #0B1220;
   color: #C9D6EC;
 }
@@ -1001,77 +1076,161 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
 .footer-links a:focus-visible,
 .footer-brand:focus-visible { outline-color: #9FD0FF; }
 
-/* ---------- wide screens ---------- */
+/* ---------- phones and tablets: one column ---------- */
+
+@media (max-width: 899px) {
+  /* the photo is a band at the top: the girl behind the header and the title block */
+  .sky-photo-img {
+    height: var(--sky-h);
+    object-fit: cover;
+    object-position: 0 0;
+  }
+
+  .reassure--below { display: flex; }
+
+  /* the order control lives in the header row, left of the language switch */
+  .deck-hint {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .swap {
+    position: fixed;
+    z-index: 50;
+    top: 0;
+    right: calc(var(--sp-gutter) + 106px);
+  }
+}
+
+/* narrow phones: the card head has to hold the title, the badge and the link */
+@media (max-width: 380px) {
+  .card-head { gap: 4px 8px; }
+  .badge { padding: 2px 8px 2px 6px; font-size: 11.5px; }
+  .card-head .quiet-link { font-size: 12.5px; }
+}
+
+/* very narrow phones: the lede and the sticker shrink a little so the lede stays on one line */
+@media (max-width: 340px) {
+  .card-lede { font-size: 13px; }
+  .sticker { height: 72px; }
+  .card-head { padding-right: 38px; }
+  .card-lede::before { width: 38px; }
+}
+
+/* ---------- desktop ---------- */
 
 @media (min-width: 900px) {
-  .header-inner { min-height: 60px; }
+  :root { --header-h: 60px; }
 
-  .hero-inner {
-    min-height: 156px;
-    padding-block: 12px;
+  .page {
+    display: grid;
+    grid-template-columns: 44.5% minmax(0, 1fr);
+  }
+
+  .page-col {
+    grid-column: 2;
+    max-width: 940px;
+    padding-inline: 0 var(--sp-gutter);
+  }
+
+  .title {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 28px;
     align-items: center;
-  }
-
-  /* the art is the whole band; the headline sits on its open sky in a frosted panel, as on
-     the finished banners */
-  .hero-art {
-    position: absolute;
-    top: 12px;
-    bottom: 12px;
-    left: var(--sp-gutter);
-    right: var(--sp-gutter);
-    display: block;
-    width: auto;
-    height: auto;
-    margin: 0;
-    border-radius: var(--sp-radius);
-  }
-
-  .hero-art::after { display: none; }
-
-  .hero-copy {
-    width: min(62%, 600px);
-    margin-left: auto;
-    gap: 4px;
+    row-gap: 2px;
+    margin-top: 8px;
     padding: 12px 18px;
-    border: 1px solid rgba(255, 255, 255, .8);
     border-radius: 18px;
-    background: rgba(255, 255, 255, .88);
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
-    backdrop-filter: blur(16px) saturate(140%);
-    box-shadow: 0 18px 40px -26px rgba(8, 28, 72, .6);
   }
 
-  .eyebrow { display: block; color: var(--sp-ink-2); }
-  .hero-title { font-size: 46px; }
-  .tagline { font-size: 22px; }
-  .reassure { font-size: 14px; }
+  .hero-title { grid-column: 1; grid-row: 2; font-size: 46px; }
+  .tagline { grid-column: 1; grid-row: 3; font-size: 22px; }
 
-  .spark--a { top: -11px; left: -9px; right: auto; width: 22px; height: 22px; }
+  /* the line runs under the headline; from 1440px there is room for it beside it, clear of
+     the Swap button in the corner */
+  .title .reassure {
+    display: flex;
+    grid-column: 1 / -1;
+    grid-row: 4;
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .title .reassure .reassure-icon { width: 10px; height: 10px; margin-top: 6px; }
+
+  .deck-head {
+    position: absolute;
+    top: 10px;
+    right: calc(var(--sp-gutter) + 14px);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .deck { padding: 14px 0 56px; }
+
+  .card { gap: 16px; padding: 16px; }
+  .card-head { min-height: 40px; padding-right: 48px; }
+  .card-lede { font-size: 14px; }
+  .card-lede::before { width: 48px; }
+  .sticker { top: -8px; right: -10px; height: 100px; }
+  .why li { padding: 11px 14px; }
+
+  .spark--a { top: -11px; left: -9px; width: 22px; height: 22px; }
   .spark--b { top: auto; bottom: -9px; right: 16%; width: 14px; height: 14px; }
-  .spark--c { top: 44%; right: -10px; width: 16px; height: 16px; }
+  .spark--c { display: block; top: 44%; right: -10px; width: 16px; height: 16px; }
+}
 
-  .deck-head { margin-bottom: 8px; }
+/* the eyebrow shares its row with the hint; below this width there is no room for both */
+@media (min-width: 1280px) {
+  .eyebrow { display: block; grid-column: 1 / -1; }
+}
 
+@media (min-width: 1440px) {
+  .title .reassure {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    padding-right: 140px;
+  }
+}
+
+/* two cards side by side next to the girl */
+@media (min-width: 1180px) {
   .deck-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px;
     align-items: stretch;
   }
-
-  .card { gap: 16px; padding: 18px 22px 16px; }
-  .card-head { min-height: 40px; padding-left: 52px; }
-  .sticker { top: -8px; left: 10px; height: 76px; }
-  .card-lede { font-size: 14.5px; }
-  .why li { padding: 11px 14px; }
 }
 
-/* tall desktop: the Ko-fi card puts its payment-method line above the panel, so it is on the
-   first screen next to the pay button; shorter windows keep it under the panel */
-@media (min-width: 900px) and (min-height: 840px) {
-  .card--kofi { gap: 12px; }
-  .card--kofi > .trust { order: 1; }
-  .card--kofi > .embed { order: 2; }
+/* narrower desktop windows: the cards stack in the right column, where they have room */
+@media (min-width: 900px) and (max-width: 1179px) {
+  .hero-title { font-size: 40px; }
+  .tagline { font-size: 20px; }
+
+  /* the headline and the Swap button share the top row: the hint goes to the button's
+     accessible description only */
+  .deck-hint {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* the chips are 67px wide in the narrowest side-by-side layout */
+@media (min-width: 1180px) and (max-width: 1399px) {
+  .chip { font-size: 15px; }
 }
 
 /* ---------- screen height tiers ----------
@@ -1079,116 +1238,57 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
    the panel decides whether paying needs a scroll. Each tier removes the least important
    thing above it; the swap control and the pay button never move. */
 
-/* tall phones: the art band earns its place, and the headline sits on its open sky in a
-   frosted panel. The picture is drawn 30% wider than the band so the mascot clears the panel. */
-@media (max-width: 899px) and (min-height: 840px) {
-  .hero-inner { --band: clamp(100px, 26vw, 200px); }
-  .hero-art { display: block; height: var(--band); }
-  .hero-art img { width: 130%; max-width: none; margin-left: -17%; }
-  .hero-art::after { display: none; }
-
-  .hero-copy {
-    margin-top: calc(6px - var(--band));
-    margin-left: 38%;
-    gap: 4px;
-    padding: 10px 12px;
-    border: 1px solid rgba(255, 255, 255, .8);
-    border-radius: 16px;
-    background: rgba(255, 255, 255, .9);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
-    backdrop-filter: blur(14px) saturate(140%);
-    box-shadow: 0 14px 30px -20px rgba(8, 28, 72, .6);
-  }
-
-  .hero-title { font-size: clamp(24px, 6.8vw, 30px); }
-  .tagline { font-size: clamp(14px, 3.9vw, 18px); }
-  .reassure { margin-top: 0; font-size: clamp(12px, 3.2vw, 14px); }
-  .reassure-icon { width: 8px; height: 8px; margin-top: 5px; }
-  .spark--a { top: -10px; left: -8px; right: auto; }
-  .spark--b { top: auto; bottom: -8px; right: 12%; }
-  .spark--c { display: none; }
-}
-
-/* narrow phones: the card head has to hold the sticker, the title, the badge and the link */
-@media (max-width: 380px) {
-  .card-head { gap: 4px 8px; padding-left: 32px; }
-  .sticker { left: 6px; height: 36px; }
-  .badge { padding: 2px 8px 2px 6px; font-size: 11.5px; }
-  .card-head .quiet-link { font-size: 12.5px; }
-}
-
-/* below 840px: no art band. Desktop puts the title and the two support lines in one row. */
-@media (max-height: 839px) {
-  .hero-art { display: none; }
-  .eyebrow { display: none; }
-}
-
+/* below 840px: the title block keeps the headline and the tagline only */
 @media (min-width: 900px) and (max-height: 839px) {
-  .hero-inner { min-height: 0; padding-block: 10px; }
-
-  .hero-copy {
-    width: auto;
-    margin-left: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    box-shadow: none;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 32px;
-    align-items: center;
-    row-gap: 2px;
-  }
-
-  .hero-title { grid-column: 1; grid-row: 1 / span 2; font-size: clamp(40px, 3.6vw, 50px); }
-  .tagline { grid-column: 2; grid-row: 1; align-self: end; font-size: clamp(20px, 1.9vw, 24px); }
-  .hero .reassure { grid-column: 2; grid-row: 2; align-self: start; margin: 0; font-size: 14.5px; }
-
-  .spark--a { top: -12px; left: auto; right: 3%; width: 22px; height: 22px; }
-  .spark--b { top: 34px; bottom: auto; right: 12%; width: 14px; height: 14px; }
-  .spark--c { top: 72px; right: 1%; width: 16px; height: 16px; }
+  .eyebrow, .title .reassure { display: none; }
+  .title { padding: 10px 18px; }
+  .hero-title { font-size: 36px; }
+  .tagline { font-size: 18px; }
+  .deck { padding-top: 10px; }
+  .reassure--below { display: flex; }
 }
 
-/* below 765px: the reassurance line moves under the cards */
-@media (max-height: 765px) {
-  .hero .reassure, .spark--c { display: none; }
-  .reassure--below { display: flex; margin-top: 14px; }
-  .deck-head { margin-bottom: 4px; }
-  .header-inner { min-height: 44px; }
-  .hero-inner { gap: 4px; padding-block: 8px; }
-  .hero-title { font-size: 30px; }
-  .tagline { font-size: 16px; }
-  .card { gap: 8px; padding: 10px; }
-  .sticker { top: -4px; height: 44px; }
-}
-
-/* below ~700px: with Ko-fi first there is no room for a hero at all (the panel carries its
+/* below ~740px: with Ko-fi first there is no room for a title at all (the panel carries its
    own "Support SC117" line); Afdian is short enough to keep the title */
-@media (max-width: 899px) and (max-height: 710px) {
-  html[data-region="intl"] .hero { display: none; }
+@media (min-width: 900px) and (max-height: 740px) {
+  html[data-region="intl"] .title { display: none; }
+  html[data-region="intl"] .deck { padding-top: 52px; }
+  html[data-region="intl"] .deck-head { top: 0; }
 }
 
-@media (min-width: 900px) and (max-height: 716px) {
-  html[data-region="intl"] .hero { display: none; }
+/* phones shorter than 840px with Ko-fi first: the panel carries its own "Support SC117"
+   line, and the title block would push the pay button below the fold */
+@media (max-width: 899px) and (max-height: 839px) {
+  html[data-region="intl"] .title { display: none; }
 }
 
-/* below ~640px: the swap control moves up into the header row */
-@media (max-width: 899px) and (max-height: 641px) {
-  .deck-head { min-height: 0; margin: 0; }
-  .deck-hint { display: none; }
-  .swap { position: fixed; z-index: 50; top: 0; right: calc(var(--sp-gutter) + 106px); }
-}
-
+/* short windows: the order control moves up into the header row */
 @media (min-width: 900px) and (max-height: 660px) {
-  .deck-head { min-height: 0; margin: 0; }
-  .deck-hint { display: none; }
+  .deck-head { position: static; }
+  .deck-hint {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   .swap { position: fixed; z-index: 50; top: 8px; right: calc(var(--sp-gutter) + 106px); }
 }
 
+/* below 765px: the cards tighten up; the sticker ends above the lede's second line */
+@media (max-height: 765px) {
+  .title { gap: 2px; padding: 8px 10px; }
+  .hero-title { font-size: 26px; }
+  .tagline { font-size: 15px; }
+  .card { gap: 8px; padding: 10px; }
+  .sticker { top: -9px; height: 78px; }
+}
+
 @media (max-width: 360px) {
-  .chip-face { font-size: 15px; }
+  .chip { font-size: 15px; }
   .btn { font-size: 16px; }
 }
 
@@ -1206,4 +1306,5 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
 
   .spark { animation: none; opacity: .6; }
   .skeleton::after { animation: none; }
+  .sky-layer { transform: none !important; }
 }

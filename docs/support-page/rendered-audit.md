@@ -1,12 +1,12 @@
 # Design audit report
 
-Target: http://localhost:4663/support/
+Target: http://localhost:4609/support/
 Status: FAILED
-Generated: 2026-12-11T10:41:09.474Z
+Generated: 2026-12-11T12:11:13.331Z
 
 ## desktop — 1440×900
 
-- Screenshot: D:\Workspace\_scratch\audit-final\desktop-1440x900.png
+- Screenshot: D:\Workspace\_scratch\audit-real\desktop-1440x900.png
 - Overflow: 0px
 - Console errors: 2
 - Failed requests: 1
@@ -14,7 +14,7 @@ Generated: 2026-12-11T10:41:09.474Z
 
 ## vp1 — 1024×768
 
-- Screenshot: D:\Workspace\_scratch\audit-final\vp1-1024x768.png
+- Screenshot: D:\Workspace\_scratch\audit-real\vp1-1024x768.png
 - Overflow: 0px
 - Console errors: 2
 - Failed requests: 1
@@ -22,7 +22,7 @@ Generated: 2026-12-11T10:41:09.474Z
 
 ## mobile — 390×844
 
-- Screenshot: D:\Workspace\_scratch\audit-final\mobile-390x844.png
+- Screenshot: D:\Workspace\_scratch\audit-real\mobile-390x844.png
 - Overflow: 0px
 - Console errors: 2
 - Failed requests: 1
@@ -30,7 +30,7 @@ Generated: 2026-12-11T10:41:09.474Z
 
 ## mobile — 360×640
 
-- Screenshot: D:\Workspace\_scratch\audit-final\mobile-360x640.png
+- Screenshot: D:\Workspace\_scratch\audit-real\mobile-360x640.png
 - Overflow: 0px
 - Console errors: 2
 - Failed requests: 1
@@ -38,7 +38,7 @@ Generated: 2026-12-11T10:41:09.474Z
 
 ## mobile — 320×568
 
-- Screenshot: D:\Workspace\_scratch\audit-final\mobile-320x568.png
+- Screenshot: D:\Workspace\_scratch\audit-real\mobile-320x568.png
 - Overflow: 0px
 - Console errors: 2
 - Failed requests: 1
