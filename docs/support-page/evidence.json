@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T14:23:19.412Z",
+ "generatedAt": "2026-12-11T16:12:27.908Z",
  "browser": "Microsoft Edge (playwright-core, headless)",
  "note": "Language and region come from the context locale/time zone; the page decides before paint.",
  "shots": [
@@ -12,22 +12,23 @@
    "lang": "en",
    "region": "intl",
    "title": "Support SC117 — More VRAM · More Models",
+   "mascot": "c",
    "paint": [
     {
      "name": "first-paint",
-     "ms": 84
+     "ms": 88
     },
     {
      "name": "first-contentful-paint",
-     "ms": 84
+     "ms": 88
     }
    ],
    "lcp": {
-    "ms": 84,
-    "size": 42823,
+    "ms": 88,
+    "size": 397332,
     "tag": "IMG",
-    "cls": "sky-fill",
-    "src": "sky-fill.webp"
+    "cls": "",
+    "src": "mascot-c-640.avif"
    },
    "cls": 0,
    "scrollW": 1440,
@@ -86,22 +87,23 @@
    "lang": "zh-CN",
    "region": "cn",
    "title": "支持 SC117 — 更多显存 · 更多模型",
+   "mascot": "c",
    "paint": [
     {
      "name": "first-paint",
-     "ms": 120
+     "ms": 88
     },
     {
      "name": "first-contentful-paint",
-     "ms": 120
+     "ms": 88
     }
    ],
    "lcp": {
-    "ms": 120,
-    "size": 42823,
+    "ms": 88,
+    "size": 397332,
     "tag": "IMG",
-    "cls": "sky-fill",
-    "src": "sky-fill.webp"
+    "cls": "",
+    "src": "mascot-c-640.avif"
    },
    "cls": 0,
    "scrollW": 1440,
@@ -160,22 +162,23 @@
    "lang": "en",
    "region": "intl",
    "title": "Support SC117 — More VRAM · More Models",
+   "mascot": "b",
    "paint": [
     {
      "name": "first-paint",
-     "ms": 80
+     "ms": 76
     },
     {
      "name": "first-contentful-paint",
-     "ms": 80
+     "ms": 76
     }
    ],
    "lcp": {
-    "ms": 80,
-    "size": 176296,
+    "ms": 76,
+    "size": 13950,
     "tag": "IMG",
-    "cls": "sky-photo-img",
-    "src": "sky-1600.avif"
+    "cls": "",
+    "src": "mascot-b-480.avif"
    },
    "cls": 0,
    "scrollW": 390,
@@ -230,26 +233,27 @@
    "viewport": "390x844",
    "locale": "zh-CN",
    "tz": "Asia/Shanghai",
-   "attempts": 3,
+   "attempts": 2,
    "lang": "zh-CN",
    "region": "cn",
    "title": "支持 SC117 — 更多显存 · 更多模型",
+   "mascot": "a",
    "paint": [
     {
      "name": "first-paint",
-     "ms": 92
+     "ms": 80
     },
     {
      "name": "first-contentful-paint",
-     "ms": 92
+     "ms": 80
     }
    ],
    "lcp": {
-    "ms": 92,
-    "size": 176296,
+    "ms": 80,
+    "size": 18000,
     "tag": "IMG",
-    "cls": "sky-photo-img",
-    "src": "sky-1600.avif"
+    "cls": "",
+    "src": "mascot-a-480.avif"
    },
    "cls": 0,
    "scrollW": 390,
@@ -307,6 +311,7 @@
    "lang": "en",
    "region": "intl",
    "title": "Support SC117 — More VRAM · More Models",
+   "mascot": "b",
    "paint": [
     {
      "name": "first-paint",
@@ -319,10 +324,10 @@
    ],
    "lcp": {
     "ms": 84,
-    "size": 689786,
+    "size": 177620,
     "tag": "IMG",
-    "cls": "sky-photo-img",
-    "src": "sky-1280.avif"
+    "cls": "",
+    "src": "mascot-b-480.avif"
    },
    "cls": 0,
    "scrollW": 1024,
@@ -378,22 +383,23 @@
    "lang": "en",
    "region": "intl",
    "title": "Support SC117 — More VRAM · More Models",
+   "mascot": "b",
    "paint": [
     {
      "name": "first-paint",
-     "ms": 68
+     "ms": 84
     },
     {
      "name": "first-contentful-paint",
-     "ms": 68
+     "ms": 84
     }
    ],
    "lcp": {
-    "ms": 68,
-    "size": 126575,
+    "ms": 84,
+    "size": 10080,
     "tag": "IMG",
-    "cls": "sky-fill",
-    "src": "sky-fill@2x.webp"
+    "cls": "sticker",
+    "src": "sticker-kofi.webp"
    },
    "cls": 0,
    "scrollW": 360,
@@ -449,22 +455,23 @@
    "lang": "zh-CN",
    "region": "cn",
    "title": "支持 SC117 — 更多显存 · 更多模型",
+   "mascot": "a",
    "paint": [
     {
      "name": "first-paint",
-     "ms": 100
+     "ms": 96
     },
     {
      "name": "first-contentful-paint",
-     "ms": 100
+     "ms": 96
     }
    ],
    "lcp": {
-    "ms": 100,
-    "size": 126575,
+    "ms": 108,
+    "size": 10836,
     "tag": "IMG",
-    "cls": "sky-fill",
-    "src": "sky-fill@2x.webp"
+    "cls": "sticker",
+    "src": "sticker-afdian.webp"
    },
    "cls": 0,
    "scrollW": 360,
@@ -511,6 +518,262 @@
     "bottom": 1307
    },
    "consoleErrors": []
+  },
+  {
+   "name": "desktop-2576x988-en",
+   "viewport": "2576x988",
+   "locale": "en-US",
+   "tz": "America/New_York",
+   "mascot": "b",
+   "attempts": 1,
+   "lang": "en",
+   "region": "intl",
+   "title": "Support SC117 — More VRAM · More Models",
+   "paint": [
+    {
+     "name": "first-paint",
+     "ms": 84
+    },
+    {
+     "name": "first-contentful-paint",
+     "ms": 84
+    }
+   ],
+   "lcp": {
+    "ms": 84,
+    "size": 368538,
+    "tag": "IMG",
+    "cls": "",
+    "src": "mascot-b-640.avif"
+   },
+   "cls": 0,
+   "scrollW": 2576,
+   "innerW": 2576,
+   "innerH": 988,
+   "scrollH": 1062,
+   "embed": "ready",
+   "afdianButton": {
+    "x": 1624,
+    "y": 408,
+    "w": 405,
+    "h": 60
+   },
+   "kofiFrame": {
+    "x": 1164,
+    "y": 277,
+    "w": 403,
+    "h": 558
+   },
+   "cards": [
+    {
+     "id": "card-afdian",
+     "x": 1607,
+     "y": 203,
+     "w": 439,
+     "h": 707
+    },
+    {
+     "id": "card-kofi",
+     "x": 1146,
+     "y": 203,
+     "w": 439,
+     "h": 707
+    }
+   ],
+   "hint": "Showing first: Ko-fi",
+   "consoleErrors": []
+  },
+  {
+   "name": "desktop-1440x900-mascot-a",
+   "viewport": "1440x900",
+   "locale": "en-US",
+   "tz": "America/New_York",
+   "mascot": "a",
+   "attempts": 1,
+   "lang": "en",
+   "region": "intl",
+   "title": "Support SC117 — More VRAM · More Models",
+   "paint": [
+    {
+     "name": "first-paint",
+     "ms": 100
+    },
+    {
+     "name": "first-contentful-paint",
+     "ms": 100
+    }
+   ],
+   "lcp": {
+    "ms": 100,
+    "size": 397332,
+    "tag": "IMG",
+    "cls": "",
+    "src": "mascot-c-640.avif"
+   },
+   "cls": 0,
+   "scrollW": 1440,
+   "innerW": 1440,
+   "innerH": 900,
+   "scrollH": 1078,
+   "embed": "ready",
+   "afdianButton": {
+    "x": 1048,
+    "y": 408,
+    "w": 335,
+    "h": 60
+   },
+   "kofiFrame": {
+    "x": 659,
+    "y": 293,
+    "w": 333,
+    "h": 558
+   },
+   "cards": [
+    {
+     "id": "card-afdian",
+     "x": 1031,
+     "y": 203,
+     "w": 369,
+     "h": 723
+    },
+    {
+     "id": "card-kofi",
+     "x": 641,
+     "y": 203,
+     "w": 369,
+     "h": 723
+    }
+   ],
+   "hint": "Showing first: Ko-fi",
+   "consoleErrors": []
+  },
+  {
+   "name": "desktop-1440x900-mascot-b",
+   "viewport": "1440x900",
+   "locale": "en-US",
+   "tz": "America/New_York",
+   "mascot": "b",
+   "attempts": 1,
+   "lang": "en",
+   "region": "intl",
+   "title": "Support SC117 — More VRAM · More Models",
+   "paint": [
+    {
+     "name": "first-paint",
+     "ms": 88
+    },
+    {
+     "name": "first-contentful-paint",
+     "ms": 88
+    }
+   ],
+   "lcp": {
+    "ms": 88,
+    "size": 397332,
+    "tag": "IMG",
+    "cls": "",
+    "src": "mascot-c-640.avif"
+   },
+   "cls": 0,
+   "scrollW": 1440,
+   "innerW": 1440,
+   "innerH": 900,
+   "scrollH": 1078,
+   "embed": "ready",
+   "afdianButton": {
+    "x": 1048,
+    "y": 408,
+    "w": 335,
+    "h": 60
+   },
+   "kofiFrame": {
+    "x": 659,
+    "y": 293,
+    "w": 333,
+    "h": 558
+   },
+   "cards": [
+    {
+     "id": "card-afdian",
+     "x": 1031,
+     "y": 203,
+     "w": 369,
+     "h": 723
+    },
+    {
+     "id": "card-kofi",
+     "x": 641,
+     "y": 203,
+     "w": 369,
+     "h": 723
+    }
+   ],
+   "hint": "Showing first: Ko-fi",
+   "consoleErrors": []
+  },
+  {
+   "name": "desktop-1440x900-mascot-c",
+   "viewport": "1440x900",
+   "locale": "en-US",
+   "tz": "America/New_York",
+   "mascot": "c",
+   "attempts": 1,
+   "lang": "en",
+   "region": "intl",
+   "title": "Support SC117 — More VRAM · More Models",
+   "paint": [
+    {
+     "name": "first-paint",
+     "ms": 84
+    },
+    {
+     "name": "first-contentful-paint",
+     "ms": 84
+    }
+   ],
+   "lcp": {
+    "ms": 5472,
+    "size": 397332,
+    "tag": "IMG",
+    "cls": "",
+    "src": "mascot-c-640.avif"
+   },
+   "cls": 0,
+   "scrollW": 1440,
+   "innerW": 1440,
+   "innerH": 900,
+   "scrollH": 1078,
+   "embed": "ready",
+   "afdianButton": {
+    "x": 1048,
+    "y": 408,
+    "w": 335,
+    "h": 60
+   },
+   "kofiFrame": {
+    "x": 659,
+    "y": 293,
+    "w": 333,
+    "h": 558
+   },
+   "cards": [
+    {
+     "id": "card-afdian",
+     "x": 1031,
+     "y": 203,
+     "w": 369,
+     "h": 723
+    },
+    {
+     "id": "card-kofi",
+     "x": 641,
+     "y": 203,
+     "w": 369,
+     "h": 723
+    }
+   ],
+   "hint": "Showing first: Ko-fi",
+   "consoleErrors": []
   }
  ],
  "blocked": {
@@ -518,22 +781,23 @@
    "lang": "en",
    "region": "intl",
    "title": "Support SC117 — More VRAM · More Models",
+   "mascot": "c",
    "paint": [
     {
      "name": "first-paint",
-     "ms": 108
+     "ms": 92
     },
     {
      "name": "first-contentful-paint",
-     "ms": 108
+     "ms": 92
     }
    ],
    "lcp": {
-    "ms": 140,
-    "size": 42823,
+    "ms": 120,
+    "size": 397332,
     "tag": "IMG",
-    "cls": "sky-fill",
-    "src": "sky-fill.webp"
+    "cls": "",
+    "src": "mascot-c-640.avif"
    },
    "cls": 0,
    "scrollW": 1440,
@@ -575,22 +839,23 @@
    "lang": "en",
    "region": "intl",
    "title": "Support SC117 — More VRAM · More Models",
+   "mascot": "c",
    "paint": [
     {
      "name": "first-paint",
-     "ms": 108
+     "ms": 92
     },
     {
      "name": "first-contentful-paint",
-     "ms": 108
+     "ms": 92
     }
    ],
    "lcp": {
-    "ms": 140,
-    "size": 42823,
+    "ms": 120,
+    "size": 397332,
     "tag": "IMG",
-    "cls": "sky-fill",
-    "src": "sky-fill.webp"
+    "cls": "",
+    "src": "mascot-c-640.avif"
    },
    "cls": 0,
    "scrollW": 1440,

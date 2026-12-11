@@ -11,15 +11,17 @@ request is not a redirect.
 
 | File | What |
 |---|---|
-| `public/support/index.html` | the page: bilingual markup, inline pre-paint script, the sky layer, Ko-fi iframe, Afdian deep link |
+| `public/support/index.html` | the page: bilingual markup, inline pre-paint script, the sky layer, the mascot layer, Ko-fi iframe, Afdian deep link |
 | `public/assets/support.css` | all styles for `/support` only (the home pages keep `tokens.css` / `site.css`) |
 | `public/assets/support.js` | manual controls: language, swap, amount, Ko-fi ready state, iframe focus ring, sky parallax |
 | `public/assets/support/fonts/ResourceHanRounded-{Regular,Medium,Bold}.woff2` | the page's typeface, subset to the 260 characters it paints (32.2 / 32.2 / 32.7 KB) |
 | `public/assets/support/fonts/OFL.txt` | the SIL OFL 1.1 licence the font is distributed under |
 | `scripts/subset-font.py` | regenerates the three subsets and prints the fallback metrics (see **Typeface**) |
+| `scripts/build-backdrop.js` | regenerates the sky and the mascot pictures from the source art (see **Art**) |
 | `public/support/zh/index.html` | Chinese share link: carries the Chinese Open Graph card, then sends the visitor to `/support/?lang=zh&region=cn` |
-| `public/assets/support/sky-{640,960,1280,1600,1920,2560}.{avif,webp}`, `sky-1280.jpg` | the full-page sky background, one picture in six sizes (AVIF 28–121 KB, WebP 30–176 KB, one JPEG fallback) |
-| `public/assets/support/sky-fill.webp`, `sky-fill@2x.webp` | cloud tile cut from the same artwork, continues the sky below the photo (15 and 14 KB) |
+| `public/assets/support/sky-wide-{640,960,1280,1600,1920,2172}.{avif,webp}`, `sky-wide-1600.jpg` | the sky behind the whole page on desktop and tablet, one picture in six sizes (AVIF 7–34 KB, WebP 9–51 KB, one JPEG fallback) |
+| `public/assets/support/sky-tall-{480,720,941}.{avif,webp}`, `sky-tall-941.jpg` | the same sky in portrait, for phones (AVIF 13–29 KB, WebP 19–47 KB, one JPEG fallback) |
+| `public/assets/support/mascot-{a,b,c}-{240,480,640,760,900,1100}.{avif,webp}`, `mascot-{a,b,c}-640.png` | the three full-body mascots, one per visit (AVIF 17–142 KB, WebP 24–400 KB, one PNG fallback each) |
 | `public/assets/support/sticker-{kofi,afdian}.webp` | transparent chibi stickers for the two cards (15 and 18 KB) |
 | `public/assets/support/og-banner.jpg`, `og-banner-zh.jpg`, `og.jpg`, `og-zh.jpg`, `og.html` | finished 3:1 banners and their 1200×630 Open Graph letterboxes; `og.html` is the source |
 | `src/hf-banner.js` | the only server code on the site: `/support/hf-banner` (see below) |
@@ -58,17 +60,27 @@ Singapore, fr-FR + Paris): all ten produced the expected language and order.
 
 ### Layout and screen size
 
-The sky picture is the background of the whole page: a fixed layer that always spans the viewport
-width and is anchored top-left, so the girl keeps her place while the page scrolls. The title block
-and the two cards are frosted glass on top of it.
+Two layers sit behind the content. The **sky** is one picture fixed to the viewport that covers it
+at every size, so there is no second image to join to and no seam; what falls outside the frame is
+cropped sky. The **mascot** is a layer of her own: one of three full-body poses, picked at random
+per visit by the inline script before the first paint and shown by CSS alone, so the art is the
+same for the whole visit and nothing moves when it arrives.
 
-- **Desktop (≥ 900 px).** The left 44.5 % of the page is the girl's; the title block and the cards
-  sit in the right column over the open sky. From 1180 px the two cards are side by side (324 px
-  each at 1280, 369 px at 1440); from 900 to 1179 px they stack in the right column, where they
-  have room. The order control sits in the title block's top-right corner.
-- **Phones and tablets (< 900 px).** The photo is a band in the top 52 % of the viewport: her face
-  shows between the header and the title block, which sits at 31 % of the band; the cards follow
-  over the sky. The order control moves into the header row, left of the language switch.
+- **Desktop (≥ 900 px).** The left 44.5 % of the page is the mascot's; the title block and the
+  cards sit in the right column over the open sky. She is anchored to the card group's left edge,
+  so on an ultrawide screen she travels with the content instead of sticking to the far edge, and
+  she is never wider than the column the cards leave free (78 % of the first screen's height, less
+  where the column is narrower: 70 % at 1024×768). She is never taller than that column either, so
+  her feet stay above the footer on a very wide window, where the cards end well above the fold
+  (61 % at 3440×1440). From 1180 px the two cards are side by side (324 px each at 1280, 369 px at
+  1440); from 900 to 1179 px they stack in the right column, where they have room. The order
+  control sits in the title block's top-right corner.
+- **Phones and tablets (< 900 px).** One column. The mascot stands beside the title, in the open
+  band between the header and the title block and in front of the title panel's empty right side,
+  and she ends above the first card. The order control moves into the header row, left of the
+  language switch. With Ko-fi first below 840 px of height the title block is hidden, and the
+  mascot goes with it: there is no room above the first card, and the pay control has to stay in
+  the first screen.
 
 The Ko-fi panel is 560 px tall and its pay button ends 498 px into it, so what sits above the panel
 decides whether paying needs a scroll. The page removes the least important thing first:
@@ -79,8 +91,8 @@ decides whether paying needs a scroll. The page removes the least important thin
 | desktop, < 840 px high | no eyebrow, no reassurance line (it moves under the cards); tighter title block |
 | desktop, < 740 px high | with Ko-fi first the title block is hidden (the panel carries its own "Support SC117" line); with 爱发电 first it stays |
 | desktop, < 660 px high | the order control moves into the header row |
-| phones, ≥ 840 px high | headline and tagline over the photo |
-| phones, < 840 px high | with Ko-fi first the title block is hidden; with 爱发电 first it stays |
+| phones, ≥ 840 px high | headline and tagline under the header, with the mascot beside them |
+| phones, < 840 px high | with Ko-fi first the title block and the mascot are hidden; with 爱发电 first both stay |
 | any, < 765 px high | tighter cards; the sticker ends above the second line of the lede |
 | any, ≤ 340 px wide | the lede drops to 13 px and the sticker to 72 px, so the lede stays on one line |
 
@@ -139,31 +151,35 @@ The pay button never moves within a tier, and the order control is always visibl
 
 - `docs/support-page/screenshots/`: desktop 1440×900 and mobile 390×844 in zh and en, the loaded
   panel on its own, the first paint with the skeleton, the blocked fallback, the swap mid-flight,
-  the no-JavaScript page, and the 1024×768 and 360×640 layouts.
-- `evidence.json`: per shot the detected language and region, paint timings, largest contentful
-  paint, layout shift (0), card and button boxes, and where the Ko-fi pay button ended up in the
-  viewport.
-- `viewport-matrix.txt`: 17 viewports × both regions. The primary pay control is inside the first
+  the no-JavaScript page, the 1024×768 and 360×640 layouts, the owner's 2576×988 window, and one
+  1440×900 shot per mascot.
+- `evidence.json`: per shot the detected language and region, the mascot, paint timings, largest
+  contentful paint, layout shift (0), card and button boxes, and where the Ko-fi pay button ended up
+  in the viewport.
+- `viewport-matrix.txt`: 21 viewports × both regions. The primary pay control is inside the first
   screen in every case from 360×640 up, with no horizontal overflow anywhere. Ko-fi pay button
   bottom: 791 px at 1440×900, 800 px at 390×844, 798 px at 360×844, 633 px at 360×640, 737 px at
-  1024×768, 753 px at 1280×800 and at 1366×768. The one miss is 320×568 with Ko-fi first (button at
-  587–633 px), below the 360 px floor in the brief.
-- `layout-checks.txt`: 20 viewports × both regions. Nothing covers the title, a badge, a link, the
+  1024×768, 753 px at 1280×800 and at 1366×768, 775 px from 1920×1080 up. The one miss is 320×568
+  with Ko-fi first (button at 587–633 px), below the 360 px floor in the brief.
+- `layout-checks.txt`: 24 viewports × both regions. Nothing covers the title, a badge, a link, the
   order control, the amount chips, a pay button, the lede, a trust item or the "why" list; no text
-  leaves its box; the content column starts clear of the girl (her body ends at about 41 % of the
-  photo's width, the column starts at 44.5 %); no horizontal overflow. The stickers are 100 px tall
-  on desktop (80 px on phones, 78 px on short screens, 72 px below 340 px) in each card's top-right
-  corner.
-- `contrast-checks.txt`: every visible text run in six viewports × both regions, measured against
+  leaves its box; no horizontal overflow. The mascot is inside the viewport at every size (never
+  cropped), exactly one picture is shown, she overlaps no card, no control and no text run, and on
+  desktop the content column starts clear of her. The stickers are 100 px tall on desktop (80 px on
+  phones, 78 px on short screens, 72 px below 340 px) in each card's top-right corner.
+- `contrast-checks.txt`: every visible text run in eight viewports × both regions, measured against
   the lightest (or darkest) pixel actually painted behind it. All pass WCAG AA; the worst large
-  text is the gradient headline at 4.22:1 (needs 3:1) and the worst body text is the trust row at
-  5.7:1 (needs 4.5:1).
-- `interaction-checks.txt`: 47 of 47 pass — detection for ten locales, swap (order, DOM order,
+  text is the gradient headline at 4.10:1 (needs 3:1) and the worst body text is the trust row at
+  5.54:1 (needs 4.5:1). A second, stricter probe that takes the darkest pixel behind each run
+  instead of the lightest also passes everywhere (worst 4.60:1).
+- `interaction-checks.txt`: 52 of 52 pass — detection for ten locales, swap (order, DOM order,
   hint, live region, persistence, URL clean-up, motion through many in-between positions on an
   arc), amount chips and custom amount (link, label, invalid amounts blocked with focus moved to
   the field), language switch, URL parameters beating the stored choice, same-tab payment links, tab
   order and focus rings, arrow keys in the amount group, no-JavaScript fallback, sky parallax
-  (follows the scroll, eases in, settles without lean, starts unshifted), reduced motion (swap is
+  (follows the scroll, eases in, settles without lean, starts unshifted), mascot (one picture shown,
+  only that one fetched, the same art through a language switch, a swap, a scroll and a resize, a
+  new visit may show another pose, never the same pose twice in a row), reduced motion (swap is
   instant, the amount marker does not glide, ambient animation off, the sky does not drift).
 - **Late font.** With the three font files held back for 900 ms so the fallback paints first, the
   swap measures 0 layout shift in nine configurations (1440×900 en and cn, 1440×900 zh, 1920×1080,
@@ -212,9 +228,10 @@ language, format and headers; 30 requests spread over all three styles; `/`, `/z
 ## Design
 
 Direction: the banner, made usable, with the approved sky artwork as the whole page, dressed in the
-furniture of the Plinth desktop app ("Basalt Period"). The picture is fixed behind everything; the
-title block, the two cards and the line under the cards are frosted glass (a white tint over a blur,
-with a 95 % white fallback where `backdrop-filter` is missing, as in old WeChat or QQ webviews).
+furniture of the Plinth desktop app ("Basalt Period"). The sky is fixed behind everything and the
+mascot is a layer of her own beside the card group; the title block, the two cards and the line
+under the cards are frosted glass (a white tint over a blur, with a 95 % white fallback where
+`backdrop-filter` is missing, as in old WeChat or QQ webviews).
 Ice-blue ground, saturated blue gradient, the heavy italic display line and the sparkles come from
 the Hugging Face banner the visitor just clicked; the payment controls are still the plainest, most
 solid things on the page (one dark button, one white panel, nothing decorative near them).
@@ -302,15 +319,28 @@ has to load in China without a VPN, and the only external request it makes is th
 ## Art
 
 The page uses the GPT Image set from `D:\Workspace\sc117-assets\sponsor-2026-12\gpt\`, converted
-here with sharp. The Nano Banana files copied in earlier are gone from the repo.
+here with sharp. The Nano Banana files copied in earlier are gone from the repo. The backdrop and
+the mascots come from `…\gpt\bg2\` and are rebuilt by
+`node scripts/build-backdrop.js [dir with bg-sky-wide.png, bg-sky-tall.png, mascot-*.png]` (needs
+`sharp`); it writes into `public/assets/support/` and prints the trimmed mascot sizes, which are
+the aspect ratio the reserved box in `support.css` is built on.
 
-- sky: `hero-sky.png` (1672×941), cropped to its right 1472 px so the girl sits in the left ~41 %
-  of the frame → six AVIF and six WebP sizes plus one JPEG fallback, as a `<picture>` with
-  `srcset` / `sizes` and a preload of the AVIF set. It is the largest paint on the page: 28–48 KB
-  on phones, 67–80 KB on a 1× desktop. The old four hero sizes are deleted.
-- continuation: the bottom-right quarter of the same picture (clouds) as `sky-fill.webp` and a 2×
-  size, flipped so the cloud sea continues the bottom edge of the photo where the photo is shorter
-  than the viewport (phones, 4:3 windows).
+- sky, desktop and tablet: `bg-sky-wide.png` (2172×724) — sky only, the glowing 117 arrow in the
+  left third, calm open sky in the middle for the cards, a level horizon, plain sky at both ends →
+  six AVIF and six WebP sizes (640–2172) plus one JPEG fallback, as a `<picture>` with
+  `srcset` / `sizes` and a preload of the AVIF set. It is anchored to its left edge and covers the
+  viewport, so the arrow is in frame at every width and it is the plain right-hand end that gets
+  cropped on narrower windows.
+- sky, phones: `bg-sky-tall.png` (941×1672) — the same sky in portrait, arrow at the top, clouds at
+  the bottom → three sizes (480–941) plus a JPEG fallback, centred.
+- The old `hero-sky.png` set and the flipped cloud tile that continued it are deleted: the sky is
+  one picture now, so there is nothing to join and no seam.
+- mascots: `mascot-a-cloud-sit.png` (sits on a cloud, chin on hand, small wave), `mascot-b-star.png`
+  (floating, offering a glowing star) and `mascot-c-welcome.png` (open-palm "this way", eyes closed
+  in a grin). All three are trimmed to their opaque pixels, padded by 8 px so no edge is cut (the
+  cloud-sit source has stray opaque pixels on its bottom edge), and exported at six widths
+  (240–1100) in AVIF and WebP plus one PNG fallback each. None of them is mirrored: the 117 hair
+  clip keeps pointing up-right. One is shown per visit, at random, never the same one twice in a row.
 - cards: `sticker-kofi-mug.png` and `sticker-afdian-heart.png`, trimmed and scaled to 228 px high
   WebP with alpha (15 and 18 KB). Each peeks out of its card's top-right corner, out of flow and
   behind the Ko-fi panel, and the lede's first line is kept clear of it by a float the width of
@@ -324,6 +354,22 @@ here with sharp. The Nano Banana files copied in earlier are gone from the repo.
 
 All page text and every button are real HTML; nothing textual is baked into a page image.
 
+### First-screen weight
+
+Pictures the first screen loads, against the build before (the sky photo plus its cloud tile):
+
+| Viewport | Sky | Mascot | Total | Before |
+|---|---|---|---|---|
+| 1440×900 | 34 KB | 62–83 KB | 96–117 KB | 93 KB |
+| 1920×1080 | 34 KB | 78–101 KB | 112–135 KB | 107 KB |
+| 2576×988 | 34 KB | 62–83 KB | 96–117 KB | 133 KB |
+| 1024×768 | 34 KB | 42–56 KB | 76–90 KB | 81 KB |
+| 390×844 | 13 KB | 17–23 KB | 30–36 KB | 62 KB |
+
+The mascot range is the three poses. At 2× the phone picks the 480 px mascot instead of the 240 px
+one, which is still lighter than before (55–69 KB against 93 KB). The fonts (97 KB for the three
+subsets) and the stylesheet are unchanged.
+
 ## Open questions
 
 1. **Open Graph language.** The page's own tags carry the English card. `/support/zh/` is a small
@@ -336,18 +382,22 @@ All page text and every button are real HTML; nothing textual is baked into a pa
    letterbox. A 5:4 card would be a separate asset.
 3. **Short phones with Ko-fi first.** Below 840 px of viewport height (for example an iPhone SE in
    Safari with both toolbars showing) the title block is hidden so the Tip button stays in the
-   first screen, and the photo is then only visible through the frosted card and in the gaps. With
-   爱发电 first the title block stays at every height tested.
+   first screen, and the mascot, which stands beside the title, goes with it: there is no room
+   above the first card, and the pay control may not move. With 爱发电 first both stay at every
+   height tested.
 4. **Ko-fi panel language.** The panel is English only; the Chinese card says "面板为英文界面".
 5. **Dark mode** is not implemented (light only), as the brief allowed.
 6. **The check scripts** (server, screenshot, matrix, layout, contrast, interaction and audit
    drivers) are in `D:\Workspace\_scratch\pw`, outside the repo, because they need
    `playwright-core`, `sharp` and a local Edge. Say if they should be committed.
-7. **Largest contentful paint on wide desktop windows.** With the photo covering the whole
-   viewport, Chromium defers it to the compositor and reports the cloud tile as the LCP element
-   (96–148 ms locally, once 588 ms on a cold browser); on narrower or taller windows and on phones
-   it reports the photo itself (100–132 ms). The photo is preloaded with high priority either way.
+7. **Largest contentful paint.** The mascot is now the largest paint on the page and the element
+   Chromium reports (76–108 ms locally; the sky is reported on the layouts where the mascot is
+   hidden). Both the sky and the mascot are preloaded or fetched at high priority.
 8. **Narrow desktop windows.** Between 900 and 1179 px the cards stack in the right column, so the
    second card's pay control is below the fold (the first card's is in the first screen). From
    1180 px both are side by side. At 1280 px the English lede on the 爱发电 card wraps to three
    lines because of the sticker.
+9. **The mascot's height on very wide windows.** She is capped at the height of the column she
+   stands beside, so that her feet stay above the footer. At 3440×1440 the cards end well above the
+   fold and that makes her 61 % of the viewport height instead of 78 %. A taller picture would need
+   the footer pushed down or a shorter card group.
