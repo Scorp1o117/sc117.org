@@ -1,13 +1,17 @@
 {
-  // SC117 brand site: assets-only Worker. No server code, no build step.
-  // The repo's public/ directory is uploaded as static assets.
+  // SC117 brand site: static assets, no build step. The repo's public/ directory
+  // is uploaded as static assets and served first, so every existing URL answers
+  // exactly as before. src/hf-banner.js only runs for requests no asset matches
+  // and handles /support/hf-banner, falling through to the assets for the rest.
   // sc117.org is attached as a Worker custom domain: Cloudflare creates and
   // maintains the apex DNS record itself, so it is not hand-written in
   // infra/dns.json (see INFRASTRUCTURE.md).
   "name": "sc117-org",
   "compatibility_date": "2026-12-08",
+  "main": "src/hf-banner.js",
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS"
   },
   "routes": [
     { "pattern": "sc117.org", "custom_domain": true }
