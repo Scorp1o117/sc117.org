@@ -1,4 +1,3 @@
-serving D:/Workspace/_scratch/audit-public on 4662
 # Rendered audit — http://localhost:4662/support/
 Status: PASSED
 ## desktop — PASSED
@@ -10,7 +9,7 @@ Status: PASSED
 - console errors: 0
 - failed requests: 0
 - layout shift: 0
-- LCP: 152ms
+- LCP: 180ms
 - screenshot: D:\Workspace\_scratch\audit-stub\desktop-1440x900.png
 ## vp1 — PASSED
 - overflow: 0px
@@ -21,7 +20,7 @@ Status: PASSED
 - console errors: 0
 - failed requests: 0
 - layout shift: 0
-- LCP: 124ms
+- LCP: 156ms
 - screenshot: D:\Workspace\_scratch\audit-stub\vp1-1024x768.png
 ## mobile — PASSED
 - overflow: 0px
@@ -32,7 +31,7 @@ Status: PASSED
 - console errors: 0
 - failed requests: 0
 - layout shift: 0
-- LCP: 116ms
+- LCP: 140ms
 - screenshot: D:\Workspace\_scratch\audit-stub\mobile-390x844.png
 ## mobile — PASSED
 - overflow: 0px
@@ -43,7 +42,7 @@ Status: PASSED
 - console errors: 0
 - failed requests: 0
 - layout shift: 0
-- LCP: 116ms
+- LCP: 176ms
 - screenshot: D:\Workspace\_scratch\audit-stub\mobile-360x640.png
 ## mobile — PASSED
 - overflow: 0px
@@ -54,5 +53,5 @@ Status: PASSED
 - console errors: 0
 - failed requests: 0
 - layout shift: 0
-- LCP: 108ms
+- LCP: 116ms
 - screenshot: D:\Workspace\_scratch\audit-stub\mobile-320x568.png
