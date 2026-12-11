@@ -1,9 +1,9 @@
 {
  "ok": false,
  "status": "failed",
- "target": "http://localhost:4656/support/",
+ "target": "http://localhost:4663/support/",
  "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
- "generatedAt": "2026-12-11T10:19:52.308Z",
+ "generatedAt": "2026-12-11T10:41:09.474Z",
  "viewports": [
   {
    "viewport": {
@@ -52,7 +52,7 @@
    "overflow": 0,
    "metrics": {
     "layoutShift": 0,
-    "lcp": 132,
+    "lcp": 144,
     "scrollWidth": 1440,
     "clientWidth": 1440
    },
@@ -134,7 +134,7 @@
      "boxShadow": "none",
      "rect": {
       "x": 1174,
-      "y": 236,
+      "y": 240,
       "w": 97,
       "h": 44
      },
@@ -151,7 +151,7 @@
      "boxShadow": "none",
      "rect": {
       "x": 193,
-      "y": 401,
+      "y": 405,
       "w": 117,
       "h": 48
      },
@@ -168,7 +168,7 @@
      "boxShadow": "rgba(26, 79, 214, 0.85) 0px 16px 30px -16px, rgba(255, 255, 255, 0.3) 0px 1px 0px 0px inset",
      "rect": {
       "x": 193,
-      "y": 465,
+      "y": 469,
       "w": 493,
       "h": 60
      },
@@ -283,31 +283,31 @@
    ],
    "imgs": [
     {
-     "src": "http://localhost:4656/assets/brand/117-primary.svg",
+     "src": "http://localhost:4663/assets/brand/117-primary.svg",
      "alt": "",
      "w": 31.765625,
      "h": 26
     },
     {
-     "src": "http://localhost:4656/assets/support/hero-1280.webp",
+     "src": "http://localhost:4663/assets/support/hero-1280.webp",
      "alt": "",
-     "w": 731.59375,
-     "h": 148.5625
+     "w": 1100,
+     "h": 152.828125
     },
     {
-     "src": "http://localhost:4656/assets/support/mascot-heart.webp",
+     "src": "http://localhost:4663/assets/support/sticker-afdian.webp",
      "alt": "",
-     "w": 40,
-     "h": 40
+     "w": 51.65625,
+     "h": 76
     },
     {
-     "src": "http://localhost:4656/assets/support/mascot-thanks.webp",
+     "src": "http://localhost:4663/assets/support/sticker-kofi.webp",
      "alt": "",
-     "w": 40,
-     "h": 40
+     "w": 45.65625,
+     "h": 76
     },
     {
-     "src": "http://localhost:4656/assets/brand/117-white.svg",
+     "src": "http://localhost:4663/assets/brand/117-white.svg",
      "alt": "",
      "w": 24.4375,
      "h": 20
@@ -396,7 +396,7 @@
    "overflow": 0,
    "metrics": {
     "layoutShift": 0,
-    "lcp": 120,
+    "lcp": 124,
     "scrollWidth": 1024,
     "clientWidth": 1024
    },
@@ -627,31 +627,31 @@
    ],
    "imgs": [
     {
-     "src": "http://localhost:4656/assets/brand/117-primary.svg",
+     "src": "http://localhost:4663/assets/brand/117-primary.svg",
      "alt": "",
      "w": 31.765625,
      "h": 26
     },
     {
-     "src": "http://localhost:4656/assets/support/hero-1280.webp",
+     "src": "http://localhost:4663/assets/support/hero-1280.webp",
      "alt": "",
      "w": 0,
      "h": 0
     },
     {
-     "src": "http://localhost:4656/assets/support/mascot-heart.webp",
+     "src": "http://localhost:4663/assets/support/sticker-afdian.webp",
      "alt": "",
-     "w": 40,
-     "h": 40
+     "w": 51.65625,
+     "h": 76
     },
     {
-     "src": "http://localhost:4656/assets/support/mascot-thanks.webp",
+     "src": "http://localhost:4663/assets/support/sticker-kofi.webp",
      "alt": "",
-     "w": 40,
-     "h": 40
+     "w": 45.65625,
+     "h": 76
     },
     {
-     "src": "http://localhost:4656/assets/brand/117-white.svg",
+     "src": "http://localhost:4663/assets/brand/117-white.svg",
      "alt": "",
      "w": 24.4375,
      "h": 20
@@ -735,7 +735,7 @@
    "overflow": 0,
    "metrics": {
     "layoutShift": 0,
-    "lcp": 108,
+    "lcp": 120,
     "scrollWidth": 390,
     "clientWidth": 390
    },
@@ -817,7 +817,7 @@
      "boxShadow": "none",
      "rect": {
       "x": 278,
-      "y": 164,
+      "y": 183,
       "w": 97,
       "h": 44
      },
@@ -834,7 +834,7 @@
      "boxShadow": "none",
      "rect": {
       "x": 29,
-      "y": 297,
+      "y": 316,
       "w": 77,
       "h": 48
      },
@@ -851,7 +851,7 @@
      "boxShadow": "rgba(26, 79, 214, 0.85) 0px 16px 30px -16px, rgba(255, 255, 255, 0.3) 0px 1px 0px 0px inset",
      "rect": {
       "x": 29,
-      "y": 355,
+      "y": 374,
       "w": 333,
       "h": 60
      },
@@ -868,7 +868,7 @@
      "boxShadow": "none",
      "rect": {
       "x": 29,
-      "y": 730,
+      "y": 748,
       "w": 333,
       "h": 44
      },
@@ -902,7 +902,7 @@
      "boxShadow": "none",
      "rect": {
       "x": 16,
-      "y": 713,
+      "y": 712,
       "w": 80,
       "h": 20
      },
@@ -919,7 +919,7 @@
      "boxShadow": "none",
      "rect": {
       "x": 16,
-      "y": 745,
+      "y": 744,
       "w": 44,
       "h": 44
      },
@@ -936,7 +936,7 @@
      "boxShadow": "none",
      "rect": {
       "x": 82,
-      "y": 745,
+      "y": 744,
       "w": 76,
       "h": 44
      },
@@ -953,7 +953,7 @@
      "boxShadow": "none",
      "rect": {
       "x": 180,
-      "y": 745,
+      "y": 744,
       "w": 88,
       "h": 44
      },
@@ -966,31 +966,31 @@
    ],
    "imgs": [
     {
-     "src": "http://localhost:4656/assets/brand/117-primary.svg",
+     "src": "http://localhost:4663/assets/brand/117-primary.svg",
      "alt": "",
      "w": 31.765625,
      "h": 26
     },
     {
-     "src": "http://localhost:4656/assets/support/hero-640.webp",
+     "src": "http://localhost:4663/assets/support/hero-640.webp",
      "alt": "",
-     "w": 390,
+     "w": 507,
      "h": 101.390625
     },
     {
-     "src": "http://localhost:4656/assets/support/mascot-heart.webp",
+     "src": "http://localhost:4663/assets/support/sticker-afdian.webp",
      "alt": "",
-     "w": 28,
-     "h": 28
+     "w": 35.34375,
+     "h": 52
     },
     {
-     "src": "http://localhost:4656/assets/support/mascot-thanks.webp",
+     "src": "http://localhost:4663/assets/support/sticker-kofi.webp",
      "alt": "",
-     "w": 28,
-     "h": 28
+     "w": 31.234375,
+     "h": 52
     },
     {
-     "src": "http://localhost:4656/assets/brand/117-white.svg",
+     "src": "http://localhost:4663/assets/brand/117-white.svg",
      "alt": "",
      "w": 24.4375,
      "h": 20
@@ -1074,7 +1074,7 @@
    "overflow": 0,
    "metrics": {
     "layoutShift": 0,
-    "lcp": 112,
+    "lcp": 108,
     "scrollWidth": 360,
     "clientWidth": 360
    },
@@ -1305,31 +1305,31 @@
    ],
    "imgs": [
     {
-     "src": "http://localhost:4656/assets/brand/117-primary.svg",
+     "src": "http://localhost:4663/assets/brand/117-primary.svg",
      "alt": "",
      "w": 31.765625,
      "h": 26
     },
     {
-     "src": "http://localhost:4656/assets/support/hero-640.webp",
+     "src": "http://localhost:4663/assets/support/hero-640.webp",
      "alt": "",
      "w": 0,
      "h": 0
     },
     {
-     "src": "http://localhost:4656/assets/support/mascot-heart.webp",
+     "src": "http://localhost:4663/assets/support/sticker-afdian.webp",
      "alt": "",
-     "w": 24,
-     "h": 24
+     "w": 29.90625,
+     "h": 44
     },
     {
-     "src": "http://localhost:4656/assets/support/mascot-thanks.webp",
+     "src": "http://localhost:4663/assets/support/sticker-kofi.webp",
      "alt": "",
-     "w": 24,
-     "h": 24
+     "w": 26.4375,
+     "h": 44
     },
     {
-     "src": "http://localhost:4656/assets/brand/117-white.svg",
+     "src": "http://localhost:4663/assets/brand/117-white.svg",
      "alt": "",
      "w": 24.4375,
      "h": 20
@@ -1644,31 +1644,31 @@
    ],
    "imgs": [
     {
-     "src": "http://localhost:4656/assets/brand/117-primary.svg",
+     "src": "http://localhost:4663/assets/brand/117-primary.svg",
      "alt": "",
      "w": 31.765625,
      "h": 26
     },
     {
-     "src": "http://localhost:4656/assets/support/hero-640.webp",
+     "src": "http://localhost:4663/assets/support/hero-640.webp",
      "alt": "",
      "w": 0,
      "h": 0
     },
     {
-     "src": "http://localhost:4656/assets/support/mascot-heart.webp",
+     "src": "http://localhost:4663/assets/support/sticker-afdian.webp",
      "alt": "",
-     "w": 24,
-     "h": 24
+     "w": 29.90625,
+     "h": 44
     },
     {
-     "src": "http://localhost:4656/assets/support/mascot-thanks.webp",
+     "src": "http://localhost:4663/assets/support/sticker-kofi.webp",
      "alt": "",
-     "w": 24,
-     "h": 24
+     "w": 26.4375,
+     "h": 44
     },
     {
-     "src": "http://localhost:4656/assets/brand/117-white.svg",
+     "src": "http://localhost:4663/assets/brand/117-white.svg",
      "alt": "",
      "w": 24.4375,
      "h": 20

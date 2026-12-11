@@ -15,7 +15,7 @@ PASS swap updates hint  → "Showing first: Afdian"
 PASS swap announces  → "Afdian is now shown first."
 PASS swap persists  → "{\"lang\":\"en\",\"region\":\"cn\"}"
 PASS swap cleans url  → "http://localhost:4606/support/"
-PASS swap animates (cards moved mid-flight)  → [{"id":"card-afdian","x":191,"y":283},{"id":"card-kofi","x":710,"y":283}]
+PASS swap animates (cards moved mid-flight)  → [{"id":"card-afdian","x":189,"y":288},{"id":"card-kofi","x":712,"y":288}]
 PASS choice survives reload  → "cn"
 PASS default amount ¥5  → {"href":"https://ifdian.net/order/create?user_id=20d18af0f2c511f1be5a525400c8052f&custom_price=5.00","amt":"¥5|¥5"}
 PASS chip ¥20 updates link and label  → {"href":"https://ifdian.net/order/create?user_id=20d18af0f2c511f1be5a525400c8052f&custom_price=20.00","amt":"¥20|¥20","i":"1"}
@@ -31,7 +31,7 @@ PASS language switch cleans url  → "http://localhost:4606/support/"
 PASS language switch persists  → "{\"lang\":\"zh\",\"region\":\"intl\"}"
 PASS url params beat storage  → {"lang":"en","region":"cn"}
 PASS payment links open in the same tab  → [{"href":"https://ifdian.net/order/create?user_id=","target":null,"rel":null},{"href":"https://ifdian.net/a/SC117","target":null,"rel":null},{"href":"https://ko-fi.com/sc117","target":null,"rel":null},{"href":"https://ko-fi.com/sc117","target":null,"rel":null}]
-PASS tab order follows the visual order (focus never jumps back up)  → "skip:8 | brand:8 | lang-link:8 | lang-link:8 | swap:236 | quiet-link card-head-lin:305 | :424 | afdian-go:488 | quiet-link:699 | footer-brand:842 | GitHub:830 | Hugging Face:830 | X @Scorp1o_117:830"
+PASS tab order follows the visual order (focus never jumps back up)  → "skip:8 | brand:8 | lang-link:8 | lang-link:8 | swap:240 | quiet-link card-head-lin:309 | :428 | afdian-go:492 | quiet-link:699 | footer-brand:842 | GitHub:830 | Hugging Face:830 | X @Scorp1o_117:830"
 PASS every focused control shows a ring  → []
 PASS arrow keys move the amount selection  → {"i":"1","href":"https://ifdian.net/order/create?user_id=20d18af0f2c511f1be5a525400c8052f&custom_price=20.00"}
 PASS no-JS: page keeps the no-js class and English default  → "no-js"

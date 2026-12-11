@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T10:20:42.274Z",
+ "generatedAt": "2026-12-11T10:43:32.624Z",
  "browser": "Microsoft Edge (playwright-core, headless)",
  "note": "Language and region come from the context locale/time zone; the page decides before paint.",
  "shots": [
@@ -14,28 +14,28 @@
    "paint": [
     {
      "name": "first-paint",
-     "ms": 548
+     "ms": 728
     },
     {
      "name": "first-contentful-paint",
-     "ms": 548
+     "ms": 728
     }
    ],
    "cls": 0,
    "scrollW": 1440,
    "innerW": 1440,
    "innerH": 900,
-   "scrollH": 1113,
+   "scrollH": 1117,
    "embed": "ready",
    "afdianButton": {
     "x": 754,
-    "y": 488,
+    "y": 492,
     "w": 493,
     "h": 60
    },
    "kofiFrame": {
     "x": 220,
-    "y": 391,
+    "y": 395,
     "w": 440,
     "h": 558
    },
@@ -43,14 +43,14 @@
     {
      "id": "card-afdian",
      "x": 731,
-     "y": 288,
+     "y": 292,
      "w": 539,
      "h": 685
     },
     {
      "id": "card-kofi",
      "x": 170,
-     "y": 288,
+     "y": 292,
      "w": 539,
      "h": 685
     }
@@ -64,8 +64,8 @@
     "h": 46
    },
    "kofiTipInViewport": {
-    "top": 843,
-    "bottom": 889
+    "top": 847,
+    "bottom": 893
    },
    "consoleErrors": []
   },
@@ -80,28 +80,28 @@
    "paint": [
     {
      "name": "first-paint",
-     "ms": 116
+     "ms": 112
     },
     {
      "name": "first-contentful-paint",
-     "ms": 116
+     "ms": 112
     }
    ],
    "cls": 0,
    "scrollW": 1440,
    "innerW": 1440,
    "innerH": 900,
-   "scrollH": 1107,
+   "scrollH": 1111,
    "embed": "ready",
    "afdianButton": {
     "x": 193,
-    "y": 465,
+    "y": 469,
     "w": 493,
     "h": 60
    },
    "kofiFrame": {
     "x": 781,
-    "y": 391,
+    "y": 395,
     "w": 440,
     "h": 558
    },
@@ -109,14 +109,14 @@
     {
      "id": "card-afdian",
      "x": 170,
-     "y": 288,
+     "y": 292,
      "w": 539,
      "h": 680
     },
     {
      "id": "card-kofi",
      "x": 731,
-     "y": 288,
+     "y": 292,
      "w": 539,
      "h": 680
     }
@@ -130,8 +130,8 @@
     "h": 46
    },
    "kofiTipInViewport": {
-    "top": 843,
-    "bottom": 889
+    "top": 847,
+    "bottom": 893
    },
    "consoleErrors": []
   },
@@ -157,17 +157,17 @@
    "scrollW": 390,
    "innerW": 390,
    "innerH": 844,
-   "scrollH": 1778,
+   "scrollH": 1829,
    "embed": "ready",
    "afdianButton": {
     "x": 29,
-    "y": 1087,
+    "y": 1137,
     "w": 333,
     "h": 60
    },
    "kofiFrame": {
     "x": 30,
-    "y": 281,
+    "y": 332,
     "w": 331,
     "h": 558
    },
@@ -175,16 +175,16 @@
     {
      "id": "card-afdian",
      "x": 16,
-     "y": 922,
+     "y": 973,
      "w": 359,
      "h": 654
     },
     {
      "id": "card-kofi",
      "x": 16,
-     "y": 227,
+     "y": 250,
      "w": 359,
-     "h": 681
+     "h": 709
     }
    ],
    "hint": "Showing first: Ko-fi",
@@ -196,8 +196,8 @@
     "h": 46
    },
    "kofiTipInViewport": {
-    "top": 733,
-    "bottom": 779
+    "top": 784,
+    "bottom": 830
    },
    "consoleErrors": []
   },
@@ -223,17 +223,17 @@
    "scrollW": 390,
    "innerW": 390,
    "innerH": 844,
-   "scrollH": 1683,
+   "scrollH": 1702,
    "embed": "ready",
    "afdianButton": {
     "x": 29,
-    "y": 355,
+    "y": 374,
     "w": 333,
     "h": 60
    },
    "kofiFrame": {
     "x": 30,
-    "y": 855,
+    "y": 873,
     "w": 331,
     "h": 558
    },
@@ -241,14 +241,14 @@
     {
      "id": "card-afdian",
      "x": 16,
-     "y": 212,
+     "y": 231,
      "w": 359,
      "h": 574
     },
     {
      "id": "card-kofi",
      "x": 16,
-     "y": 801,
+     "y": 819,
      "w": 359,
      "h": 681
     }
@@ -262,8 +262,8 @@
     "h": 46
    },
    "kofiTipInViewport": {
-    "top": 1307,
-    "bottom": 1353
+    "top": 1325,
+    "bottom": 1371
    },
    "consoleErrors": []
   },
@@ -278,11 +278,11 @@
    "paint": [
     {
      "name": "first-paint",
-     "ms": 80
+     "ms": 100
     },
     {
      "name": "first-contentful-paint",
-     "ms": 80
+     "ms": 100
     }
    ],
    "cls": 0,
@@ -342,11 +342,11 @@
    "paint": [
     {
      "name": "first-paint",
-     "ms": 72
+     "ms": 76
     },
     {
      "name": "first-contentful-paint",
-     "ms": 72
+     "ms": 76
     }
    ],
    "cls": 0,
@@ -406,11 +406,11 @@
    "paint": [
     {
      "name": "first-paint",
-     "ms": 112
+     "ms": 108
     },
     {
      "name": "first-contentful-paint",
-     "ms": 112
+     "ms": 108
     }
    ],
    "cls": 0,
@@ -468,28 +468,28 @@
    "paint": [
     {
      "name": "first-paint",
-     "ms": 84
+     "ms": 96
     },
     {
      "name": "first-contentful-paint",
-     "ms": 84
+     "ms": 96
     }
    ],
    "cls": 0,
    "scrollW": 1440,
    "innerW": 1440,
    "innerH": 900,
-   "scrollH": 1113,
+   "scrollH": 1117,
    "embed": "loading",
    "afdianButton": {
     "x": 754,
-    "y": 488,
+    "y": 492,
     "w": 493,
     "h": 60
    },
    "kofiFrame": {
     "x": 220,
-    "y": 391,
+    "y": 395,
     "w": 440,
     "h": 558
    },
@@ -497,14 +497,14 @@
     {
      "id": "card-afdian",
      "x": 731,
-     "y": 288,
+     "y": 292,
      "w": 539,
      "h": 685
     },
     {
      "id": "card-kofi",
      "x": 170,
-     "y": 288,
+     "y": 292,
      "w": 539,
      "h": 685
     }
@@ -518,28 +518,28 @@
    "paint": [
     {
      "name": "first-paint",
-     "ms": 84
+     "ms": 96
     },
     {
      "name": "first-contentful-paint",
-     "ms": 84
+     "ms": 96
     }
    ],
    "cls": 0,
    "scrollW": 1440,
    "innerW": 1440,
    "innerH": 900,
-   "scrollH": 1113,
+   "scrollH": 1117,
    "embed": "slow",
    "afdianButton": {
     "x": 754,
-    "y": 488,
+    "y": 492,
     "w": 493,
     "h": 60
    },
    "kofiFrame": {
     "x": 220,
-    "y": 391,
+    "y": 395,
     "w": 440,
     "h": 558
    },
@@ -547,14 +547,14 @@
     {
      "id": "card-afdian",
      "x": 731,
-     "y": 288,
+     "y": 292,
      "w": 539,
      "h": 685
     },
     {
      "id": "card-kofi",
      "x": 170,
-     "y": 288,
+     "y": 292,
      "w": 539,
      "h": 685
     }
