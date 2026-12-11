@@ -1,13 +1,17 @@
-ok   1440x900 cn    runs=42 worst=4.24:1 (needs 3) "SC117" .latin 46px gradient
-ok   1440x900 intl  runs=41 worst=4.54:1 (needs 3) "Support SC117" .grad 46px gradient
-ok   1280x800 cn    runs=41 worst=4.22:1 (needs 3) "SC117" .latin 36px gradient
-ok   1280x800 intl  runs=40 worst=4.52:1 (needs 3) "Support SC117" .grad 36px gradient
-ok   1024x768 cn    runs=41 worst=4.22:1 (needs 3) "SC117" .latin 36px gradient
-ok   1024x768 intl  runs=40 worst=4.43:1 (needs 3) "Support SC117" .grad 36px gradient
-ok   390x844 cn    runs=41 worst=4.53:1 (needs 3) "SC117" .latin 26.52px gradient
-ok   390x844 intl  runs=40 worst=4.76:1 (needs 3) "Support SC117" .grad 26.52px gradient
-ok   360x640 cn    runs=41 worst=4.48:1 (needs 3) "SC117" .latin 26px gradient
-ok   360x640 intl  runs=38 worst=5.7:1 (needs 4.5) "WeChat Pay or Alipay" . 13.5px rgb(90, 93, 95)
-ok   768x1024 cn    runs=41 worst=4.6:1 (needs 3) "SC117" .latin 30px gradient
-ok   768x1024 intl  runs=40 worst=4.91:1 (needs 3) "Support SC117" .grad 30px gradient
+ok   1440x900 cn    runs=42 worst=4.16:1 (needs 3) "SC117" .latin 46px gradient
+ok   1440x900 intl  runs=41 worst=4.42:1 (needs 3) "Support SC117" .grad 46px gradient
+ok   1280x800 cn    runs=41 worst=4.16:1 (needs 3) "SC117" .latin 36px gradient
+ok   1280x800 intl  runs=40 worst=4.21:1 (needs 3) "Support SC117" .grad 36px gradient
+ok   1024x768 cn    runs=41 worst=4.13:1 (needs 3) "支持" .grad 36px gradient
+ok   1024x768 intl  runs=40 worst=4.28:1 (needs 3) "Support SC117" .grad 36px gradient
+ok   1920x1080 cn    runs=42 worst=4.1:1 (needs 3) "支持" .grad 46px gradient
+ok   1920x1080 intl  runs=41 worst=4.14:1 (needs 3) "Support SC117" .grad 46px gradient
+ok   390x844 cn    runs=41 worst=4.22:1 (needs 3) "SC117" .latin 26.52px gradient
+ok   390x844 intl  runs=40 worst=4.63:1 (needs 3) "Support SC117" .grad 26.52px gradient
+ok   360x640 cn    runs=41 worst=4.21:1 (needs 3) "SC117" .latin 26px gradient
+ok   360x640 intl  runs=38 worst=5.54:1 (needs 4.5) "PayPal or card" . 13.5px rgb(90, 93, 95)
+ok   430x932 cn    runs=41 worst=4.22:1 (needs 3) "SC117" .latin 29.24px gradient
+ok   430x932 intl  runs=40 worst=4.35:1 (needs 3) "Support SC117" .grad 29.24px gradient
+ok   768x1024 cn    runs=41 worst=4.48:1 (needs 3) "SC117" .latin 30px gradient
+ok   768x1024 intl  runs=40 worst=4.83:1 (needs 3) "Support SC117" .grad 30px gradient
 every text run passes WCAG AA against the rendered background

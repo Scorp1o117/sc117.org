@@ -226,8 +226,9 @@
 
   /* this page only */
   --sp-gutter: clamp(14px, 4vw, 40px);
-  /* the sky photo on phones: the girl sits in the top band, behind the header and the title */
-  --sky-h: 52vh;
+  /* the open band on phones between the header and the title block, where the mascot's head
+     shows; the title block starts 31% of the way down it */
+  --band-h: 52vh;
   --header-h: 44px;
   /* the banner's blues, kept for what sits directly on the sky */
   --sp-action: #1A4FD6;
@@ -353,12 +354,12 @@ html[data-region="intl"] .card--kofi { order: 1; }
 html[data-region="intl"] .card--afdian { order: 2; }
 
 /* ---------- full-bleed sky ----------
-   assets/support/sky-*.{avif,webp}: one picture in six sizes, the girl in the left ~41% and
-   open sky on the right. The layer is fixed to the viewport and the photo always spans the
-   viewport width, anchored top-left, so the girl keeps her place while the page scrolls and
-   the title and the cards stay over the open sky. Where the photo is shorter than the layer
-   (phones, 4:3 windows) it melts into a cloud tile cut from the same artwork. support.js adds
-   a slight eased parallax on scroll; without it the layer simply stays put. */
+   assets/support/sky-wide-*.{avif,webp}: one picture in six sizes, made for this page — the 117
+   arrow in the left third, calm open sky in the middle for the cards, a level horizon and plain
+   sky at both ends. Phones get sky-tall-*, the same sky in portrait. The layer is fixed to the
+   viewport and the picture covers it at every size, so there is no second image to join to and
+   no seam: what falls outside the frame is cropped sky, never an edge. support.js adds a slight
+   eased parallax on scroll; without it the layer simply stays put. */
 
 .sky {
   position: fixed;
@@ -379,48 +380,64 @@ html[data-region="intl"] .card--afdian { order: 2; }
   will-change: transform;
 }
 
-/* the photo box is exactly as tall as the picture, so the tile can start where the fade does */
-.sky-photo {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-}
+.sky-photo { position: absolute; inset: 0; display: block; }
 
-/* positioned after the tile in the DOM, so the photo is painted on top of it */
-.sky-photo picture { display: block; position: relative; }
-
-/* the cloud tile below the photo: an <img>, so the browser finds it as early as the photo */
-.sky-fill {
-  position: absolute;
-  top: 84%;
-  left: 0;
-  width: 100%;
-  max-width: none;
-  height: calc(100vh + 80px);
-  object-fit: cover;
-  object-position: 50% 100%;
-  /* flipped, so the cloud sea continues the bottom edge of the photo */
-  transform: scaleY(-1);
-}
-
-/* never taller than the viewport: on wide windows the picture is cropped at the bottom
-   instead of running past the fold */
 .sky-photo-img {
   width: 100%;
-  height: auto;
-  max-height: 100vh;
+  height: 100%;
+  max-width: none;
   object-fit: cover;
-  object-position: 0 0;
+  /* the wide art is anchored to its left edge, so the 117 arrow is in frame at every width and
+     it is the plain right-hand end that gets cropped on narrower windows */
+  object-position: 0 50%;
 }
 
-/* the photo does not reach the bottom of the layer: fade it into the cloud tile */
-@media (max-aspect-ratio: 1564/1000) {
-  .sky-photo-img {
-    -webkit-mask-image: linear-gradient(180deg, #000 0 84%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 0 84%, transparent 100%);
-  }
+/* the tall art is centred: its arrow sits in the middle of the top band and the crop is small */
+@media (max-width: 599px) {
+  .sky-photo-img { object-position: 50% 50%; }
 }
+
+/* ---------- mascot ----------
+   One of three full-body mascots (assets/support/mascot-{a,b,c}-*.{avif,webp,png}), picked per
+   visit by the script in <head>. She is a layer of her own, sized against the viewport and
+   anchored to the card group's left edge, so on an ultrawide screen she travels with the content
+   instead of sticking to the far edge. The box is reserved at the widest mascot's shape and the
+   picture is fitted into it, so the art never changes the layout. She comes after the title in
+   the document and before the cards, so the cards always paint over her. */
+
+.mascot {
+  /* the widest of the three (mascot-c, 1113×1381) */
+  --mascot-ar: 0.8059;
+  /* phones: beside the title, and ending above the first card */
+  --mascot-w: min(calc(18vh * var(--mascot-ar)), 121px);
+  position: absolute;
+  /* the title's top margin collapses out of .page-col on phones, so the column itself starts
+     where the title does; this puts her back at the header's edge, in the open band above it */
+  top: calc(var(--header-h) - var(--band-h) * .31);
+  right: var(--sp-gutter);
+  width: var(--mascot-w);
+  height: calc(var(--mascot-w) / var(--mascot-ar));
+  /* never taller than the column she stands beside, so her feet stay above the footer on a
+     very wide window, where the cards end well above the fold */
+  max-height: 100%;
+  pointer-events: none;
+}
+
+.mascot-art { display: none; width: 100%; height: 100%; }
+
+.mascot-art img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  /* next to the cards, feet on the same line */
+  object-position: 100% 100%;
+}
+
+html[data-mascot="a"] .mascot-art--a,
+html[data-mascot="b"] .mascot-art--b,
+html[data-mascot="c"] .mascot-art--c,
+html:not([data-mascot]) .mascot-art--a { display: block; }
 
 /* ---------- frosted glass ----------
    The app's pebbles are flat white cards; over a photograph they need a tint and an edge to
@@ -548,7 +565,7 @@ html[data-lang="en"] .lang-link[data-set-lang="en"] {
   display: grid;
   gap: 4px;
   min-width: 0;
-  margin-top: calc(var(--sky-h) * .31 - var(--header-h));
+  margin-top: calc(var(--band-h) * .31 - var(--header-h));
   padding: 10px 12px;
   border-radius: var(--radius-panel);
 }
@@ -1300,13 +1317,6 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
 /* ---------- phones and tablets: one column ---------- */
 
 @media (max-width: 899px) {
-  /* the photo is a band at the top: the girl behind the header and the title block */
-  .sky-photo-img {
-    height: var(--sky-h);
-    object-fit: cover;
-    object-position: 0 0;
-  }
-
   .reassure--below { display: flex; }
 
   /* the order control lives in the header row, left of the language switch */
@@ -1359,6 +1369,15 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
     grid-column: 2;
     max-width: 940px;
     padding-inline: 0 var(--sp-gutter);
+  }
+
+  /* beside the card group, on its left: as tall as 78% of the first screen, and never wider
+     than the column the cards leave free, so she is never cropped at the screen edge */
+  .mascot {
+    --mascot-gap: clamp(6px, 1.2vw, 20px);
+    --mascot-w: min(calc(78vh * var(--mascot-ar)), calc(44.5vw - var(--mascot-gap) - 12px));
+    top: 0;
+    right: calc(100% + var(--mascot-gap));
   }
 
   .title {
@@ -1476,6 +1495,9 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
 
 @media (max-width: 899px) and (max-height: 839px) {
   html[data-region="intl"] .title { display: none; }
+  /* no title block means no room above the first card, and the pay control has to stay in the
+     first screen: the mascot, which sits beside the title, goes with it */
+  html[data-region="intl"] .mascot { display: none; }
 }
 
 @media (min-width: 900px) and (max-height: 660px) {

@@ -17,6 +17,8 @@ vp        region  primary                         fits  overflow  swap          
 390x844   intl    kofi Tip 754..800               true  false     flex/fixed y=0       grid    card-kofi@222
 412x915   cn      afdian button 386..446          true  false     flex/fixed y=0       grid    card-afdian@236
 412x915   intl    kofi Tip 768..814               true  false     flex/fixed y=0       grid    card-kofi@236
+430x932   cn      afdian button 391..451          true  false     flex/fixed y=0       grid    card-afdian@241
+430x932   intl    kofi Tip 773..819               true  false     flex/fixed y=0       grid    card-kofi@241
 768x1024  cn      afdian button 408..468          true  false     flex/fixed y=0       grid    card-afdian@258
 768x1024  intl    kofi Tip 764..810               true  false     flex/fixed y=0       grid    card-kofi@258
 1024x760  cn      afdian button 299..359          true  false     flex/static y=71     grid    card-afdian@147
@@ -33,3 +35,9 @@ vp        region  primary                         fits  overflow  swap          
 1440x900  intl    kofi Tip 745..791               true  false     flex/static y=71     grid    card-kofi@203
 1920x1080 cn      afdian button 386..446          true  false     flex/static y=71     grid    card-afdian@203
 1920x1080 intl    kofi Tip 729..775               true  false     flex/static y=71     grid    card-kofi@203
+2560x1080 cn      afdian button 386..446          true  false     flex/static y=71     grid    card-afdian@203
+2560x1080 intl    kofi Tip 729..775               true  false     flex/static y=71     grid    card-kofi@203
+2576x988  cn      afdian button 386..446          true  false     flex/static y=71     grid    card-afdian@203
+2576x988  intl    kofi Tip 729..775               true  false     flex/static y=71     grid    card-kofi@203
+3440x1440 cn      afdian button 386..446          true  false     flex/static y=71     grid    card-afdian@203
+3440x1440 intl    kofi Tip 729..775               true  false     flex/static y=71     grid    card-kofi@203

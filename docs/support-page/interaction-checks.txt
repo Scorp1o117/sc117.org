@@ -15,7 +15,7 @@ PASS swap updates hint  → "Showing first: Afdian"
 PASS swap announces  → "Afdian is now shown first."
 PASS swap persists  → "{\"lang\":\"en\",\"region\":\"cn\"}"
 PASS swap cleans url  → "http://localhost:4606/support/"
-PASS swap animates (cards travel through many in-between positions)  → {"mid":{"frames":150,"firstCardX":[641,1031],"distinctX":31,"arcY":[173,203],"sample":[[63,1021,651,202,202],[69,1016,656,201,201]]},"settled":[{"id":"card-afdian","x":641,"y":203},{"id":"card-kofi","x":1031,"y":203}]}
+PASS swap animates (cards travel through many in-between positions)  → {"mid":{"frames":149,"firstCardX":[641,1031],"distinctX":31,"arcY":[173,203],"sample":[[64,1021,651,202,202],[70,1016,656,201,201]]},"settled":[{"id":"card-afdian","x":641,"y":203},{"id":"card-kofi","x":1031,"y":203}]}
 PASS swap travels on an arc (the cards leave their row and come back)  → [173,203]
 PASS choice survives reload  → "cn"
 PASS default amount ¥5  → {"href":"https://ifdian.net/order/create?user_id=20d18af0f2c511f1be5a525400c8052f&custom_price=5.00","amt":"¥5|¥5"}
@@ -32,18 +32,23 @@ PASS language switch cleans url  → "http://localhost:4606/support/"
 PASS language switch persists  → "{\"lang\":\"zh\",\"region\":\"intl\"}"
 PASS url params beat storage  → {"lang":"en","region":"cn"}
 PASS payment links open in the same tab  → [{"href":"https://ifdian.net/order/create?user_id=","target":null,"rel":null},{"href":"https://ifdian.net/a/SC117","target":null,"rel":null},{"href":"https://ko-fi.com/sc117","target":null,"rel":null},{"href":"https://ko-fi.com/sc117","target":null,"rel":null}]
-PASS tab order follows the visual order (focus never jumps back up)  → "skip:-80 | brand:8 | lang-link:8 | lang-link:8 | swap:71 | quiet-link card-head-lin:239 | :339 | afdian-go:408 | quiet-link:865 | footer-brand:1020 | GitHub:1008 | Hugging Face:1008 | X @Scorp1o_117:1008"
+PASS tab order follows the visual order (focus never jumps back up)  → "skip:-62 | brand:8 | lang-link:8 | lang-link:8 | swap:71 | quiet-link card-head-lin:239 | :339 | afdian-go:408 | quiet-link:865 | footer-brand:1020 | GitHub:1008 | Hugging Face:1008 | X @Scorp1o_117:1008"
 PASS every focused control shows a ring  → []
 PASS arrow keys move the amount selection  → {"i":"1","href":"https://ifdian.net/order/create?user_id=20d18af0f2c511f1be5a525400c8052f&custom_price=20.00"}
 PASS no-JS: page keeps the no-js class and English default  → "no-js"
 PASS no-JS: noscript note present  → true
 PASS no-JS: both cards and the plain links are in the HTML  → true
-PASS sky parallax follows the scroll  → {"start":{"y":0,"x":0,"s":1.03,"scrollY":0},"early":{"y":-47.51,"x":6,"s":1.03,"scrollY":178},"end":{"y":-56,"x":0,"s":1.03,"scrollY":178}}
-PASS sky parallax eases in (first frames move less than the final shift)  → {"early":-47.51,"end":-56}
+PASS sky parallax follows the scroll  → {"start":{"y":0,"x":0,"s":1.03,"scrollY":0},"early":{"y":-49.6,"x":6,"s":1.03,"scrollY":178},"end":{"y":-56,"x":0,"s":1.03,"scrollY":178}}
+PASS sky parallax eases in (first frames move less than the final shift)  → {"early":-49.6,"end":-56}
 PASS sky parallax settles with no sideways lean  → {"y":-56,"x":0,"s":1.03,"scrollY":178}
 PASS sky layer starts unshifted  → {"y":0,"x":0,"s":1.03,"scrollY":0}
+PASS mascot: exactly one picture is shown  → {"pick":"c","shown":["c"],"loaded":[null,null,"mascot-c-640.avif"]}
+PASS mascot: only the shown picture is fetched  → {"requests":["mascot-c-640.avif"],"loaded":[null,null,"mascot-c-640.avif"]}
+PASS mascot: the same art for the whole visit  → {"first":"c","later":"c"}
+PASS mascot: a new visit can show another pose  → ["b","c","b","c","a","b","c","a"]
+PASS mascot: never the same pose twice in a row  → ["b","c","b","c","a","b","c","a"]
 PASS reduced motion: swap is instant  → {"region":"cn","afdianX":641,"settled":641}
 PASS reduced motion: ambient animation off  → {"spark":"none","pill":"0s"}
 PASS reduced motion: the sky does not drift  → {"inline":"","computed":"none"}
 
-47/47 passed
+52/52 passed

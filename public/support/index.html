@@ -25,12 +25,17 @@
   <meta name="twitter:site" content="@Scorp1o_117">
   <meta name="twitter:image" content="https://sc117.org/assets/support/og.jpg">
   <link rel="preconnect" href="https://ko-fi.com" crossorigin>
-  <!-- The sky is the largest paint on the page, so it is the LCP candidate: preload the AVIF
-       set the first viewport will pick (browsers without AVIF skip this and take the WebP
-       source from the <picture> below). The layer is fixed, so it never shifts the layout. -->
-  <link rel="preload" as="image" type="image/avif" fetchpriority="high"
-        imagesrcset="../assets/support/sky-640.avif 640w, ../assets/support/sky-960.avif 960w, ../assets/support/sky-1280.avif 1280w, ../assets/support/sky-1600.avif 1600w, ../assets/support/sky-1920.avif 1920w, ../assets/support/sky-2560.avif 2560w"
-        imagesizes="(max-width: 899px) 82vh, 100vw">
+  <!-- The sky is the page's backdrop and the mascot is usually its largest paint, so both are
+       fetched first: the sky is preloaded here (the AVIF set the first viewport will pick —
+       browsers without AVIF skip this and take the WebP source from the <picture> below) and
+       the script beside the mascot promotes the one this visit shows. The sky layer is fixed,
+       so it never shifts the layout. -->
+  <link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(max-width: 599px)"
+        imagesrcset="../assets/support/sky-tall-480.avif 480w, ../assets/support/sky-tall-720.avif 720w, ../assets/support/sky-tall-941.avif 941w"
+        imagesizes="(max-aspect-ratio: 941/1672) 56.25vh, 100vw">
+  <link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width: 600px)"
+        imagesrcset="../assets/support/sky-wide-640.avif 640w, ../assets/support/sky-wide-960.avif 960w, ../assets/support/sky-wide-1280.avif 1280w, ../assets/support/sky-wide-1600.avif 1600w, ../assets/support/sky-wide-1920.avif 1920w, ../assets/support/sky-wide-2172.avif 2172w"
+        imagesizes="(max-aspect-ratio: 3/1) 300vh, 100vw">
 
   <!-- Decide language and platform order before the first paint, so nothing moves afterwards.
        Priority: URL (?lang= / ?region=) > a choice the visitor made before > detection. -->
@@ -56,6 +61,14 @@
     root.setAttribute('data-lang', ui);
     root.setAttribute('data-region', region);
     root.setAttribute('lang', ui === 'zh' ? 'zh-CN' : 'en');
+    /* One of the three mascots per visit, picked before the first paint so the art never moves
+       and stays the same for the whole visit. Never the same one twice in a row. */
+    var MASCOTS = ['a', 'b', 'c'], last = '';
+    try { last = String(window.sessionStorage.getItem('sc117.support.mascot') || ''); } catch (e) {}
+    var pick = MASCOTS[Math.floor(Math.random() * MASCOTS.length)];
+    if (pick === last) pick = MASCOTS[(MASCOTS.indexOf(pick) + 1) % MASCOTS.length];
+    try { window.sessionStorage.setItem('sc117.support.mascot', pick); } catch (e) {}
+    root.setAttribute('data-mascot', pick);
     root.className = 'js';
     try { document.title = ui === 'zh' ? '支持 SC117 — 更多显存 · 更多模型' : 'Support SC117 — More VRAM · More Models'; } catch (e) {}
   })();
@@ -87,27 +100,32 @@
   </a>
 
   <!-- ============ full-bleed sky ============
-       One picture behind everything, fixed to the viewport. It spans the viewport width and is
-       anchored top-left, so the girl stays in the left ~41% and the title and the cards sit on
-       the open sky. The photo ends in a soft fade into the cloud tile below it, which covers
-       the rest of the layer (short windows, phones). support.js adds a slight eased parallax. -->
+       One picture behind everything, fixed to the viewport and covering it at every size, so
+       there is no second image to join to and no seam anywhere. The wide art is made for this
+       page: the 117 arrow in the left third, calm open sky in the middle for the cards, a level
+       horizon, plain sky at both ends. Phones get the tall version of the same sky. support.js
+       adds a slight eased parallax. -->
   <div class="sky" aria-hidden="true">
     <div class="sky-layer" id="sky-layer">
-      <div class="sky-photo">
-        <img class="sky-fill" src="../assets/support/sky-fill.webp"
-             srcset="../assets/support/sky-fill.webp 1x, ../assets/support/sky-fill@2x.webp 2x"
-             alt="" width="736" height="470" decoding="async">
-        <picture>
-          <source type="image/avif"
-                  srcset="../assets/support/sky-640.avif 640w, ../assets/support/sky-960.avif 960w, ../assets/support/sky-1280.avif 1280w, ../assets/support/sky-1600.avif 1600w, ../assets/support/sky-1920.avif 1920w, ../assets/support/sky-2560.avif 2560w"
-                  sizes="(max-width: 899px) 82vh, 100vw">
-          <source type="image/webp"
-                  srcset="../assets/support/sky-640.webp 640w, ../assets/support/sky-960.webp 960w, ../assets/support/sky-1280.webp 1280w, ../assets/support/sky-1600.webp 1600w, ../assets/support/sky-1920.webp 1920w, ../assets/support/sky-2560.webp 2560w"
-                  sizes="(max-width: 899px) 82vh, 100vw">
-          <img class="sky-photo-img" src="../assets/support/sky-1280.jpg" alt="" width="1472" height="941"
-               fetchpriority="high" decoding="async">
-        </picture>
-      </div>
+      <picture class="sky-photo">
+        <source media="(max-width: 599px)" type="image/avif"
+                srcset="../assets/support/sky-tall-480.avif 480w, ../assets/support/sky-tall-720.avif 720w, ../assets/support/sky-tall-941.avif 941w"
+                sizes="(max-aspect-ratio: 941/1672) 56.25vh, 100vw">
+        <source media="(max-width: 599px)" type="image/webp"
+                srcset="../assets/support/sky-tall-480.webp 480w, ../assets/support/sky-tall-720.webp 720w, ../assets/support/sky-tall-941.webp 941w"
+                sizes="(max-aspect-ratio: 941/1672) 56.25vh, 100vw">
+        <source media="(max-width: 599px)"
+                srcset="../assets/support/sky-tall-941.jpg"
+                sizes="(max-aspect-ratio: 941/1672) 56.25vh, 100vw">
+        <source type="image/avif"
+                srcset="../assets/support/sky-wide-640.avif 640w, ../assets/support/sky-wide-960.avif 960w, ../assets/support/sky-wide-1280.avif 1280w, ../assets/support/sky-wide-1600.avif 1600w, ../assets/support/sky-wide-1920.avif 1920w, ../assets/support/sky-wide-2172.avif 2172w"
+                sizes="(max-aspect-ratio: 3/1) 300vh, 100vw">
+        <source type="image/webp"
+                srcset="../assets/support/sky-wide-640.webp 640w, ../assets/support/sky-wide-960.webp 960w, ../assets/support/sky-wide-1280.webp 1280w, ../assets/support/sky-wide-1600.webp 1600w, ../assets/support/sky-wide-1920.webp 1920w, ../assets/support/sky-wide-2172.webp 2172w"
+                sizes="(max-aspect-ratio: 3/1) 300vh, 100vw">
+        <img class="sky-photo-img" src="../assets/support/sky-wide-1600.jpg" alt="" width="2172" height="724"
+             fetchpriority="high" decoding="async">
+      </picture>
     </div>
   </div>
 
@@ -150,6 +168,54 @@
         <svg class="spark spark--b icon filled" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
         <svg class="spark spark--c icon filled" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
       </section>
+
+      <!-- ============ mascot ============
+           One of three full-body mascots, picked at random per visit by the script in <head> and
+           shown by CSS alone, so the art is the same for the whole visit and nothing moves when
+           it arrives: the box is reserved in support.css and the two pictures that are not shown
+           are display:none and lazy, so they are never fetched. She stands beside the card group
+           and gestures towards it. She comes after the title in the document, so on a phone she
+           stands in front of the title panel's empty right side, and before the cards, so the
+           cards always paint over her. -->
+      <div class="mascot" aria-hidden="true">
+        <picture class="mascot-art mascot-art--a">
+          <source type="image/avif"
+                  srcset="../assets/support/mascot-a-240.avif 240w, ../assets/support/mascot-a-480.avif 480w, ../assets/support/mascot-a-640.avif 640w, ../assets/support/mascot-a-760.avif 760w, ../assets/support/mascot-a-900.avif 900w, ../assets/support/mascot-a-1100.avif 1100w"
+                  sizes="(min-width: 1180px) and (min-height: 1161px) and (min-aspect-ratio: 29/20) 50vh, (min-width: 900px) and (min-aspect-ratio: 29/20) 63vh, (min-width: 900px) 43vw, 16vh">
+          <source type="image/webp"
+                  srcset="../assets/support/mascot-a-240.webp 240w, ../assets/support/mascot-a-480.webp 480w, ../assets/support/mascot-a-640.webp 640w, ../assets/support/mascot-a-760.webp 760w, ../assets/support/mascot-a-900.webp 900w, ../assets/support/mascot-a-1100.webp 1100w"
+                  sizes="(min-width: 1180px) and (min-height: 1161px) and (min-aspect-ratio: 29/20) 50vh, (min-width: 900px) and (min-aspect-ratio: 29/20) 63vh, (min-width: 900px) 43vw, 16vh">
+          <img src="../assets/support/mascot-a-640.png" alt="" width="1094" height="1367" loading="lazy" decoding="async">
+        </picture>
+        <picture class="mascot-art mascot-art--b">
+          <source type="image/avif"
+                  srcset="../assets/support/mascot-b-240.avif 240w, ../assets/support/mascot-b-480.avif 480w, ../assets/support/mascot-b-640.avif 640w, ../assets/support/mascot-b-760.avif 760w, ../assets/support/mascot-b-900.avif 900w, ../assets/support/mascot-b-1100.avif 1100w"
+                  sizes="(min-width: 1180px) and (min-height: 1161px) and (min-aspect-ratio: 29/20) 50vh, (min-width: 900px) and (min-aspect-ratio: 29/20) 63vh, (min-width: 900px) 43vw, 16vh">
+          <source type="image/webp"
+                  srcset="../assets/support/mascot-b-240.webp 240w, ../assets/support/mascot-b-480.webp 480w, ../assets/support/mascot-b-640.webp 640w, ../assets/support/mascot-b-760.webp 760w, ../assets/support/mascot-b-900.webp 900w, ../assets/support/mascot-b-1100.webp 1100w"
+                  sizes="(min-width: 1180px) and (min-height: 1161px) and (min-aspect-ratio: 29/20) 50vh, (min-width: 900px) and (min-aspect-ratio: 29/20) 63vh, (min-width: 900px) 43vw, 16vh">
+          <img src="../assets/support/mascot-b-640.png" alt="" width="947" height="1527" loading="lazy" decoding="async">
+        </picture>
+        <picture class="mascot-art mascot-art--c">
+          <source type="image/avif"
+                  srcset="../assets/support/mascot-c-240.avif 240w, ../assets/support/mascot-c-480.avif 480w, ../assets/support/mascot-c-640.avif 640w, ../assets/support/mascot-c-760.avif 760w, ../assets/support/mascot-c-900.avif 900w, ../assets/support/mascot-c-1100.avif 1100w"
+                  sizes="(min-width: 1180px) and (min-height: 1161px) and (min-aspect-ratio: 29/20) 50vh, (min-width: 900px) and (min-aspect-ratio: 29/20) 63vh, (min-width: 900px) 43vw, 16vh">
+          <source type="image/webp"
+                  srcset="../assets/support/mascot-c-240.webp 240w, ../assets/support/mascot-c-480.webp 480w, ../assets/support/mascot-c-640.webp 640w, ../assets/support/mascot-c-760.webp 760w, ../assets/support/mascot-c-900.webp 900w, ../assets/support/mascot-c-1100.webp 1100w"
+                  sizes="(min-width: 1180px) and (min-height: 1161px) and (min-aspect-ratio: 29/20) 50vh, (min-width: 900px) and (min-aspect-ratio: 29/20) 63vh, (min-width: 900px) 43vw, 16vh">
+          <img src="../assets/support/mascot-c-640.png" alt="" width="1113" height="1381" loading="lazy" decoding="async">
+        </picture>
+      </div>
+      <script>
+      /* the mascot this visit picked is first-screen art: load it now. The other two stay lazy
+         and, being display:none, are never fetched. */
+      (function () {
+        var img = document.querySelector('.mascot-art--' + (document.documentElement.getAttribute('data-mascot') || 'a') + ' img');
+        if (!img) return;
+        img.loading = 'eager';
+        img.setAttribute('fetchpriority', 'high');
+      })();
+      </script>
 
       <!-- the order control sits in the title block's top-right corner on desktop and in the
            header row on phones; the hint stays next to it (visually hidden when there is no room) -->
