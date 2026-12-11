@@ -1,55 +1,250 @@
 /* SC117 — /support (sponsor page).
    Self-contained: the home pages keep tokens.css / site.css, this file only styles /support.
 
-   AESTHETIC RATIONALE: the palette, the sparkles and the heavy italic display line are taken
-   from the Hugging Face banner that links to this page (ice-blue ground, saturated blue
-   gradient, white cards, the 117 mark). The approved sky artwork is the background of the
-   whole page; every panel on top of it is frosted glass, so the page reads as one picture.
-   The payment controls are still the plainest, most solid things on the page: one saturated
-   button, one white panel, nothing decorative near them. */
+   TYPE — Resource Han Rounded CN 0.990 (SIL OFL 1.1), subset to the characters this page uses
+   and served from sc117.org, so the page loads in China without a VPN. Rebuild the subset with
+   scripts/subset-font.py when the text changes (see SUPPORT-PAGE.md).
+
+   DESIGN AND MOTION — the shapes, the token values and the motion curves are the Plinth desktop
+   app's ("Basalt Period"): design/tokens/tokens.css, design/mockups/app.css and
+   crates/plinth-desktop/ui/js/motion.js on the app's main branch. What stays from before: the
+   full-page sky, the artwork, the layout, the frosted cards and the region order. What is
+   adapted: the palette, where Basalt's near-colourless paper would fight the sky.
+
+   AESTHETIC RATIONALE: the sparkles and the heavy italic display line are taken from the Hugging
+   Face banner that links to this page (ice-blue ground, saturated blue gradient, the 117 mark).
+   The approved sky artwork is the background of the whole page; every panel on top of it is
+   frosted glass, so the page reads as one picture. The payment controls are still the plainest,
+   most solid things on the page: one dark capsule, one white panel, nothing decorative near them. */
+
+/* ---------- font ---------- */
+
+@font-face {
+  font-family: "Resource Han Rounded";
+  font-style: normal;
+  font-weight: 300 400;
+  font-display: swap;
+  /* U+00B7 (the middle dot in "More VRAM · More Models") is left out on purpose: the CJK glyph
+     is full-width, so the system font draws that separator, exactly as the Plinth app does. */
+  unicode-range: U+0-B6, U+B8-10FFFF;
+  src: url("./support/fonts/ResourceHanRounded-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Resource Han Rounded";
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  unicode-range: U+0-B6, U+B8-10FFFF;
+  src: url("./support/fonts/ResourceHanRounded-Medium.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Resource Han Rounded";
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+  unicode-range: U+0-B6, U+B8-10FFFF;
+  src: url("./support/fonts/ResourceHanRounded-Bold.woff2") format("woff2");
+}
+
+/* Fallback faces carrying the subset's metrics, so the swap moves nothing: the latin faces are
+   scaled to the subset's average advance, CJK is one em wide in every font and only needs the
+   vertical overrides. A machine without these fonts falls through to the next family in the stack.
+
+   The size-adjust values are the ratios scripts/subset-font.py prints, then nudged up in the
+   browser. What moves the layout is not the average of all painted text but a handful of strings
+   that set a width (the headline, the deck hint, the trust row), and at these values nothing on
+   the page moves more than 2.7 px when the font arrives — Chromium ignores anything under 3 px, so
+   the measured layout shift of a late swap is 0. Re-measure if the page text changes.
+
+   Latin and CJK live in two families on purpose: Chromium picks one face per family before it
+   looks at unicode-range, so a CJK face whose weight range overlaps the latin ones would shadow
+   them and the browser would fall through to an unadjusted system font. */
+@font-face {
+  font-family: "RHR Fallback";
+  font-style: normal;
+  font-weight: 300 400;
+  font-display: swap;
+  unicode-range: U+0-B6;
+  src: local("Segoe UI");
+  size-adjust: 104.32%;
+  ascent-override: 111.20%;
+  descent-override: 27.61%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "RHR Fallback";
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  unicode-range: U+0-B6;
+  src: local("Segoe UI Semibold");
+  size-adjust: 104.27%;
+  ascent-override: 111.25%;
+  descent-override: 27.62%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "RHR Fallback";
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+  unicode-range: U+0-B6;
+  src: local("Segoe UI Bold");
+  size-adjust: 103.32%;
+  ascent-override: 112.27%;
+  descent-override: 27.87%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "RHR Fallback CJK";
+  font-style: normal;
+  font-weight: 300 600;
+  font-display: swap;
+  unicode-range: U+B8-10FFFF;
+  src: local("Microsoft YaHei"), local("PingFang SC"), local("Noto Sans CJK SC");
+  ascent-override: 116%;
+  descent-override: 28.8%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "RHR Fallback CJK";
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+  unicode-range: U+B8-10FFFF;
+  src: local("Microsoft YaHei Bold"), local("PingFang SC Semibold"), local("Noto Sans CJK SC Bold");
+  ascent-override: 116%;
+  descent-override: 28.8%;
+  line-gap-override: 0%;
+}
+
+/* ---------- tokens ----------
+   Plinth's design/tokens/tokens.css, with the colours adapted to the sky the page sits on: the
+   paper is the sky photo, so only the pebbles, the inks and the one dark action come across. */
 
 :root {
   color-scheme: light;
+
   /* surfaces */
-  --sp-canvas: #F4F9FF;
-  --sp-canvas-2: #EAF3FF;
-  --sp-surface: #FFFFFF;
-  --sp-surface-tint: #F1F7FF;
+  --color-pebble: #FFFFFF;
+  --color-chip: #EDEEEE;
+  --color-hairline: #E2E3E3;
+  --color-outline: #D6D8D8;
   /* ink */
-  --sp-ink: #0B1B3A;      /* 16.1:1 on canvas */
-  --sp-ink-2: #3C4E6E;    /* 7.9:1 on canvas */
-  --sp-ink-3: #5B6C8A;    /* 5.0:1 on canvas */
-  /* lines */
-  --sp-hair: #CFE0F8;
-  --sp-hair-2: #E3EDFB;
-  /* action: white text stays ≥ 5.2:1 across the whole gradient */
-  --sp-action: #1A4FD6;
-  --sp-action-2: #1B63E6;
-  --sp-focus: #1B55E8;
-  --sp-badge-ink: #0B3FA8;
-  --sp-badge-bg: #DCEBFF;
-  /* brand accents, decorative only */
-  --sp-blue: #2259CF;
-  --sp-cyan: #33BEF6;
-  --sp-cyan-deep: #1C86EE;
-  --sp-mint: #69E9C8;
-  --sp-danger: #B3261E;
-  --sp-skel: #E6EEF9;
-  /* geometry */
-  --sp-shell: 1180px;
+  --color-ink: #161718;
+  --color-text: #3A3C3E;
+  /* the app's #66696B is one step too light here: behind the frosted cards the sky is darker
+     than paper, and body text has to stay at 4.5:1 over the darkest part of it */
+  --color-secondary: #5A5D5F;
+  --color-tertiary: #B4B7B8;
+  /* action: the one dark object, as in the app */
+  --color-action: #1C1D1E;
+  --color-on-action: #FFFFFF;
+  --color-hover: rgba(22, 23, 24, .05);
+  --color-press: rgba(22, 23, 24, .10);
+  --color-focus: #161718;
+  --color-danger-wash: rgba(22, 23, 24, .12);
+  /* the only colour the app allows: a pastel ellipse badge */
+  --color-badge-mist: #CAD6E2;
+  --color-badge-ink: #161718;
+
+  /* type */
+  --font-display: "Resource Han Rounded", "RHR Fallback", "RHR Fallback CJK", "Segoe UI Variable Display", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-text: "Resource Han Rounded", "RHR Fallback", "RHR Fallback CJK", "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  --type-card-title: 700 19px/1.2 var(--font-display);
+  --type-item-title: 600 17px/1.25 var(--font-text);
+  --type-button: 600 17px/1 var(--font-text);
+  --type-meta: 400 13.5px/1.3 var(--font-text);
+  --type-eyebrow: 600 12.5px/1.2 var(--font-text);
+  --type-badge: 700 11px/1 var(--font-text);
+  --type-badge-plain: 700 11px/1 var(--font-text);
+
+  /* radius */
+  --radius-tile: 3px;
+  --radius-day-box: 18px;
+  --radius-row: 22px;
+  --radius-panel: 26px;
+  --radius-card: 28px;
+  --radius-full: 9999px;
+
+  /* layout */
+  --layout-card-padding: 20px;
+  --layout-control-h: 44px;
+  --layout-control-h-sm: 36px;
+  --layout-hairline: 1px;
+  --layout-outline-w: 1.5px;
+  --layout-focus-w: 2px;
+  --layout-focus-offset: 2px;
+
+  /* icons */
+  --size-icon-sm: 20px;
+  --size-icon-md: 24px;
+  --size-icon-stroke: 1.5;
+
+  /* motion */
+  --motion-instant: 90ms;
+  --motion-fast: 120ms;
+  --motion-select: 150ms;
+  --motion-short: 160ms;
+  --motion-base: 200ms;
+  --motion-medium: 240ms;
+  --motion-slow: 350ms;
+  --motion-long: 420ms;
+  --motion-draw: 500ms;
+  --motion-expressive: 640ms;
+  --motion-pulse: 700ms;
+  --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-ease-enter: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-ease-exit: cubic-bezier(0.55, 0, 0.85, 0.36);
+  --motion-ease-move: cubic-bezier(0.77, 0, 0.175, 1);
+  /* the springs are cubic-bézier approximations until the browser takes linear() */
+  --motion-spring-soft: cubic-bezier(0.34, 1.35, 0.64, 1);
+  --motion-spring-selection: cubic-bezier(0.25, 1, 0.5, 1);
+  --motion-press-opacity: 0.7;
+  --motion-hover-opacity: 0.88;
+  --motion-press-scale: 0.97;
+  --motion-select-scale: 0.96;
+  --motion-scale-in: 0.98;
+  --motion-shift-xs: 2px;
+  --motion-shift-sm: 4px;
+  --motion-shift-md: 8px;
+  --motion-shift-lg: 14px;
+  --motion-lift: -2px;
+  /* press down quickly, come back with momentum */
+  --t-fast: var(--motion-fast) var(--motion-ease-enter);
+  --t-select: var(--motion-select) var(--motion-ease-enter);
+  --t-base: var(--motion-base) var(--motion-ease-enter);
+  --t-press: var(--motion-instant) var(--motion-ease-exit);
+  --t-release: var(--motion-short) var(--motion-spring-soft);
+
+  /* this page only */
   --sp-gutter: clamp(14px, 4vw, 40px);
-  --sp-radius: 20px;
   /* the sky photo on phones: the girl sits in the top band, behind the header and the title */
   --sky-h: 52vh;
   --header-h: 44px;
-  /* type */
-  --sp-display: 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
-  --sp-text: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
-  --sp-mono: ui-monospace, 'Cascadia Mono', Consolas, 'SF Mono', Menlo, monospace;
-  /* motion */
-  --sp-ease-out: cubic-bezier(.23, 1, .32, 1);
-  --sp-ease-in-out: cubic-bezier(.77, 0, .175, 1);
-  --sp-spring: cubic-bezier(.32, 1.28, .5, 1);
+  /* the banner's blues, kept for what sits directly on the sky */
+  --sp-action: #1A4FD6;
+  --sp-action-2: #1B63E6;
+  --sp-cyan: #33BEF6;
+  --sp-cyan-deep: #1C86EE;
+  --sp-skel: #E6EEF9;
+  --sp-display: var(--font-display);
+  --sp-text: var(--font-text);
+  --sp-mono: var(--font-mono);
+}
+
+@supports (transition-timing-function: linear(0, 0.5, 1)) {
+  :root {
+    --motion-spring-soft: linear(0, 0.1179, 0.3543, 0.5946, 0.7867, 0.9172, 0.9929, 1.0283, 1.0383, 1.0348, 1.026, 1.0166, 1.009, 1.0037, 1.0005, 0.999, 0.9985, 0.9986, 0.999, 0.9993, 0.9996, 0.9998, 1, 1, 1.0001, 1.0001, 1);
+    --motion-spring-selection: linear(0, 0.242, 0.5859, 0.8188, 0.9383, 0.9875, 1.0028, 1.005, 1.0035, 1.0018, 1.0008, 1.0003, 1, 1, 1);
+  }
 }
 
 /* ---------- base ---------- */
@@ -63,9 +258,9 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: linear-gradient(180deg, var(--sp-canvas) 0%, var(--sp-canvas-2) 44%, var(--sp-canvas) 100%);
-  color: var(--sp-ink);
-  font-family: var(--sp-text);
+  background: linear-gradient(180deg, #F4F9FF 0%, #EAF3FF 44%, #F4F9FF 100%);
+  color: var(--color-text);
+  font-family: var(--font-text);
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -78,15 +273,37 @@ a { color: inherit; }
 
 button { font: inherit; color: inherit; }
 
-:focus-visible {
-  outline: 3px solid var(--sp-focus);
-  outline-offset: 3px;
+/* Plinth's icons: thin line, round ends, drawn in the text's own colour. The sizes stay the
+   page's own, because they are part of the approved layout. */
+svg.icon {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--size-icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+svg.icon.filled { fill: currentColor; stroke: none; }
+
+/* focus: the ring settles in from a little further out */
+:is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--layout-focus-w) solid var(--color-focus);
+  outline-offset: var(--layout-focus-offset);
+  animation: ring-in var(--motion-select) var(--motion-ease-enter);
+}
+
+@keyframes ring-in {
+  from {
+    outline-offset: calc(var(--layout-focus-offset) + var(--motion-shift-sm));
+    outline-color: transparent;
+  }
 }
 
 a, button, input, .card { scroll-margin-top: 76px; }
 
 .shell {
-  max-width: var(--sp-shell);
+  max-width: 1180px;
   margin-inline: auto;
   padding-inline: var(--sp-gutter);
 }
@@ -108,20 +325,22 @@ a, button, input, .card { scroll-margin-top: 76px; }
   position: absolute;
   z-index: 60;
   left: 8px;
-  top: -120px;
+  top: 8px;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   padding: 0 16px;
-  border-radius: 10px;
-  background: var(--sp-ink);
-  color: #fff;
+  border-radius: var(--radius-full);
+  background: var(--color-action);
+  color: var(--color-on-action);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform var(--t-fast);
 }
 
-.skip:focus { top: 8px; }
+.skip:focus { transform: none; }
 
 /* ---------- language and region, decided before paint ---------- */
 
@@ -204,13 +423,15 @@ html[data-region="intl"] .card--afdian { order: 2; }
 }
 
 /* ---------- frosted glass ----------
-   White tint strong enough for every text on it to pass WCAG AA over the darkest part of the
-   sky. Browsers without backdrop-filter (old WeChat / QQ webviews) get the solid fallback. */
+   The app's pebbles are flat white cards; over a photograph they need a tint and an edge to
+   read as placed. White tint strong enough for every text on it to pass WCAG AA over the
+   darkest part of the sky. Browsers without backdrop-filter (old WeChat / QQ webviews) get the
+   solid fallback. */
 
 .glass {
-  border: 1px solid rgba(255, 255, 255, .82);
+  border: var(--layout-hairline) solid rgba(255, 255, 255, .82);
   background: rgba(255, 255, 255, .95);
-  box-shadow: 0 18px 40px -26px rgba(8, 28, 72, .6), inset 0 1px 0 rgba(255, 255, 255, .7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7);
 }
 
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -230,7 +451,7 @@ html[data-region="intl"] .card--afdian { order: 2; }
   background: rgba(244, 249, 255, .92);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
   backdrop-filter: blur(14px) saturate(160%);
-  border-bottom: 1px solid rgba(255, 255, 255, .7);
+  border-bottom: var(--layout-hairline) solid rgba(255, 255, 255, .7);
 }
 
 .header-inner {
@@ -252,20 +473,21 @@ html[data-region="intl"] .card--afdian { order: 2; }
 .brand-mark { height: 26px; width: auto; }
 
 .brand-name {
-  font-family: var(--sp-mono);
+  font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: .14em;
 }
 
+/* the language switch is the app's tab strip: a capsule track with one filled tab */
 .lang {
   display: inline-flex;
   align-items: center;
   gap: 2px;
   padding: 3px;
-  border: 1px solid var(--sp-hair);
-  border-radius: 999px;
-  background: var(--sp-surface);
+  border: var(--layout-outline-w) solid var(--color-outline);
+  border-radius: var(--radius-full);
+  background: var(--color-pebble);
 }
 
 .lang-link {
@@ -280,22 +502,29 @@ html[data-region="intl"] .card--afdian { order: 2; }
   border-width: 4px 0;
   margin-block: -4px;
   background-clip: padding-box;
-  border-radius: 999px;
-  color: var(--sp-ink-2);
-  font-family: var(--sp-mono);
+  border-radius: var(--radius-full);
+  color: var(--color-text);
+  font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .06em;
   text-decoration: none;
-  transition: background-color .2s ease, color .2s ease;
+  transition: background-color var(--t-fast), color var(--t-fast), opacity var(--t-fast), transform var(--t-release);
 }
 
-.lang-link:hover { background: var(--sp-canvas-2); color: var(--sp-ink); }
+.lang-link:hover { background: var(--color-hover); color: var(--color-ink); }
+
+.lang-link:active {
+  opacity: var(--motion-press-opacity);
+  transform: scale(var(--motion-press-scale));
+  transition-duration: var(--motion-instant);
+  transition-timing-function: var(--motion-ease-exit);
+}
 
 html[data-lang="zh"] .lang-link[data-set-lang="zh"],
 html[data-lang="en"] .lang-link[data-set-lang="en"] {
-  background: var(--sp-action);
-  color: #fff;
+  background: var(--color-action);
+  color: var(--color-on-action);
 }
 
 /* ---------- page column ----------
@@ -321,25 +550,28 @@ html[data-lang="en"] .lang-link[data-set-lang="en"] {
   min-width: 0;
   margin-top: calc(var(--sky-h) * .31 - var(--header-h));
   padding: 10px 12px;
-  border-radius: 16px;
+  border-radius: var(--radius-panel);
 }
 
 .eyebrow {
   display: none;
   margin: 0;
-  color: var(--sp-ink-2);
-  font-family: var(--sp-mono);
-  font-size: 11px;
-  line-height: 1.5;
-  letter-spacing: .14em;
+  color: var(--color-secondary);
+  font: var(--type-eyebrow);
+  letter-spacing: 3.6px;
+  text-transform: uppercase;
 }
+
+/* Han characters are already full-width: the tracked eyebrow is a latin treatment */
+html[data-lang="zh"] .eyebrow { letter-spacing: .12em; }
 
 .hero-title {
   margin: 0;
-  font-family: var(--sp-display);
+  color: var(--color-ink);
+  font-family: var(--font-display);
   font-size: clamp(24px, 6.8vw, 30px);
   font-style: italic;
-  font-weight: 850;
+  font-weight: 700;
   line-height: 1.04;
   letter-spacing: -.03em;
   text-wrap: balance;
@@ -347,14 +579,13 @@ html[data-lang="en"] .lang-link[data-set-lang="en"] {
 
 html[data-lang="zh"] .hero-title {
   font-style: normal;
-  font-weight: 800;
   letter-spacing: -.01em;
 }
 
 .hero-title .latin {
-  font-family: var(--sp-display);
+  font-family: var(--font-display);
   font-style: italic;
-  font-weight: 850;
+  font-weight: 700;
   letter-spacing: -.03em;
 }
 
@@ -379,9 +610,9 @@ html[data-lang="zh"] .hero-title {
 
 .tagline {
   margin: 0;
-  color: var(--sp-ink);
+  color: var(--color-ink);
   font-size: clamp(14px, 3.9vw, 18px);
-  font-weight: 750;
+  font-weight: 700;
   line-height: 1.25;
   letter-spacing: -.005em;
 }
@@ -391,7 +622,7 @@ html[data-lang="zh"] .hero-title {
   align-items: flex-start;
   gap: 8px;
   margin: 2px 0 0;
-  color: var(--sp-ink-2);
+  color: var(--color-secondary);
   font-size: clamp(12px, 3.2vw, 14px);
   line-height: 1.5;
   text-wrap: balance;
@@ -402,7 +633,6 @@ html[data-lang="zh"] .hero-title {
   width: 8px;
   height: 8px;
   margin-top: 5px;
-  fill: currentColor;
   color: var(--sp-cyan-deep);
 }
 
@@ -413,7 +643,7 @@ html[data-lang="zh"] .hero-title {
   display: none;
   margin-top: 14px;
   padding: 10px 12px;
-  border-radius: 14px;
+  border-radius: var(--radius-day-box);
   font-size: 13.5px;
 }
 
@@ -429,11 +659,10 @@ html[data-lang="zh"] .reassure { text-wrap: normal; }
   z-index: 2;
   width: 16px;
   height: 16px;
-  fill: currentColor;
   color: var(--sp-cyan);
   pointer-events: none;
   opacity: .5;
-  animation: sp-twinkle 6.4s var(--sp-ease-in-out) infinite;
+  animation: sp-twinkle 6.4s var(--motion-ease-move) infinite;
 }
 
 .spark--a { top: -10px; left: -8px; }
@@ -456,45 +685,47 @@ html[data-lang="zh"] .reassure { text-wrap: normal; }
 
 .deck-hint {
   margin: 0;
-  color: var(--sp-ink-2);
-  font-size: 13px;
+  color: var(--color-secondary);
+  font: var(--type-meta);
   line-height: 26px;
 }
 
-.deck-hint b { color: var(--sp-ink); font-weight: 750; }
+.deck-hint b { color: var(--color-ink); font-weight: 600; }
 
+/* the app's small outline capsule */
 .swap {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  padding: 0 16px 0 12px;
-  border: 1px solid var(--sp-hair);
-  border-radius: 999px;
-  background: var(--sp-surface);
-  color: var(--sp-ink);
-  font-size: 13.5px;
-  font-weight: 750;
+  padding: 0 14px 0 12px;
+  border: var(--layout-outline-w) solid var(--color-outline);
+  border-radius: var(--radius-full);
+  background: var(--color-pebble);
+  color: var(--color-ink);
+  font: var(--type-meta);
+  font-weight: 600;
   cursor: pointer;
   touch-action: manipulation;
-  transition: border-color .2s ease, box-shadow .28s var(--sp-ease-out), transform .16s var(--sp-ease-out);
+  transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast), opacity var(--t-fast), transform var(--t-release);
 }
 
 .swap-icon {
   width: 18px;
   height: 18px;
-  color: var(--sp-action);
-  transition: transform .62s var(--sp-spring);
+  transition: transform var(--t-release);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .swap:hover {
-    border-color: var(--sp-action-2);
-    box-shadow: 0 10px 20px -14px rgba(27, 85, 232, .7);
-  }
+  .swap:hover { background: var(--color-hover); border-color: var(--color-ink); }
 }
 
-.swap:active { transform: scale(.97); }
+.swap:active {
+  opacity: var(--motion-press-opacity);
+  transform: scale(var(--motion-press-scale));
+  transition-duration: var(--motion-instant);
+  transition-timing-function: var(--motion-ease-exit);
+}
 
 /* ---------- deck ---------- */
 
@@ -502,7 +733,9 @@ html[data-lang="zh"] .reassure { text-wrap: normal; }
 
 .deck-grid { display: grid; gap: 14px; }
 
-/* ---------- card ---------- */
+/* ---------- card ----------
+   The app's pebble: flat, one radius, no shadow. The card shown first carries the app's
+   selected state, an ink edge. */
 
 .card {
   position: relative;
@@ -512,32 +745,15 @@ html[data-lang="zh"] .reassure { text-wrap: normal; }
   gap: 10px;
   min-width: 0;
   padding: 12px;
-  border-radius: var(--sp-radius);
-  transition: box-shadow .35s var(--sp-ease-out), background-color .35s ease, border-color .35s ease;
+  border-radius: var(--radius-card);
+  transition: background-color var(--t-base), border-color var(--t-base), transform var(--t-release);
 }
-
-/* gradient hairline, only on the card that is shown first */
-.card::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  padding: 2px;
-  border-radius: inherit;
-  background: linear-gradient(135deg, var(--sp-blue) 0%, var(--sp-cyan) 58%, var(--sp-mint) 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .35s var(--sp-ease-out);
-}
-
-html[data-region="cn"] .card--afdian::before,
-html[data-region="intl"] .card--kofi::before { opacity: 1; }
 
 html[data-region="cn"] .card--afdian,
-html[data-region="intl"] .card--kofi {
-  box-shadow: 0 26px 50px -30px rgba(26, 79, 214, .7), 0 2px 6px -2px rgba(11, 27, 58, .1), inset 0 1px 0 rgba(255, 255, 255, .7);
+html[data-region="intl"] .card--kofi { border-color: var(--color-ink); }
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { transform: translateY(var(--motion-lift)); }
 }
 
 .card-head {
@@ -552,28 +768,36 @@ html[data-region="intl"] .card--kofi {
 
 .card-title {
   margin: 0;
-  font-size: 19px;
-  font-weight: 800;
-  line-height: 1.3;
-  letter-spacing: -.01em;
+  color: var(--color-ink);
+  font: var(--type-card-title);
+  letter-spacing: -.3px;
 }
 
+/* the app's coloured ellipse badge: a filled pill whose colour carries its meaning, mist = info */
 .badge {
   display: none;
   align-items: center;
   gap: 5px;
-  padding: 3px 10px 3px 8px;
-  border: 1px solid #B9D6FF;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #EAF3FF, var(--sp-badge-bg));
-  color: var(--sp-badge-ink);
-  font-size: 12px;
-  font-weight: 750;
-  line-height: 1.5;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-badge-mist);
+  color: var(--color-badge-ink);
+  font: var(--type-badge);
+  letter-spacing: 3px;
+  text-transform: uppercase;
   white-space: nowrap;
+  transition: background-color var(--t-base);
 }
 
-.badge svg { width: 11px; height: 11px; fill: currentColor; color: var(--sp-cyan-deep); }
+/* Han characters and numbers are not capitals: the app's plain badge variant */
+html[data-lang="zh"] .badge {
+  font: var(--type-badge-plain);
+  letter-spacing: .3px;
+  text-transform: none;
+}
+
+.badge svg { width: 11px; height: 11px; }
 
 html[data-region="cn"] .card--afdian .badge,
 html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
@@ -599,7 +823,7 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
 
 .card-lede {
   margin: 0;
-  color: var(--sp-ink-2);
+  color: var(--color-secondary);
   font-size: 14px;
   line-height: 1.55;
 }
@@ -613,17 +837,21 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
   height: 21px;
 }
 
-/* ---------- amount chips ---------- */
+/* ---------- amount chips ----------
+   The app's segmented control: one capsule track, and a single surface that glides to the
+   chosen label instead of a background appearing under it. */
 
 .amounts {
   position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+  gap: 2px;
   min-width: 0;
   margin: 0;
-  padding: 0;
+  padding: 4px;
   border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-chip);
 }
 
 .chip {
@@ -634,16 +862,15 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
   justify-content: center;
   min-height: 48px;
   padding: 0 4px;
-  border: 1px solid var(--sp-hair);
-  border-radius: 12px;
-  background: var(--sp-surface);
-  color: var(--sp-ink);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text);
   font-size: 16px;
-  font-weight: 750;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   cursor: pointer;
-  transition: color .2s ease, border-color .2s ease, background-color .2s ease;
 }
 
 /* the radio itself is the hit area and carries the focus ring; the label draws the chip */
@@ -654,7 +881,7 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
   height: calc(100% + 2px);
   margin: 0;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-full);
   background: transparent;
   -webkit-appearance: none;
   appearance: none;
@@ -662,42 +889,47 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
 }
 
 .chip input:focus-visible {
-  outline: 3px solid var(--sp-focus);
-  outline-offset: 2px;
+  outline: var(--layout-focus-w) solid var(--color-focus);
+  outline-offset: var(--layout-focus-offset);
 }
 
-.chip-text { position: relative; pointer-events: none; }
+.chip-text {
+  position: relative;
+  pointer-events: none;
+  transition: color var(--t-select), transform var(--t-release);
+}
+
+.chip input:active + .chip-text {
+  opacity: var(--motion-press-opacity);
+  transform: scale(var(--motion-press-scale));
+  transition-duration: var(--motion-instant);
+  transition-timing-function: var(--motion-ease-exit);
+}
 
 .chip.is-on,
-.chip:has(input:checked) {
-  border-color: transparent;
-  background: transparent;
-  color: var(--sp-action);
-}
+.chip:has(input:checked) { color: var(--color-ink); }
 
-/* the selected chip's marker slides between chips (transform only) */
+.chip.is-on .chip-text,
+.chip:has(input:checked) .chip-text { font-weight: 700; }
+
+/* the selected chip's marker glides between chips (transform only, on the app's spring) */
 .amount-pill {
   position: absolute;
   z-index: 0;
-  top: 0;
-  left: 0;
-  width: calc((100% - 24px) / 4);
+  top: 4px;
+  left: 4px;
+  width: calc((100% - 14px) / 4);
   height: 48px;
-  border: 1.5px solid var(--sp-action-2);
-  border-radius: 12px;
-  background: linear-gradient(180deg, #EAF3FF, var(--sp-badge-bg));
-  box-shadow: 0 8px 16px -10px rgba(27, 85, 232, .7);
-  transform: translateX(calc(var(--i, 0) * (100% + 8px)));
-  transition: transform .48s var(--sp-spring);
+  border-radius: var(--radius-full);
+  background: var(--color-pebble);
+  transform: translateX(calc(var(--i, 0) * (100% + 2px)));
+  transition: transform var(--motion-base) var(--motion-spring-selection);
 }
 
 .no-js .amount-pill { display: none; }
 
 /* without the script the marker cannot follow the selection, so the chip carries it */
-.no-js .chip:has(input:checked) {
-  border-color: var(--sp-action-2);
-  background: linear-gradient(180deg, #EAF3FF, var(--sp-badge-bg));
-}
+.no-js .chip:has(input:checked) { background: var(--color-pebble); }
 
 .custom { display: none; }
 
@@ -708,40 +940,45 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 6px 12px;
+  animation: view-in var(--motion-short) var(--motion-ease-enter) both;
+}
+
+@keyframes view-in {
+  from { opacity: 0; transform: translateY(var(--motion-shift-md)); }
 }
 
 .custom-label {
-  color: var(--sp-ink);
-  font-size: 13.5px;
-  font-weight: 750;
+  color: var(--color-ink);
+  font: var(--type-meta);
+  font-weight: 600;
 }
 
+/* the app's input: an outlined day-box that inks on focus, and washes when it is bad */
 .custom-field {
   display: flex;
   align-items: center;
   gap: 6px;
   height: 48px;
   padding: 0 14px;
-  border: 1.5px solid var(--sp-hair);
-  border-radius: 12px;
-  background: var(--sp-surface);
-  color: var(--sp-ink-3);
+  border: var(--layout-outline-w) solid var(--color-outline);
+  border-radius: var(--radius-day-box);
+  background: transparent;
+  color: var(--color-secondary);
   font-size: 17px;
-  font-weight: 750;
-  transition: border-color .2s ease, box-shadow .25s var(--sp-ease-out);
+  font-weight: 600;
+  transition: border-color var(--t-fast), background-color var(--t-fast);
 }
 
-.custom-field:focus-within {
-  border-color: var(--sp-action);
-  box-shadow: 0 0 0 4px rgba(27, 85, 232, .14);
-}
+.custom-field:hover { border-color: var(--color-secondary); }
+.custom-field:focus-within { border-color: var(--color-ink); }
+.custom-field.is-bad { border-color: var(--color-ink); background: var(--color-danger-wash); }
 
 .custom-field input {
   width: 100%;
   min-width: 0;
   border: 0;
   background: transparent;
-  color: var(--sp-ink);
+  color: var(--color-ink);
   font: inherit;
   font-variant-numeric: tabular-nums;
 }
@@ -751,14 +988,16 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
 .custom-note {
   grid-column: 1 / -1;
   margin: 0;
-  color: var(--sp-danger);
+  color: var(--color-ink);
   font-size: 12.5px;
   font-weight: 600;
 }
 
 .custom-note:empty { display: none; }
 
-/* ---------- primary button ---------- */
+/* ---------- primary button ----------
+   The app's basalt capsule: flat, one dark object, pressed down quickly and released on a
+   spring. */
 
 .btn {
   position: relative;
@@ -769,56 +1008,37 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
   min-height: 60px;
   padding: 0 20px;
   border: 0;
-  border-radius: 16px;
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: .005em;
+  border-radius: var(--radius-full);
+  font: var(--type-button);
+  white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
   touch-action: manipulation;
+  user-select: none;
+  transition: background-color var(--t-fast), color var(--t-fast), opacity var(--t-fast), transform var(--t-release);
 }
 
 .btn-primary {
-  overflow: hidden;
-  background: linear-gradient(118deg, var(--sp-action) 0%, #1B5BE0 52%, var(--sp-action-2) 100%);
-  color: #fff;
-  box-shadow: 0 16px 30px -16px rgba(26, 79, 214, .85), inset 0 1px 0 rgba(255, 255, 255, .3);
-  transition: transform .26s var(--sp-ease-out), box-shadow .32s var(--sp-ease-out), filter .2s ease;
-}
-
-/* a little of the mark's mint in the far corner, away from the label */
-.btn-primary::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(90% 80% at 96% 112%, rgba(105, 233, 200, .2), rgba(105, 233, 200, 0) 62%);
-  pointer-events: none;
+  background: var(--color-action);
+  color: var(--color-on-action);
 }
 
 .btn-label, .btn-arrow { position: relative; z-index: 1; }
 
-.btn-arrow {
-  flex: none;
-  width: 20px;
-  height: 20px;
-  /* x and y ease differently, so the arrow travels on a curve */
-  transition: translate .44s var(--sp-ease-out), transform .62s var(--sp-spring);
-}
+.btn-arrow { width: var(--size-icon-sm); height: var(--size-icon-sm); }
 
 @media (hover: hover) and (pointer: fine) {
-  .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 22px 36px -18px rgba(26, 79, 214, .9), inset 0 1px 0 rgba(255, 255, 255, .42);
-  }
-
-  .btn-primary:hover .btn-arrow { translate: 6px -2px; transform: rotate(-14deg); }
+  .btn-primary:hover { opacity: var(--motion-hover-opacity); }
 }
 
-.btn-primary:active { transform: translateY(0) scale(.985); transition-duration: .1s; }
-.btn-primary:active .btn-arrow { translate: 2px 0; transform: rotate(0deg); transition-duration: .12s; }
+.btn-primary:active {
+  opacity: var(--motion-press-opacity);
+  transform: scale(var(--motion-press-scale));
+  transition-duration: var(--motion-instant);
+  transition-timing-function: var(--motion-ease-exit);
+}
 
-.btn-primary[aria-disabled="true"] { filter: saturate(.3); }
+.btn-primary[aria-disabled="true"] { opacity: .4; cursor: not-allowed; }
 
 /* ---------- trust, why, quiet links ---------- */
 
@@ -829,26 +1049,25 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
   margin: 0;
   padding: 0;
   list-style: none;
-  color: var(--sp-ink-2);
-  font-size: 13px;
-  line-height: 1.5;
+  color: var(--color-secondary);
+  font: var(--type-meta);
 }
 
 .trust li { display: inline-flex; align-items: center; gap: 6px; }
 
-.trust svg { flex: none; width: 14px; height: 14px; color: var(--sp-action); }
+.trust svg { width: 14px; height: 14px; color: var(--color-ink); }
 
 .why {
   margin-top: auto;
   padding-top: 14px;
-  border-top: 1px solid var(--sp-hair);
+  border-top: var(--layout-hairline) solid var(--color-hairline);
 }
 
 .why-title {
   margin: 0 0 10px;
-  color: var(--sp-ink-2);
-  font-size: 12.5px;
-  font-weight: 750;
+  color: var(--color-secondary);
+  font: var(--type-meta);
+  font-weight: 600;
 }
 
 .why ul {
@@ -864,21 +1083,20 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
   grid-template-columns: 12px minmax(0, 1fr);
   gap: 10px;
   padding: 9px 12px;
-  border-radius: 12px;
-  background: rgba(244, 249, 255, .92);
-  color: var(--sp-ink-2);
-  font-size: 13px;
-  line-height: 1.5;
+  border-radius: var(--radius-day-box);
+  background: var(--color-chip);
+  color: var(--color-secondary);
+  font: var(--type-meta);
 }
 
-.why li > svg { width: 12px; height: 12px; margin-top: 5px; fill: currentColor; color: var(--sp-cyan-deep); }
+.why li > svg { width: 12px; height: 12px; margin-top: 5px; }
 
 .why b {
   display: block;
   margin-bottom: 1px;
-  color: var(--sp-ink);
+  color: var(--color-ink);
   font-size: 14px;
-  font-weight: 750;
+  font-weight: 600;
 }
 
 .quiet-link {
@@ -886,18 +1104,21 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
   align-items: center;
   gap: 5px;
   min-height: 44px;
-  color: var(--sp-ink-2);
-  font-size: 13.5px;
-  font-weight: 700;
+  padding-inline: 4px;
+  border-radius: var(--radius-tile);
+  color: var(--color-text);
+  font: var(--type-meta);
+  font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: var(--sp-ink-3);
+  text-decoration-color: var(--color-tertiary);
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
-  transition: color .2s ease, text-decoration-color .2s ease;
+  transition: color var(--t-fast), background-color var(--t-fast), text-decoration-color var(--t-fast);
 }
 
-.quiet-link:hover { color: var(--sp-action); text-decoration-color: currentColor; }
-.quiet-link svg { flex: none; width: 14px; height: 14px; }
+.quiet-link:hover { color: var(--color-ink); background: var(--color-hover); text-decoration-color: currentColor; }
+
+.quiet-link svg { width: 14px; height: 14px; }
 
 /* ---------- Ko-fi embed ---------- */
 
@@ -906,17 +1127,17 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
   z-index: 2;
   height: 560px;
   overflow: hidden;
-  border: 1px solid var(--sp-hair-2);
-  border-radius: 16px;
-  background: var(--sp-surface);
+  border: var(--layout-hairline) solid var(--color-hairline);
+  border-radius: var(--radius-day-box);
+  background: var(--color-pebble);
 }
 
 /* keyboard users tab into the panel: show where the focus went (class set by support.js,
    because an iframe does not match :focus-visible while the focus is inside its document) */
 .embed-frame.is-focused {
   z-index: 3;
-  outline: 3px solid var(--sp-focus);
-  outline-offset: -3px;
+  outline: var(--layout-focus-w) solid var(--color-focus);
+  outline-offset: calc(var(--layout-focus-offset) * -1);
 }
 
 .embed-frame {
@@ -929,7 +1150,7 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
   height: 100%;
   margin-inline: auto;
   border: 0;
-  background: var(--sp-surface);
+  background: var(--color-pebble);
 }
 
 /* skeleton sits over the frame until the panel says it is ready; clicks pass through */
@@ -942,16 +1163,16 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
   gap: 18px;
   padding: 0 10px 12px;
   overflow: hidden;
-  background: var(--sp-surface);
+  background: var(--color-pebble);
   pointer-events: none;
-  transition: opacity .28s var(--sp-ease-out), visibility 0s linear 0s;
+  transition: opacity var(--motion-base) var(--motion-ease-enter), visibility 0s linear 0s;
 }
 
 .embed[data-state="ready"] .skeleton,
 .embed[data-state="slow"] .skeleton {
   opacity: 0;
   visibility: hidden;
-  transition: opacity .28s var(--sp-ease-out), visibility 0s linear .28s;
+  transition: opacity var(--motion-base) var(--motion-ease-enter), visibility 0s linear var(--motion-base);
 }
 
 .skeleton span { display: block; flex: none; border-radius: 10px; background: var(--sp-skel); }
@@ -967,16 +1188,16 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
   width: 90px;
   height: 90px;
   margin: -66px auto 0;
-  border: 4px solid var(--sp-surface);
+  border: 4px solid var(--color-pebble);
   border-radius: 50% !important;
   background: #CFE0F8 !important;
 }
 
 .sk-title { width: 128px; height: 14px; margin: -4px auto 0; border-radius: 7px !important; }
-.sk-tabs { height: 44px; border-radius: 999px !important; }
+.sk-tabs { height: 44px; border-radius: var(--radius-full) !important; }
 .sk-field { height: 48px; }
 .sk-field--tall { height: 64px; }
-.sk-btn { height: 46px; border-radius: 999px !important; background: #B9CCEC !important; }
+.sk-btn { height: 46px; border-radius: var(--radius-full) !important; background: #B9CCEC !important; }
 .sk-foot { width: 120px; height: 10px; margin: 2px auto 0; border-radius: 5px !important; }
 
 .skeleton::after {
@@ -985,7 +1206,7 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
   inset: 0;
   background: linear-gradient(100deg, rgba(255, 255, 255, 0) 22%, rgba(255, 255, 255, .78) 50%, rgba(255, 255, 255, 0) 78%);
   transform: translateX(-100%);
-  animation: sp-sheen 1.9s var(--sp-ease-in-out) infinite;
+  animation: sp-sheen 1.9s var(--motion-ease-move) infinite;
 }
 
 @keyframes sp-sheen {
@@ -1001,21 +1222,21 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
   right: 10px;
   margin: 0;
   padding: 10px 12px;
-  border-radius: 12px;
-  background: rgba(11, 27, 58, .94);
+  border-radius: var(--radius-day-box);
+  background: rgba(22, 23, 24, .94);
   color: #fff;
-  font-size: 13px;
-  line-height: 1.5;
+  font: var(--type-meta);
+  animation: view-in var(--motion-short) var(--motion-ease-enter) both;
 }
 
 .embed-fallback[hidden] { display: none; }
-.embed-fallback a { display: inline-block; color: #9FD0FF; font-weight: 700; white-space: nowrap; }
+.embed-fallback a { display: inline-block; color: #9FD0FF; font-weight: 600; white-space: nowrap; }
 
 .noscript-note {
   margin: 14px 0 0;
   padding: 10px 12px;
-  border-radius: 12px;
-  color: var(--sp-ink-2);
+  border-radius: var(--radius-day-box);
+  color: var(--color-secondary);
   font-size: 12.5px;
 }
 
@@ -1040,7 +1261,7 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
   align-items: center;
   gap: 10px;
   color: #fff;
-  font-family: var(--sp-mono);
+  font-family: var(--font-mono);
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: .14em;
@@ -1069,7 +1290,7 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
 .footer-note {
   margin: 0 0 0 auto;
   color: #8FA3C4;
-  font-family: var(--sp-mono);
+  font-family: var(--font-mono);
   font-size: 11px;
 }
 
@@ -1111,7 +1332,8 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
 /* narrow phones: the card head has to hold the title, the badge and the link */
 @media (max-width: 380px) {
   .card-head { gap: 4px 8px; }
-  .badge { padding: 2px 8px 2px 6px; font-size: 11.5px; }
+  .badge { padding: 0 8px; letter-spacing: 2px; }
+  html[data-lang="zh"] .badge { letter-spacing: .3px; }
   .card-head .quiet-link { font-size: 12.5px; }
 }
 
@@ -1146,7 +1368,6 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
     row-gap: 2px;
     margin-top: 8px;
     padding: 12px 18px;
-    border-radius: 18px;
   }
 
   .hero-title { grid-column: 1; grid-row: 2; font-size: 46px; }
@@ -1238,7 +1459,6 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
    the panel decides whether paying needs a scroll. Each tier removes the least important
    thing above it; the swap control and the pay button never move. */
 
-/* below 840px: the title block keeps the headline and the tagline only */
 @media (min-width: 900px) and (max-height: 839px) {
   .eyebrow, .title .reassure { display: none; }
   .title { padding: 10px 18px; }
@@ -1248,21 +1468,16 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
   .reassure--below { display: flex; }
 }
 
-/* below ~740px: with Ko-fi first there is no room for a title at all (the panel carries its
-   own "Support SC117" line); Afdian is short enough to keep the title */
 @media (min-width: 900px) and (max-height: 740px) {
   html[data-region="intl"] .title { display: none; }
   html[data-region="intl"] .deck { padding-top: 52px; }
   html[data-region="intl"] .deck-head { top: 0; }
 }
 
-/* phones shorter than 840px with Ko-fi first: the panel carries its own "Support SC117"
-   line, and the title block would push the pay button below the fold */
 @media (max-width: 899px) and (max-height: 839px) {
   html[data-region="intl"] .title { display: none; }
 }
 
-/* short windows: the order control moves up into the header row */
 @media (min-width: 900px) and (max-height: 660px) {
   .deck-head { position: static; }
   .deck-hint {
@@ -1278,7 +1493,6 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
   .swap { position: fixed; z-index: 50; top: 8px; right: calc(var(--sp-gutter) + 106px); }
 }
 
-/* below 765px: the cards tighten up; the sticker ends above the lede's second line */
 @media (max-height: 765px) {
   .title { gap: 2px; padding: 8px 10px; }
   .hero-title { font-size: 26px; }
@@ -1292,18 +1506,36 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
   .btn { font-size: 16px; }
 }
 
-/* ---------- reduced motion ---------- */
+/* ---------- reduced motion ----------
+   The app's rule: movement collapses, opacity and colour feedback stay. */
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-    transition-delay: 0s !important;
+  :root {
+    --motion-press-scale: 1;
+    --motion-select-scale: 1;
+    --motion-scale-in: 1;
+    --motion-shift-xs: 0px;
+    --motion-shift-sm: 0px;
+    --motion-shift-md: 0px;
+    --motion-shift-lg: 0px;
+    --motion-lift: 0px;
+    --motion-slow: 200ms;
+    --motion-long: 200ms;
+    --motion-expressive: 200ms;
+    --motion-draw: 200ms;
+    --motion-spring-soft: cubic-bezier(0.2, 0, 0, 1);
+    --motion-spring-selection: cubic-bezier(0.2, 0, 0, 1);
   }
 
+  html { scroll-behavior: auto; }
+
+  /* a press is still answered, without the scale */
+  .btn:active, .swap:active, .lang-link:active, .chip input:active + .chip-text { transform: none; }
+
+  /* nothing travels: the marker, the swap icon and the skip link change state where they are */
+  .amount-pill, .swap-icon, .skip { transition: none; }
+
+  /* the ambient loops stop; the sky stays put */
   .spark { animation: none; opacity: .6; }
   .skeleton::after { animation: none; }
   .sky-layer { transform: none !important; }

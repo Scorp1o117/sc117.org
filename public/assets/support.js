@@ -1,7 +1,11 @@
 /* SC117 — /support interactions.
    Everything is already rendered and ordered by CSS before this file runs (the inline
    script in <head> decides language and platform order before the first paint).
-   This file only adds the manual controls and the Ko-fi panel's ready state. */
+   This file only adds the manual controls and the Ko-fi panel's ready state.
+
+   The motion helpers are the Plinth app's (crates/plinth-desktop/ui/js/motion.js): durations,
+   easings and distances are read from the tokens in support.css at call time, and nothing here
+   writes a timing of its own. Nothing on the payment path animates in on load. */
 (function () {
   'use strict';
 
@@ -42,6 +46,7 @@
   var amounts = document.getElementById('amounts');
   var radios = Array.prototype.slice.call(amounts.querySelectorAll('input[name="amount"]'));
   var customInput = document.getElementById('custom-amount');
+  var customField = document.querySelector('.custom-field');
   var note = document.getElementById('custom-note');
   var go = document.getElementById('afdian-go');
   var amts = Array.prototype.slice.call(document.querySelectorAll('[data-amt]'));
@@ -53,6 +58,23 @@
 
   function lang() { return root.getAttribute('data-lang') === 'zh' ? 'zh' : 'en'; }
   function region() { return root.getAttribute('data-region') === 'cn' ? 'cn' : 'intl'; }
+
+  /* ---------- motion tokens ---------- */
+
+  function tok(name) { return window.getComputedStyle(root).getPropertyValue(name).trim(); }
+  function ms(name) { return parseFloat(tok(name)) || 0; }
+  function px(name) { return parseFloat(tok(name)) || 0; }
+  function curve(name) { return tok(name); }
+
+  /* A value the app replaced: it lands instead of blinking into place. */
+  function swapIn(el, from) {
+    if (!el || reduceMotion || !el.animate) return;
+    var y = from === 'above' ? -px('--motion-shift-xs') : px('--motion-shift-xs');
+    el.animate([
+      { opacity: 0, transform: 'translateY(' + y + 'px)' },
+      { opacity: 1, transform: 'none' }
+    ], { duration: ms('--motion-short'), easing: curve('--motion-ease-enter') });
+  }
 
   function save() {
     try { window.localStorage.setItem(STORE, JSON.stringify({ lang: lang(), region: region() })); } catch (e) {}
@@ -103,7 +125,9 @@
     if (grid.firstElementChild !== first) grid.insertBefore(first, second);
   }
 
-  /* FLIP along a curved path: the two cards travel past each other on opposite arcs */
+  /* FLIP: each card travels from where it was to where it is now. The app's path bows instead
+     of running straight — x leads, then y catches up — and this page keeps its sideways bulge,
+     so a swap inside one row still leaves the row and comes back. */
   function flip(el, from, dir) {
     var to = el.getBoundingClientRect();
     var dx = from.left - to.left;
@@ -113,18 +137,11 @@
     var nx = -dy / len;
     var ny = dx / len;
     var bulge = 34 * dir;
-    var cx = dx / 2 + nx * bulge * 2;
-    var cy = dy / 2 + ny * bulge * 2;
-    var frames = [];
-    var steps = 10;
-    for (var i = 0; i <= steps; i++) {
-      var t = i / steps;
-      var u = 1 - t;
-      var x = u * u * dx + 2 * u * t * cx;
-      var y = u * u * dy + 2 * u * t * cy;
-      frames.push({ transform: 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px)' });
-    }
-    el.animate(frames, { duration: 520, easing: 'cubic-bezier(.23,1,.32,1)' });
+    el.animate([
+      { transform: 'translate3d(' + dx.toFixed(2) + 'px, ' + dy.toFixed(2) + 'px, 0)' },
+      { transform: 'translate3d(' + (dx * 0.34 + nx * bulge).toFixed(2) + 'px, ' + (dy * 0.72 + ny * bulge).toFixed(2) + 'px, 0)', offset: 0.55 },
+      { transform: 'none' }
+    ], { duration: ms('--motion-base'), easing: curve('--motion-ease-move') });
   }
 
   swapBtn.addEventListener('click', function () {
@@ -146,7 +163,12 @@
       first.style.zIndex = '2';
       flip(first, r1, 1);
       flip(second, r2, -1);
-      window.setTimeout(function () { first.style.zIndex = ''; }, 580);
+      window.setTimeout(function () { first.style.zIndex = ''; }, ms('--motion-base') + 60);
+      /* the name in the hint and the badge on the card that is now first land, not blink */
+      window.requestAnimationFrame(function () {
+        regionNames.forEach(function (el) { swapIn(el, 'above'); });
+        swapIn((next === 'cn' ? afdian : kofi).querySelector('.badge'), 'above');
+      });
     }
     live.textContent = TEXT[lang()].announced[next];
   });
@@ -164,18 +186,23 @@
     return '¥' + (Math.abs(n - Math.round(n)) < 0.005 ? String(Math.round(n)) : n.toFixed(2));
   }
 
-  function setAmount() {
+  function setAmount(land) {
     var c = checked();
     amounts.style.setProperty('--i', String(radios.indexOf(c)));
     radios.forEach(function (r) { r.parentNode.classList.toggle('is-on', r === c); });
     amounts.classList.toggle('is-custom', c.value === 'custom');
 
     var v = amountValue();
-    if (isFinite(v) && v >= MIN && v <= MAX) {
+    var valid = isFinite(v) && v >= MIN && v <= MAX;
+    customField.classList.toggle('is-bad', !valid);
+    if (valid) {
       go.href = ORDER_URL + v.toFixed(2);
       go.removeAttribute('aria-disabled');
       note.textContent = '';
-      amts.forEach(function (el) { el.textContent = formatAmount(v); });
+      amts.forEach(function (el) {
+        el.textContent = formatAmount(v);
+        if (land) swapIn(el);
+      });
     } else {
       go.setAttribute('aria-disabled', 'true');
       note.textContent = TEXT[lang()].range;
@@ -183,8 +210,10 @@
     }
   }
 
-  radios.forEach(function (r) { r.addEventListener('change', setAmount); });
-  customInput.addEventListener('input', setAmount);
+  radios.forEach(function (r) {
+    r.addEventListener('change', function () { setAmount(true); });
+  });
+  customInput.addEventListener('input', function () { setAmount(false); });
 
   go.addEventListener('click', function (e) {
     if (go.getAttribute('aria-disabled') !== 'true') return;
