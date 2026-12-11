@@ -1,0 +1,58 @@
+serving D:/Workspace/_scratch/audit-public on 4655
+# Rendered audit — http://localhost:4655/support/
+Status: PASSED
+## desktop — PASSED
+- overflow: 0px
+- contrast failures: 0
+- small targets: 0
+- focus without visible ring: 0
+- focus obscured: 0
+- console errors: 0
+- failed requests: 0
+- layout shift: 0
+- LCP: 144ms
+- screenshot: D:\Workspace\_scratch\audit-stub\desktop-1440x900.png
+## vp1 — PASSED
+- overflow: 0px
+- contrast failures: 0
+- small targets: 0
+- focus without visible ring: 0
+- focus obscured: 0
+- console errors: 0
+- failed requests: 0
+- layout shift: 0
+- LCP: 136ms
+- screenshot: D:\Workspace\_scratch\audit-stub\vp1-1024x768.png
+## mobile — PASSED
+- overflow: 0px
+- contrast failures: 0
+- small targets: 0
+- focus without visible ring: 0
+- focus obscured: 0
+- console errors: 0
+- failed requests: 0
+- layout shift: 0
+- LCP: 120ms
+- screenshot: D:\Workspace\_scratch\audit-stub\mobile-390x844.png
+## mobile — PASSED
+- overflow: 0px
+- contrast failures: 0
+- small targets: 0
+- focus without visible ring: 0
+- focus obscured: 0
+- console errors: 0
+- failed requests: 0
+- layout shift: 0
+- LCP: 124ms
+- screenshot: D:\Workspace\_scratch\audit-stub\mobile-360x640.png
+## mobile — PASSED
+- overflow: 0px
+- contrast failures: 0
+- small targets: 0
+- focus without visible ring: 0
+- focus obscured: 0
+- console errors: 0
+- failed requests: 0
+- layout shift: 0
+- LCP: 120ms
+- screenshot: D:\Workspace\_scratch\audit-stub\mobile-320x568.png

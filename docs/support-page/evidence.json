@@ -1,0 +1,566 @@
+{
+ "generatedAt": "2026-12-11T10:20:42.274Z",
+ "browser": "Microsoft Edge (playwright-core, headless)",
+ "note": "Language and region come from the context locale/time zone; the page decides before paint.",
+ "shots": [
+  {
+   "name": "desktop-1440x900-en",
+   "viewport": "1440x900",
+   "locale": "en-US",
+   "tz": "America/New_York",
+   "lang": "en",
+   "region": "intl",
+   "title": "Support SC117 — More VRAM · More Models",
+   "paint": [
+    {
+     "name": "first-paint",
+     "ms": 548
+    },
+    {
+     "name": "first-contentful-paint",
+     "ms": 548
+    }
+   ],
+   "cls": 0,
+   "scrollW": 1440,
+   "innerW": 1440,
+   "innerH": 900,
+   "scrollH": 1113,
+   "embed": "ready",
+   "afdianButton": {
+    "x": 754,
+    "y": 488,
+    "w": 493,
+    "h": 60
+   },
+   "kofiFrame": {
+    "x": 220,
+    "y": 391,
+    "w": 440,
+    "h": 558
+   },
+   "cards": [
+    {
+     "id": "card-afdian",
+     "x": 731,
+     "y": 288,
+     "w": 539,
+     "h": 685
+    },
+    {
+     "id": "card-kofi",
+     "x": 170,
+     "y": 288,
+     "w": 539,
+     "h": 685
+    }
+   ],
+   "hint": "Showing first: Ko-fi",
+   "kofiTipInFrame": {
+    "text": "Tip $5",
+    "x": 36,
+    "y": 452,
+    "w": 368,
+    "h": 46
+   },
+   "kofiTipInViewport": {
+    "top": 843,
+    "bottom": 889
+   },
+   "consoleErrors": []
+  },
+  {
+   "name": "desktop-1440x900-zh",
+   "viewport": "1440x900",
+   "locale": "zh-CN",
+   "tz": "Asia/Shanghai",
+   "lang": "zh-CN",
+   "region": "cn",
+   "title": "支持 SC117 — 更多显存 · 更多模型",
+   "paint": [
+    {
+     "name": "first-paint",
+     "ms": 116
+    },
+    {
+     "name": "first-contentful-paint",
+     "ms": 116
+    }
+   ],
+   "cls": 0,
+   "scrollW": 1440,
+   "innerW": 1440,
+   "innerH": 900,
+   "scrollH": 1107,
+   "embed": "ready",
+   "afdianButton": {
+    "x": 193,
+    "y": 465,
+    "w": 493,
+    "h": 60
+   },
+   "kofiFrame": {
+    "x": 781,
+    "y": 391,
+    "w": 440,
+    "h": 558
+   },
+   "cards": [
+    {
+     "id": "card-afdian",
+     "x": 170,
+     "y": 288,
+     "w": 539,
+     "h": 680
+    },
+    {
+     "id": "card-kofi",
+     "x": 731,
+     "y": 288,
+     "w": 539,
+     "h": 680
+    }
+   ],
+   "hint": "优先显示：爱发电",
+   "kofiTipInFrame": {
+    "text": "Tip $5",
+    "x": 36,
+    "y": 452,
+    "w": 368,
+    "h": 46
+   },
+   "kofiTipInViewport": {
+    "top": 843,
+    "bottom": 889
+   },
+   "consoleErrors": []
+  },
+  {
+   "name": "mobile-390x844-en",
+   "viewport": "390x844",
+   "locale": "en-US",
+   "tz": "America/New_York",
+   "lang": "en",
+   "region": "intl",
+   "title": "Support SC117 — More VRAM · More Models",
+   "paint": [
+    {
+     "name": "first-paint",
+     "ms": 88
+    },
+    {
+     "name": "first-contentful-paint",
+     "ms": 88
+    }
+   ],
+   "cls": 0,
+   "scrollW": 390,
+   "innerW": 390,
+   "innerH": 844,
+   "scrollH": 1778,
+   "embed": "ready",
+   "afdianButton": {
+    "x": 29,
+    "y": 1087,
+    "w": 333,
+    "h": 60
+   },
+   "kofiFrame": {
+    "x": 30,
+    "y": 281,
+    "w": 331,
+    "h": 558
+   },
+   "cards": [
+    {
+     "id": "card-afdian",
+     "x": 16,
+     "y": 922,
+     "w": 359,
+     "h": 654
+    },
+    {
+     "id": "card-kofi",
+     "x": 16,
+     "y": 227,
+     "w": 359,
+     "h": 681
+    }
+   ],
+   "hint": "Showing first: Ko-fi",
+   "kofiTipInFrame": {
+    "text": "Tip $5",
+    "x": 16,
+    "y": 452,
+    "w": 299,
+    "h": 46
+   },
+   "kofiTipInViewport": {
+    "top": 733,
+    "bottom": 779
+   },
+   "consoleErrors": []
+  },
+  {
+   "name": "mobile-390x844-zh",
+   "viewport": "390x844",
+   "locale": "zh-CN",
+   "tz": "Asia/Shanghai",
+   "lang": "zh-CN",
+   "region": "cn",
+   "title": "支持 SC117 — 更多显存 · 更多模型",
+   "paint": [
+    {
+     "name": "first-paint",
+     "ms": 116
+    },
+    {
+     "name": "first-contentful-paint",
+     "ms": 116
+    }
+   ],
+   "cls": 0,
+   "scrollW": 390,
+   "innerW": 390,
+   "innerH": 844,
+   "scrollH": 1683,
+   "embed": "ready",
+   "afdianButton": {
+    "x": 29,
+    "y": 355,
+    "w": 333,
+    "h": 60
+   },
+   "kofiFrame": {
+    "x": 30,
+    "y": 855,
+    "w": 331,
+    "h": 558
+   },
+   "cards": [
+    {
+     "id": "card-afdian",
+     "x": 16,
+     "y": 212,
+     "w": 359,
+     "h": 574
+    },
+    {
+     "id": "card-kofi",
+     "x": 16,
+     "y": 801,
+     "w": 359,
+     "h": 681
+    }
+   ],
+   "hint": "优先显示：爱发电",
+   "kofiTipInFrame": {
+    "text": "Tip $5",
+    "x": 16,
+    "y": 452,
+    "w": 299,
+    "h": 46
+   },
+   "kofiTipInViewport": {
+    "top": 1307,
+    "bottom": 1353
+   },
+   "consoleErrors": []
+  },
+  {
+   "name": "desktop-1024x768-en",
+   "viewport": "1024x768",
+   "locale": "en-US",
+   "tz": "America/New_York",
+   "lang": "en",
+   "region": "intl",
+   "title": "Support SC117 — More VRAM · More Models",
+   "paint": [
+    {
+     "name": "first-paint",
+     "ms": 80
+    },
+    {
+     "name": "first-contentful-paint",
+     "ms": 80
+    }
+   ],
+   "cls": 0,
+   "scrollW": 1024,
+   "innerW": 1024,
+   "innerH": 768,
+   "scrollH": 1028,
+   "embed": "ready",
+   "afdianButton": {
+    "x": 546,
+    "y": 384,
+    "w": 415,
+    "h": 60
+   },
+   "kofiFrame": {
+    "x": 64,
+    "y": 260,
+    "w": 413,
+    "h": 558
+   },
+   "cards": [
+    {
+     "id": "card-afdian",
+     "x": 523,
+     "y": 184,
+     "w": 461,
+     "h": 704
+    },
+    {
+     "id": "card-kofi",
+     "x": 40,
+     "y": 184,
+     "w": 461,
+     "h": 704
+    }
+   ],
+   "hint": "Showing first: Ko-fi",
+   "kofiTipInFrame": {
+    "text": "Tip $5",
+    "y": 452,
+    "h": 46
+   },
+   "kofiTipInViewport": {
+    "top": 712,
+    "bottom": 758
+   },
+   "consoleErrors": []
+  },
+  {
+   "name": "mobile-360x640-en",
+   "viewport": "360x640",
+   "locale": "en-US",
+   "tz": "America/New_York",
+   "lang": "en",
+   "region": "intl",
+   "title": "Support SC117 — More VRAM · More Models",
+   "paint": [
+    {
+     "name": "first-paint",
+     "ms": 72
+    },
+    {
+     "name": "first-contentful-paint",
+     "ms": 72
+    }
+   ],
+   "cls": 0,
+   "scrollW": 360,
+   "innerW": 360,
+   "innerH": 640,
+   "scrollH": 1654,
+   "embed": "ready",
+   "afdianButton": {
+    "x": 25,
+    "y": 890,
+    "w": 309,
+    "h": 60
+   },
+   "kofiFrame": {
+    "x": 26,
+    "y": 97,
+    "w": 307,
+    "h": 558
+   },
+   "cards": [
+    {
+     "id": "card-afdian",
+     "x": 14,
+     "y": 734,
+     "w": 331,
+     "h": 664
+    },
+    {
+     "id": "card-kofi",
+     "x": 14,
+     "y": 47,
+     "w": 331,
+     "h": 673
+    }
+   ],
+   "hint": "Showing first: Ko-fi 优先显示：Ko-fi",
+   "kofiTipInFrame": {
+    "text": "Tip $5",
+    "y": 452,
+    "h": 46
+   },
+   "kofiTipInViewport": {
+    "top": 549,
+    "bottom": 595
+   },
+   "consoleErrors": []
+  },
+  {
+   "name": "mobile-360x640-zh",
+   "viewport": "360x640",
+   "locale": "zh-CN",
+   "tz": "Asia/Shanghai",
+   "lang": "zh-CN",
+   "region": "cn",
+   "title": "支持 SC117 — 更多显存 · 更多模型",
+   "paint": [
+    {
+     "name": "first-paint",
+     "ms": 112
+    },
+    {
+     "name": "first-contentful-paint",
+     "ms": 112
+    }
+   ],
+   "cls": 0,
+   "scrollW": 360,
+   "innerW": 360,
+   "innerH": 640,
+   "scrollH": 1621,
+   "embed": "ready",
+   "afdianButton": {
+    "x": 25,
+    "y": 255,
+    "w": 309,
+    "h": 60
+   },
+   "kofiFrame": {
+    "x": 26,
+    "y": 762,
+    "w": 307,
+    "h": 558
+   },
+   "cards": [
+    {
+     "id": "card-afdian",
+     "x": 14,
+     "y": 120,
+     "w": 331,
+     "h": 578
+    },
+    {
+     "id": "card-kofi",
+     "x": 14,
+     "y": 712,
+     "w": 331,
+     "h": 673
+    }
+   ],
+   "hint": "Showing first: Afdian 优先显示：爱发电",
+   "kofiTipInFrame": {
+    "text": "Tip $5",
+    "y": 452,
+    "h": 46
+   },
+   "kofiTipInViewport": {
+    "top": 1214,
+    "bottom": 1260
+   },
+   "consoleErrors": []
+  }
+ ],
+ "blocked": {
+  "firstPaint": {
+   "lang": "en",
+   "region": "intl",
+   "title": "Support SC117 — More VRAM · More Models",
+   "paint": [
+    {
+     "name": "first-paint",
+     "ms": 84
+    },
+    {
+     "name": "first-contentful-paint",
+     "ms": 84
+    }
+   ],
+   "cls": 0,
+   "scrollW": 1440,
+   "innerW": 1440,
+   "innerH": 900,
+   "scrollH": 1113,
+   "embed": "loading",
+   "afdianButton": {
+    "x": 754,
+    "y": 488,
+    "w": 493,
+    "h": 60
+   },
+   "kofiFrame": {
+    "x": 220,
+    "y": 391,
+    "w": 440,
+    "h": 558
+   },
+   "cards": [
+    {
+     "id": "card-afdian",
+     "x": 731,
+     "y": 288,
+     "w": 539,
+     "h": 685
+    },
+    {
+     "id": "card-kofi",
+     "x": 170,
+     "y": 288,
+     "w": 539,
+     "h": 685
+    }
+   ],
+   "hint": "Showing first: Ko-fi"
+  },
+  "afterTimeout": {
+   "lang": "en",
+   "region": "intl",
+   "title": "Support SC117 — More VRAM · More Models",
+   "paint": [
+    {
+     "name": "first-paint",
+     "ms": 84
+    },
+    {
+     "name": "first-contentful-paint",
+     "ms": 84
+    }
+   ],
+   "cls": 0,
+   "scrollW": 1440,
+   "innerW": 1440,
+   "innerH": 900,
+   "scrollH": 1113,
+   "embed": "slow",
+   "afdianButton": {
+    "x": 754,
+    "y": 488,
+    "w": 493,
+    "h": 60
+   },
+   "kofiFrame": {
+    "x": 220,
+    "y": 391,
+    "w": 440,
+    "h": 558
+   },
+   "cards": [
+    {
+     "id": "card-afdian",
+     "x": 731,
+     "y": 288,
+     "w": 539,
+     "h": 685
+    },
+    {
+     "id": "card-kofi",
+     "x": 170,
+     "y": 288,
+     "w": 539,
+     "h": 685
+    }
+   ],
+   "hint": "Showing first: Ko-fi"
+  },
+  "consoleErrors": []
+ }
+}

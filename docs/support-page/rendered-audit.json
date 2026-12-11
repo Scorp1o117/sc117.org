@@ -1,0 +1,1743 @@
+{
+ "ok": false,
+ "status": "failed",
+ "target": "http://localhost:4656/support/",
+ "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+ "generatedAt": "2026-12-11T10:19:52.308Z",
+ "viewports": [
+  {
+   "viewport": {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900,
+    "mobile": false
+   },
+   "status": "failed",
+   "failures": [
+    "2 console error(s)"
+   ],
+   "unverifiedReasons": [],
+   "checks": {
+    "navigation": "passed",
+    "screenshot": "passed",
+    "fullScreenshot": "passed",
+    "evaluate": "passed",
+    "overflow": "passed",
+    "hiddenContent": "passed",
+    "contrast": "passed",
+    "focusSample": "passed",
+    "focusRing": "passed",
+    "focusObscured": "passed",
+    "focusVisible": "passed",
+    "console": "failed",
+    "failedRequests": "warn",
+    "smallTargets": "passed",
+    "reducedMotion": "passed"
+   },
+   "focusCheck": {
+    "status": "passed",
+    "sampled": 13,
+    "reason": null
+   },
+   "reducedCheck": {
+    "status": "passed",
+    "error": null
+   },
+   "hiddenLeaks": [],
+   "tabLeaks": [],
+   "screenshot": "docs/support-page/audit/rendered-audit-desktop-1440x900.jpg",
+   "fullScreenshot": "D:\\Workspace\\_scratch\\audit-final\\desktop-1440x900-full.png",
+   "title": "支持 SC117 — 更多显存 · 更多模型",
+   "lang": "zh-CN",
+   "overflow": 0,
+   "metrics": {
+    "layoutShift": 0,
+    "lcp": 132,
+    "scrollWidth": 1440,
+    "clientWidth": 1440
+   },
+   "contrastFailures": [],
+   "smallTargets": [],
+   "focus": [
+    {
+     "tag": "a",
+     "name": "跳到支付",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 8,
+      "y": 8,
+      "w": 88,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": true,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "SC117",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 170,
+      "y": 8,
+      "w": 89,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "中",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 1176,
+      "y": 8,
+      "w": 44,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "EN",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 1222,
+      "y": 8,
+      "w": 44,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "button",
+     "name": "换一下",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 1174,
+      "y": 236,
+      "w": 97,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "input",
+     "name": "",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 193,
+      "y": 401,
+      "w": 117,
+      "h": 48
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "去爱发电支付 ¥5",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "rgba(26, 79, 214, 0.85) 0px 16px 30px -16px, rgba(255, 255, 255, 0.3) 0px 1px 0px 0px inset",
+     "rect": {
+      "x": 193,
+      "y": 465,
+      "w": 493,
+      "h": 60
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "先看看我的爱发电主页",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 193,
+      "y": 699,
+      "w": 493,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "在 Ko-fi 上打开",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 1135,
+      "y": 98,
+      "w": 112,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "SC117",
+     "outline": "solid 3px rgb(159, 208, 255)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 170,
+      "y": 842,
+      "w": 80,
+      "h": 20
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "GitHub",
+     "outline": "solid 3px rgb(159, 208, 255)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 278,
+      "y": 830,
+      "w": 44,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "Hugging Face",
+     "outline": "solid 3px rgb(159, 208, 255)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 344,
+      "y": 830,
+      "w": 76,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "X @Scorp1o_117",
+     "outline": "solid 3px rgb(159, 208, 255)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 442,
+      "y": 830,
+      "w": 88,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    }
+   ],
+   "imgs": [
+    {
+     "src": "http://localhost:4656/assets/brand/117-primary.svg",
+     "alt": "",
+     "w": 31.765625,
+     "h": 26
+    },
+    {
+     "src": "http://localhost:4656/assets/support/hero-1280.webp",
+     "alt": "",
+     "w": 731.59375,
+     "h": 148.5625
+    },
+    {
+     "src": "http://localhost:4656/assets/support/mascot-heart.webp",
+     "alt": "",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "src": "http://localhost:4656/assets/support/mascot-thanks.webp",
+     "alt": "",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "src": "http://localhost:4656/assets/brand/117-white.svg",
+     "alt": "",
+     "w": 24.4375,
+     "h": 20
+    }
+   ],
+   "headings": [
+    {
+     "level": 1,
+     "text": "支持 SC117"
+    },
+    {
+     "level": 2,
+     "text": "赞助方式"
+    },
+    {
+     "level": 3,
+     "text": "爱发电"
+    },
+    {
+     "level": 3,
+     "text": "Ko-fi"
+    }
+   ],
+   "dupIds": [],
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 403 ()",
+    "Refused to display 'https://ko-fi.com/' in a frame because it set 'X-Frame-Options' to 'sameorigin'."
+   ],
+   "failedRequests": [
+    {
+     "url": "https://ko-fi.com/sc117/?hidefeed=true&widget=true&embed=true&preview=true",
+     "error": "net::ERR_BLOCKED_BY_RESPONSE"
+    }
+   ],
+   "reducedMotion": {
+    "mediaMatches": true,
+    "animated": 0,
+    "transitioned": 0,
+    "screenshot": "D:\\Workspace\\_scratch\\audit-final\\reduced-motion.png"
+   }
+  },
+  {
+   "viewport": {
+    "name": "vp1",
+    "width": 1024,
+    "height": 768,
+    "mobile": false
+   },
+   "status": "failed",
+   "failures": [
+    "2 console error(s)"
+   ],
+   "unverifiedReasons": [],
+   "checks": {
+    "navigation": "passed",
+    "screenshot": "passed",
+    "fullScreenshot": "passed",
+    "evaluate": "passed",
+    "overflow": "passed",
+    "hiddenContent": "passed",
+    "contrast": "passed",
+    "focusSample": "passed",
+    "focusRing": "passed",
+    "focusObscured": "passed",
+    "focusVisible": "passed",
+    "console": "failed",
+    "failedRequests": "warn",
+    "smallTargets": "passed",
+    "reducedMotion": "not-applicable"
+   },
+   "focusCheck": {
+    "status": "passed",
+    "sampled": 13,
+    "reason": null
+   },
+   "reducedCheck": {
+    "status": "not-applicable",
+    "error": null
+   },
+   "hiddenLeaks": [],
+   "tabLeaks": [],
+   "screenshot": "docs/support-page/audit/rendered-audit-vp1-1024x768.jpg",
+   "fullScreenshot": "D:\\Workspace\\_scratch\\audit-final\\vp1-1024x768-full.png",
+   "title": "支持 SC117 — 更多显存 · 更多模型",
+   "lang": "zh-CN",
+   "overflow": 0,
+   "metrics": {
+    "layoutShift": 0,
+    "lcp": 120,
+    "scrollWidth": 1024,
+    "clientWidth": 1024
+   },
+   "contrastFailures": [],
+   "smallTargets": [],
+   "focus": [
+    {
+     "tag": "a",
+     "name": "跳到支付",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 8,
+      "y": 8,
+      "w": 88,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": true,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "SC117",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 40,
+      "y": 8,
+      "w": 89,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "中",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 890,
+      "y": 8,
+      "w": 44,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "EN",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 936,
+      "y": 8,
+      "w": 44,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "button",
+     "name": "换一下",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 888,
+      "y": 132,
+      "w": 97,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "input",
+     "name": "",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 63,
+      "y": 297,
+      "w": 98,
+      "h": 48
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "去爱发电支付 ¥5",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "rgba(26, 79, 214, 0.85) 0px 16px 30px -16px, rgba(255, 255, 255, 0.3) 0px 1px 0px 0px inset",
+     "rect": {
+      "x": 63,
+      "y": 361,
+      "w": 415,
+      "h": 60
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "先看看我的爱发电主页",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 63,
+      "y": 567,
+      "w": 415,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "在 Ko-fi 上打开",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 849,
+      "y": 76,
+      "w": 112,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "SC117",
+     "outline": "solid 3px rgb(159, 208, 255)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 40,
+      "y": 710,
+      "w": 80,
+      "h": 20
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "GitHub",
+     "outline": "solid 3px rgb(159, 208, 255)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 148,
+      "y": 698,
+      "w": 44,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "Hugging Face",
+     "outline": "solid 3px rgb(159, 208, 255)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 214,
+      "y": 698,
+      "w": 76,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "X @Scorp1o_117",
+     "outline": "solid 3px rgb(159, 208, 255)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 312,
+      "y": 698,
+      "w": 88,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    }
+   ],
+   "imgs": [
+    {
+     "src": "http://localhost:4656/assets/brand/117-primary.svg",
+     "alt": "",
+     "w": 31.765625,
+     "h": 26
+    },
+    {
+     "src": "http://localhost:4656/assets/support/hero-1280.webp",
+     "alt": "",
+     "w": 0,
+     "h": 0
+    },
+    {
+     "src": "http://localhost:4656/assets/support/mascot-heart.webp",
+     "alt": "",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "src": "http://localhost:4656/assets/support/mascot-thanks.webp",
+     "alt": "",
+     "w": 40,
+     "h": 40
+    },
+    {
+     "src": "http://localhost:4656/assets/brand/117-white.svg",
+     "alt": "",
+     "w": 24.4375,
+     "h": 20
+    }
+   ],
+   "headings": [
+    {
+     "level": 1,
+     "text": "支持 SC117"
+    },
+    {
+     "level": 2,
+     "text": "赞助方式"
+    },
+    {
+     "level": 3,
+     "text": "爱发电"
+    },
+    {
+     "level": 3,
+     "text": "Ko-fi"
+    }
+   ],
+   "dupIds": [],
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 403 ()",
+    "Refused to display 'https://ko-fi.com/' in a frame because it set 'X-Frame-Options' to 'sameorigin'."
+   ],
+   "failedRequests": [
+    {
+     "url": "https://ko-fi.com/sc117/?hidefeed=true&widget=true&embed=true&preview=true",
+     "error": "net::ERR_BLOCKED_BY_RESPONSE"
+    }
+   ],
+   "reducedMotion": null
+  },
+  {
+   "viewport": {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "mobile": true
+   },
+   "status": "failed",
+   "failures": [
+    "2 console error(s)"
+   ],
+   "unverifiedReasons": [],
+   "checks": {
+    "navigation": "passed",
+    "screenshot": "passed",
+    "fullScreenshot": "passed",
+    "evaluate": "passed",
+    "overflow": "passed",
+    "hiddenContent": "passed",
+    "contrast": "passed",
+    "focusSample": "passed",
+    "focusRing": "passed",
+    "focusObscured": "passed",
+    "focusVisible": "passed",
+    "console": "failed",
+    "failedRequests": "warn",
+    "smallTargets": "passed",
+    "reducedMotion": "not-applicable"
+   },
+   "focusCheck": {
+    "status": "passed",
+    "sampled": 13,
+    "reason": null
+   },
+   "reducedCheck": {
+    "status": "not-applicable",
+    "error": null
+   },
+   "hiddenLeaks": [],
+   "tabLeaks": [],
+   "screenshot": "docs/support-page/audit/rendered-audit-mobile-390x844.jpg",
+   "fullScreenshot": "D:\\Workspace\\_scratch\\audit-final\\mobile-390x844-full.png",
+   "title": "支持 SC117 — 更多显存 · 更多模型",
+   "lang": "zh-CN",
+   "overflow": 0,
+   "metrics": {
+    "layoutShift": 0,
+    "lcp": 108,
+    "scrollWidth": 390,
+    "clientWidth": 390
+   },
+   "contrastFailures": [],
+   "smallTargets": [],
+   "focus": [
+    {
+     "tag": "a",
+     "name": "跳到支付",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 8,
+      "y": 8,
+      "w": 88,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": true,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "SC117",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 16,
+      "y": 0,
+      "w": 89,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "中",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 280,
+      "y": 0,
+      "w": 44,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "EN",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 326,
+      "y": 0,
+      "w": 44,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "button",
+     "name": "换一下",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 278,
+      "y": 164,
+      "w": 97,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "input",
+     "name": "",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 29,
+      "y": 297,
+      "w": 77,
+      "h": 48
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "去爱发电支付 ¥5",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "rgba(26, 79, 214, 0.85) 0px 16px 30px -16px, rgba(255, 255, 255, 0.3) 0px 1px 0px 0px inset",
+     "rect": {
+      "x": 29,
+      "y": 355,
+      "w": 333,
+      "h": 60
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "先看看我的爱发电主页",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 29,
+      "y": 730,
+      "w": 333,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "在 Ko-fi 上打开",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 250,
+      "y": 800,
+      "w": 112,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "SC117",
+     "outline": "solid 3px rgb(159, 208, 255)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 16,
+      "y": 713,
+      "w": 80,
+      "h": 20
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "GitHub",
+     "outline": "solid 3px rgb(159, 208, 255)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 16,
+      "y": 745,
+      "w": 44,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "Hugging Face",
+     "outline": "solid 3px rgb(159, 208, 255)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 82,
+      "y": 745,
+      "w": 76,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "X @Scorp1o_117",
+     "outline": "solid 3px rgb(159, 208, 255)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 180,
+      "y": 745,
+      "w": 88,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    }
+   ],
+   "imgs": [
+    {
+     "src": "http://localhost:4656/assets/brand/117-primary.svg",
+     "alt": "",
+     "w": 31.765625,
+     "h": 26
+    },
+    {
+     "src": "http://localhost:4656/assets/support/hero-640.webp",
+     "alt": "",
+     "w": 390,
+     "h": 101.390625
+    },
+    {
+     "src": "http://localhost:4656/assets/support/mascot-heart.webp",
+     "alt": "",
+     "w": 28,
+     "h": 28
+    },
+    {
+     "src": "http://localhost:4656/assets/support/mascot-thanks.webp",
+     "alt": "",
+     "w": 28,
+     "h": 28
+    },
+    {
+     "src": "http://localhost:4656/assets/brand/117-white.svg",
+     "alt": "",
+     "w": 24.4375,
+     "h": 20
+    }
+   ],
+   "headings": [
+    {
+     "level": 1,
+     "text": "支持 SC117"
+    },
+    {
+     "level": 2,
+     "text": "赞助方式"
+    },
+    {
+     "level": 3,
+     "text": "爱发电"
+    },
+    {
+     "level": 3,
+     "text": "Ko-fi"
+    }
+   ],
+   "dupIds": [],
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 403 ()",
+    "Refused to display 'https://ko-fi.com/' in a frame because it set 'X-Frame-Options' to 'sameorigin'."
+   ],
+   "failedRequests": [
+    {
+     "url": "https://ko-fi.com/sc117/?hidefeed=true&widget=true&embed=true&preview=true",
+     "error": "net::ERR_BLOCKED_BY_RESPONSE"
+    }
+   ],
+   "reducedMotion": null
+  },
+  {
+   "viewport": {
+    "name": "mobile",
+    "width": 360,
+    "height": 640,
+    "mobile": true
+   },
+   "status": "failed",
+   "failures": [
+    "2 console error(s)"
+   ],
+   "unverifiedReasons": [],
+   "checks": {
+    "navigation": "passed",
+    "screenshot": "passed",
+    "fullScreenshot": "passed",
+    "evaluate": "passed",
+    "overflow": "passed",
+    "hiddenContent": "passed",
+    "contrast": "passed",
+    "focusSample": "passed",
+    "focusRing": "passed",
+    "focusObscured": "passed",
+    "focusVisible": "passed",
+    "console": "failed",
+    "failedRequests": "warn",
+    "smallTargets": "passed",
+    "reducedMotion": "not-applicable"
+   },
+   "focusCheck": {
+    "status": "passed",
+    "sampled": 13,
+    "reason": null
+   },
+   "reducedCheck": {
+    "status": "not-applicable",
+    "error": null
+   },
+   "hiddenLeaks": [],
+   "tabLeaks": [],
+   "screenshot": "docs/support-page/audit/rendered-audit-mobile-360x640.jpg",
+   "fullScreenshot": "D:\\Workspace\\_scratch\\audit-final\\mobile-360x640-full.png",
+   "title": "支持 SC117 — 更多显存 · 更多模型",
+   "lang": "zh-CN",
+   "overflow": 0,
+   "metrics": {
+    "layoutShift": 0,
+    "lcp": 112,
+    "scrollWidth": 360,
+    "clientWidth": 360
+   },
+   "contrastFailures": [],
+   "smallTargets": [],
+   "focus": [
+    {
+     "tag": "a",
+     "name": "跳到支付",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 8,
+      "y": 8,
+      "w": 88,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": true,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "SC117",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 14,
+      "y": 0,
+      "w": 89,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "中",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 252,
+      "y": 0,
+      "w": 44,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "EN",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 298,
+      "y": 0,
+      "w": 44,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "button",
+     "name": "换一下",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 143,
+      "y": 0,
+      "w": 97,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "input",
+     "name": "",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 25,
+      "y": 199,
+      "w": 71,
+      "h": 48
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "去爱发电支付 ¥5",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "rgba(26, 79, 214, 0.85) 0px 16px 30px -16px, rgba(255, 255, 255, 0.3) 0px 1px 0px 0px inset",
+     "rect": {
+      "x": 25,
+      "y": 255,
+      "w": 309,
+      "h": 60
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "先看看我的爱发电主页",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 25,
+      "y": 336,
+      "w": 309,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "在 Ko-fi 上打开",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 230,
+      "y": 409,
+      "w": 105,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "SC117",
+     "outline": "solid 3px rgb(159, 208, 255)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 14,
+      "y": 508,
+      "w": 80,
+      "h": 20
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "GitHub",
+     "outline": "solid 3px rgb(159, 208, 255)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 14,
+      "y": 540,
+      "w": 44,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "Hugging Face",
+     "outline": "solid 3px rgb(159, 208, 255)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 80,
+      "y": 540,
+      "w": 76,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "X @Scorp1o_117",
+     "outline": "solid 3px rgb(159, 208, 255)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 178,
+      "y": 540,
+      "w": 88,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    }
+   ],
+   "imgs": [
+    {
+     "src": "http://localhost:4656/assets/brand/117-primary.svg",
+     "alt": "",
+     "w": 31.765625,
+     "h": 26
+    },
+    {
+     "src": "http://localhost:4656/assets/support/hero-640.webp",
+     "alt": "",
+     "w": 0,
+     "h": 0
+    },
+    {
+     "src": "http://localhost:4656/assets/support/mascot-heart.webp",
+     "alt": "",
+     "w": 24,
+     "h": 24
+    },
+    {
+     "src": "http://localhost:4656/assets/support/mascot-thanks.webp",
+     "alt": "",
+     "w": 24,
+     "h": 24
+    },
+    {
+     "src": "http://localhost:4656/assets/brand/117-white.svg",
+     "alt": "",
+     "w": 24.4375,
+     "h": 20
+    }
+   ],
+   "headings": [
+    {
+     "level": 1,
+     "text": "支持 SC117"
+    },
+    {
+     "level": 2,
+     "text": "赞助方式"
+    },
+    {
+     "level": 3,
+     "text": "爱发电"
+    },
+    {
+     "level": 3,
+     "text": "Ko-fi"
+    }
+   ],
+   "dupIds": [],
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 403 ()",
+    "Refused to display 'https://ko-fi.com/' in a frame because it set 'X-Frame-Options' to 'sameorigin'."
+   ],
+   "failedRequests": [
+    {
+     "url": "https://ko-fi.com/sc117/?hidefeed=true&widget=true&embed=true&preview=true",
+     "error": "net::ERR_BLOCKED_BY_RESPONSE"
+    }
+   ],
+   "reducedMotion": null
+  },
+  {
+   "viewport": {
+    "name": "mobile",
+    "width": 320,
+    "height": 568,
+    "mobile": true
+   },
+   "status": "failed",
+   "failures": [
+    "2 console error(s)"
+   ],
+   "unverifiedReasons": [],
+   "checks": {
+    "navigation": "passed",
+    "screenshot": "passed",
+    "fullScreenshot": "passed",
+    "evaluate": "passed",
+    "overflow": "passed",
+    "hiddenContent": "passed",
+    "contrast": "passed",
+    "focusSample": "passed",
+    "focusRing": "passed",
+    "focusObscured": "passed",
+    "focusVisible": "passed",
+    "console": "failed",
+    "failedRequests": "warn",
+    "smallTargets": "passed",
+    "reducedMotion": "not-applicable"
+   },
+   "focusCheck": {
+    "status": "passed",
+    "sampled": 13,
+    "reason": null
+   },
+   "reducedCheck": {
+    "status": "not-applicable",
+    "error": null
+   },
+   "hiddenLeaks": [],
+   "tabLeaks": [],
+   "screenshot": "docs/support-page/audit/rendered-audit-mobile-320x568.jpg",
+   "fullScreenshot": "D:\\Workspace\\_scratch\\audit-final\\mobile-320x568-full.png",
+   "title": "支持 SC117 — 更多显存 · 更多模型",
+   "lang": "zh-CN",
+   "overflow": 0,
+   "metrics": {
+    "layoutShift": 0,
+    "lcp": 120,
+    "scrollWidth": 320,
+    "clientWidth": 320
+   },
+   "contrastFailures": [],
+   "smallTargets": [],
+   "focus": [
+    {
+     "tag": "a",
+     "name": "跳到支付",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 8,
+      "y": 8,
+      "w": 88,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": true,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "SC117",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 14,
+      "y": 0,
+      "w": 89,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "中",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 212,
+      "y": 0,
+      "w": 44,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "EN",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 258,
+      "y": 0,
+      "w": 44,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "button",
+     "name": "换一下",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 104,
+      "y": 0,
+      "w": 97,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "input",
+     "name": "",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 25,
+      "y": 199,
+      "w": 62,
+      "h": 48
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "去爱发电支付 ¥5",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "rgba(26, 79, 214, 0.85) 0px 16px 30px -16px, rgba(255, 255, 255, 0.3) 0px 1px 0px 0px inset",
+     "rect": {
+      "x": 25,
+      "y": 255,
+      "w": 270,
+      "h": 60
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "先看看我的爱发电主页",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 25,
+      "y": 300,
+      "w": 270,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "在 Ko-fi 上打开",
+     "outline": "solid 3px rgb(27, 85, 232)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 190,
+      "y": 373,
+      "w": 105,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "SC117",
+     "outline": "solid 3px rgb(159, 208, 255)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 14,
+      "y": 436,
+      "w": 80,
+      "h": 20
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "GitHub",
+     "outline": "solid 3px rgb(159, 208, 255)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 14,
+      "y": 468,
+      "w": 44,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "Hugging Face",
+     "outline": "solid 3px rgb(159, 208, 255)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 80,
+      "y": 468,
+      "w": 76,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    },
+    {
+     "tag": "a",
+     "name": "X @Scorp1o_117",
+     "outline": "solid 3px rgb(159, 208, 255)",
+     "boxShadow": "none",
+     "rect": {
+      "x": 178,
+      "y": 468,
+      "w": 88,
+      "h": 44
+     },
+     "obscured": false,
+     "offscreen": false,
+     "skipLink": false,
+     "invisible": false,
+     "visibleRing": true
+    }
+   ],
+   "imgs": [
+    {
+     "src": "http://localhost:4656/assets/brand/117-primary.svg",
+     "alt": "",
+     "w": 31.765625,
+     "h": 26
+    },
+    {
+     "src": "http://localhost:4656/assets/support/hero-640.webp",
+     "alt": "",
+     "w": 0,
+     "h": 0
+    },
+    {
+     "src": "http://localhost:4656/assets/support/mascot-heart.webp",
+     "alt": "",
+     "w": 24,
+     "h": 24
+    },
+    {
+     "src": "http://localhost:4656/assets/support/mascot-thanks.webp",
+     "alt": "",
+     "w": 24,
+     "h": 24
+    },
+    {
+     "src": "http://localhost:4656/assets/brand/117-white.svg",
+     "alt": "",
+     "w": 24.4375,
+     "h": 20
+    }
+   ],
+   "headings": [
+    {
+     "level": 1,
+     "text": "支持 SC117"
+    },
+    {
+     "level": 2,
+     "text": "赞助方式"
+    },
+    {
+     "level": 3,
+     "text": "爱发电"
+    },
+    {
+     "level": 3,
+     "text": "Ko-fi"
+    }
+   ],
+   "dupIds": [],
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 403 ()",
+    "Refused to display 'https://ko-fi.com/' in a frame because it set 'X-Frame-Options' to 'sameorigin'."
+   ],
+   "failedRequests": [
+    {
+     "url": "https://ko-fi.com/sc117/?hidefeed=true&widget=true&embed=true&preview=true",
+     "error": "net::ERR_BLOCKED_BY_RESPONSE"
+    }
+   ],
+   "reducedMotion": null
+  }
+ ],
+ "console": [
+  "Failed to load resource: the server responded with a status of 403 ()",
+  "Refused to display 'https://ko-fi.com/' in a frame because it set 'X-Frame-Options' to 'sameorigin'.",
+  "Failed to load resource: the server responded with a status of 403 ()",
+  "Refused to display 'https://ko-fi.com/' in a frame because it set 'X-Frame-Options' to 'sameorigin'.",
+  "Failed to load resource: the server responded with a status of 403 ()",
+  "Refused to display 'https://ko-fi.com/' in a frame because it set 'X-Frame-Options' to 'sameorigin'.",
+  "Failed to load resource: the server responded with a status of 403 ()",
+  "Refused to display 'https://ko-fi.com/' in a frame because it set 'X-Frame-Options' to 'sameorigin'.",
+  "Failed to load resource: the server responded with a status of 403 ()",
+  "Refused to display 'https://ko-fi.com/' in a frame because it set 'X-Frame-Options' to 'sameorigin'."
+ ],
+ "requests": [
+  {
+   "url": "https://ko-fi.com/sc117/?hidefeed=true&widget=true&embed=true&preview=true",
+   "error": "net::ERR_BLOCKED_BY_RESPONSE"
+  },
+  {
+   "url": "https://ko-fi.com/sc117/?hidefeed=true&widget=true&embed=true&preview=true",
+   "error": "net::ERR_BLOCKED_BY_RESPONSE"
+  },
+  {
+   "url": "https://ko-fi.com/sc117/?hidefeed=true&widget=true&embed=true&preview=true",
+   "error": "net::ERR_BLOCKED_BY_RESPONSE"
+  },
+  {
+   "url": "https://ko-fi.com/sc117/?hidefeed=true&widget=true&embed=true&preview=true",
+   "error": "net::ERR_BLOCKED_BY_RESPONSE"
+  },
+  {
+   "url": "https://ko-fi.com/sc117/?hidefeed=true&widget=true&embed=true&preview=true",
+   "error": "net::ERR_BLOCKED_BY_RESPONSE"
+  }
+ ]
+}
