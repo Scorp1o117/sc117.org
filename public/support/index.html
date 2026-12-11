@@ -60,16 +60,23 @@
     try { document.title = ui === 'zh' ? '支持 SC117 — 更多显存 · 更多模型' : 'Support SC117 — More VRAM · More Models'; } catch (e) {}
   })();
   </script>
+  <!-- The page's own typeface, self-hosted: no CDN, so it loads in China without a VPN. Only the
+       bold subset is preloaded — the weight of the headline, the card titles and the badge that
+       fill the first screen. Regular and Medium arrive with the stylesheet and swap in behind
+       fallbacks that carry the same metrics, so the layout never moves. -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin
+        href="../assets/support/fonts/ResourceHanRounded-Bold.woff2">
   <link rel="stylesheet" href="../assets/support.css">
 </head>
 <body>
+  <!-- the icons are drawn by support.css: Plinth's thin line, 1.5px, round ends -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></symbol>
-      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-      <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8.5h14l-4-4M20 15.5H6l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.6 4.6L19 7.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-      <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8.5h14l-4-4M20 15.5H6l4 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.6 4.6L19 7.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-gem" viewBox="0 0 24 24"><path d="M12 3l7 9-7 9-7-9z"/></symbol>
     </defs>
   </svg>
@@ -135,13 +142,13 @@
           <span data-t="zh" lang="zh-CN">更多显存 · 更多模型</span>
         </p>
         <p class="reassure">
-          <svg class="reassure-icon" aria-hidden="true" focusable="false"><use href="#i-gem"/></svg>
+          <svg class="reassure-icon icon filled" aria-hidden="true" focusable="false"><use href="#i-gem"/></svg>
           <span data-t="en">Everything I release will remain freely available. Support is optional, never required.</span>
           <span data-t="zh" lang="zh-CN"><span class="nb">我发布的一切都会保持免费，</span><span class="nb">赞助全凭自愿</span></span>
         </p>
-        <svg class="spark spark--a" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
-        <svg class="spark spark--b" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
-        <svg class="spark spark--c" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
+        <svg class="spark spark--a icon filled" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
+        <svg class="spark spark--b icon filled" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
+        <svg class="spark spark--c icon filled" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
       </section>
 
       <!-- the order control sits in the title block's top-right corner on desktop and in the
@@ -152,7 +159,7 @@
           <span data-t="zh" lang="zh-CN">优先显示：<b data-region-name="zh">Ko-fi</b></span>
         </p>
         <button class="swap" type="button" id="swap" aria-describedby="deck-hint">
-          <svg class="swap-icon" aria-hidden="true" focusable="false"><use href="#i-swap"/></svg>
+          <svg class="swap-icon icon" aria-hidden="true" focusable="false"><use href="#i-swap"/></svg>
           <span data-t="en">Swap</span>
           <span data-t="zh" lang="zh-CN">换一下</span>
         </button>
@@ -173,14 +180,14 @@
               <img class="sticker" src="../assets/support/sticker-kofi.webp" alt="" width="137" height="228" decoding="async">
               <h3 id="kofi-title" class="card-title">Ko-fi</h3>
               <span class="badge">
-                <svg aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
+                <svg class="icon filled" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
                 <span data-t="en">Recommended</span>
                 <span data-t="zh" lang="zh-CN">推荐</span>
               </span>
               <a class="quiet-link card-head-link" href="https://ko-fi.com/sc117">
                 <span data-t="en">Open on Ko-fi</span>
                 <span data-t="zh" lang="zh-CN">在 Ko-fi 上打开</span>
-                <svg aria-hidden="true" focusable="false"><use href="#i-out"/></svg>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-out"/></svg>
               </a>
             </header>
 
@@ -208,17 +215,17 @@
 
             <ul class="trust">
               <li>
-                <svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
                 <span data-t="en">PayPal or card</span>
                 <span data-t="zh" lang="zh-CN">PayPal 或银行卡</span>
               </li>
               <li>
-                <svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
                 <span data-t="en">No account needed</span>
                 <span data-t="zh" lang="zh-CN">无需注册账号</span>
               </li>
               <li>
-                <svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
                 <span data-t="en">One-time or monthly</span>
                 <span data-t="zh" lang="zh-CN">面板为英文界面</span>
               </li>
@@ -236,7 +243,7 @@
                 <span data-t="zh" lang="zh-CN">爱发电</span>
               </h3>
               <span class="badge">
-                <svg aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
+                <svg class="icon filled" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
                 <span data-t="en">Recommended</span>
                 <span data-t="zh" lang="zh-CN">推荐</span>
               </span>
@@ -277,22 +284,22 @@
                 <span data-t="en">Pay <span class="amt" data-amt>¥5</span> on Afdian</span>
                 <span data-t="zh" lang="zh-CN">去爱发电支付 <span class="amt" data-amt>¥5</span></span>
               </span>
-              <svg class="btn-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+              <svg class="btn-arrow icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
             </a>
 
             <ul class="trust">
               <li>
-                <svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
                 <span data-t="en">WeChat Pay or Alipay</span>
                 <span data-t="zh" lang="zh-CN">微信支付或支付宝</span>
               </li>
               <li>
-                <svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
                 <span data-t="en">Afdian account needed</span>
                 <span data-t="zh" lang="zh-CN">需要登录爱发电账号</span>
               </li>
               <li>
-                <svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
                 <span data-t="en">Change the amount any time</span>
                 <span data-t="zh" lang="zh-CN">金额到页面后还能改</span>
               </li>
@@ -305,15 +312,15 @@
               </p>
               <ul>
                 <li>
-                  <svg aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
+                  <svg class="icon filled" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
                   <span><b><span data-t="en">More VRAM</span><span data-t="zh" lang="zh-CN">更多显存</span></b><span data-t="en">Bigger models and more size tiers can be tested on real hardware.</span><span data-t="zh" lang="zh-CN">能在真机上测更大的模型、更多体积档位</span></span>
                 </li>
                 <li>
-                  <svg aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
+                  <svg class="icon filled" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
                   <span><b><span data-t="en">More models</span><span data-t="zh" lang="zh-CN">更多模型</span></b><span data-t="en">New quantized releases, benchmark runs and tools.</span><span data-t="zh" lang="zh-CN">新的量化版本、评测和工具</span></span>
                 </li>
                 <li>
-                  <svg aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
+                  <svg class="icon filled" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
                   <span><b><span data-t="en">Stays free</span><span data-t="zh" lang="zh-CN">保持免费</span></b><span data-t="en">Models and tools stay public under their licences. Sponsoring is never a requirement.</span><span data-t="zh" lang="zh-CN">模型和工具继续按各自许可证公开，赞助不是门槛</span></span>
                 </li>
               </ul>
@@ -322,14 +329,14 @@
             <a class="quiet-link" href="https://ifdian.net/a/SC117">
               <span data-t="en">See my Afdian page first</span>
               <span data-t="zh" lang="zh-CN">先看看我的爱发电主页</span>
-              <svg aria-hidden="true" focusable="false"><use href="#i-out"/></svg>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-out"/></svg>
             </a>
           </article>
         </div>
 
         <!-- shown instead of the title block's line when the screen is too short to keep both -->
         <p class="reassure reassure--below glass">
-          <svg class="reassure-icon" aria-hidden="true" focusable="false"><use href="#i-gem"/></svg>
+          <svg class="reassure-icon icon filled" aria-hidden="true" focusable="false"><use href="#i-gem"/></svg>
           <span data-t="en">Everything I release will remain freely available. Support is optional, never required.</span>
           <span data-t="zh" lang="zh-CN"><span class="nb">我发布的一切都会保持免费，</span><span class="nb">赞助全凭自愿</span></span>
         </p>

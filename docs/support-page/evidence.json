@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T12:17:23.381Z",
+ "generatedAt": "2026-12-11T14:23:19.412Z",
  "browser": "Microsoft Edge (playwright-core, headless)",
  "note": "Language and region come from the context locale/time zone; the page decides before paint.",
  "shots": [
@@ -8,22 +8,22 @@
    "viewport": "1440x900",
    "locale": "en-US",
    "tz": "America/New_York",
-   "attempts": 2,
+   "attempts": 1,
    "lang": "en",
    "region": "intl",
    "title": "Support SC117 — More VRAM · More Models",
    "paint": [
     {
      "name": "first-paint",
-     "ms": 96
+     "ms": 84
     },
     {
      "name": "first-contentful-paint",
-     "ms": 96
+     "ms": 84
     }
    ],
    "lcp": {
-    "ms": 96,
+    "ms": 84,
     "size": 42823,
     "tag": "IMG",
     "cls": "sky-fill",
@@ -33,17 +33,17 @@
    "scrollW": 1440,
    "innerW": 1440,
    "innerH": 900,
-   "scrollH": 1086,
+   "scrollH": 1078,
    "embed": "ready",
    "afdianButton": {
     "x": 1048,
-    "y": 401,
+    "y": 408,
     "w": 335,
     "h": 60
    },
    "kofiFrame": {
     "x": 659,
-    "y": 297,
+    "y": 293,
     "w": 333,
     "h": 558
    },
@@ -51,16 +51,16 @@
     {
      "id": "card-afdian",
      "x": 1031,
-     "y": 205,
+     "y": 203,
      "w": 369,
-     "h": 729
+     "h": 723
     },
     {
      "id": "card-kofi",
      "x": 641,
-     "y": 205,
+     "y": 203,
      "w": 369,
-     "h": 729
+     "h": 723
     }
    ],
    "hint": "Showing first: Ko-fi",
@@ -72,8 +72,8 @@
     "h": 46
    },
    "kofiTipInViewport": {
-    "top": 749,
-    "bottom": 795
+    "top": 745,
+    "bottom": 791
    },
    "consoleErrors": []
   },
@@ -82,22 +82,22 @@
    "viewport": "1440x900",
    "locale": "zh-CN",
    "tz": "Asia/Shanghai",
-   "attempts": 2,
+   "attempts": 1,
    "lang": "zh-CN",
    "region": "cn",
    "title": "支持 SC117 — 更多显存 · 更多模型",
    "paint": [
     {
      "name": "first-paint",
-     "ms": 128
+     "ms": 120
     },
     {
      "name": "first-contentful-paint",
-     "ms": 128
+     "ms": 120
     }
    ],
    "lcp": {
-    "ms": 128,
+    "ms": 120,
     "size": 42823,
     "tag": "IMG",
     "cls": "sky-fill",
@@ -107,17 +107,17 @@
    "scrollW": 1440,
    "innerW": 1440,
    "innerH": 900,
-   "scrollH": 1068,
+   "scrollH": 1062,
    "embed": "ready",
    "afdianButton": {
     "x": 658,
-    "y": 380,
+    "y": 386,
     "w": 335,
     "h": 60
    },
    "kofiFrame": {
     "x": 1049,
-    "y": 279,
+    "y": 277,
     "w": 333,
     "h": 558
    },
@@ -125,16 +125,16 @@
     {
      "id": "card-afdian",
      "x": 641,
-     "y": 205,
+     "y": 203,
      "w": 369,
-     "h": 711
+     "h": 707
     },
     {
      "id": "card-kofi",
      "x": 1031,
-     "y": 205,
+     "y": 203,
      "w": 369,
-     "h": 711
+     "h": 707
     }
    ],
    "hint": "优先显示：爱发电",
@@ -146,8 +146,8 @@
     "h": 46
    },
    "kofiTipInViewport": {
-    "top": 731,
-    "bottom": 777
+    "top": 729,
+    "bottom": 775
    },
    "consoleErrors": []
   },
@@ -163,15 +163,15 @@
    "paint": [
     {
      "name": "first-paint",
-     "ms": 120
+     "ms": 80
     },
     {
      "name": "first-contentful-paint",
-     "ms": 120
+     "ms": 80
     }
    ],
    "lcp": {
-    "ms": 120,
+    "ms": 80,
     "size": 176296,
     "tag": "IMG",
     "cls": "sky-photo-img",
@@ -181,17 +181,17 @@
    "scrollW": 390,
    "innerW": 390,
    "innerH": 844,
-   "scrollH": 1877,
+   "scrollH": 1853,
    "embed": "ready",
    "afdianButton": {
     "x": 29,
-    "y": 1109,
+    "y": 1111,
     "w": 333,
     "h": 60
    },
    "kofiFrame": {
     "x": 30,
-    "y": 304,
+    "y": 302,
     "w": 331,
     "h": 558
    },
@@ -199,16 +199,16 @@
     {
      "id": "card-afdian",
      "x": 16,
-     "y": 945,
+     "y": 939,
      "w": 359,
-     "h": 654
+     "h": 636
     },
     {
      "id": "card-kofi",
      "x": 16,
      "y": 222,
      "w": 359,
-     "h": 709
+     "h": 703
     }
    ],
    "hint": "Showing first: Ko-fi",
@@ -220,8 +220,8 @@
     "h": 46
    },
    "kofiTipInViewport": {
-    "top": 756,
-    "bottom": 802
+    "top": 754,
+    "bottom": 800
    },
    "consoleErrors": []
   },
@@ -230,22 +230,22 @@
    "viewport": "390x844",
    "locale": "zh-CN",
    "tz": "Asia/Shanghai",
-   "attempts": 1,
+   "attempts": 3,
    "lang": "zh-CN",
    "region": "cn",
    "title": "支持 SC117 — 更多显存 · 更多模型",
    "paint": [
     {
      "name": "first-paint",
-     "ms": 128
+     "ms": 92
     },
     {
      "name": "first-contentful-paint",
-     "ms": 128
+     "ms": 92
     }
    ],
    "lcp": {
-    "ms": 128,
+    "ms": 92,
     "size": 176296,
     "tag": "IMG",
     "cls": "sky-photo-img",
@@ -255,17 +255,17 @@
    "scrollW": 390,
    "innerW": 390,
    "innerH": 844,
-   "scrollH": 1749,
+   "scrollH": 1750,
    "embed": "ready",
    "afdianButton": {
     "x": 29,
-    "y": 364,
+    "y": 372,
     "w": 333,
     "h": 60
    },
    "kofiFrame": {
     "x": 30,
-    "y": 864,
+    "y": 869,
     "w": 331,
     "h": 558
    },
@@ -275,14 +275,14 @@
      "x": 16,
      "y": 222,
      "w": 359,
-     "h": 574
+     "h": 579
     },
     {
      "id": "card-kofi",
      "x": 16,
-     "y": 810,
+     "y": 815,
      "w": 359,
-     "h": 681
+     "h": 677
     }
    ],
    "hint": "优先显示：爱发电",
@@ -294,8 +294,8 @@
     "h": 46
    },
    "kofiTipInViewport": {
-    "top": 1316,
-    "bottom": 1362
+    "top": 1321,
+    "bottom": 1367
    },
    "consoleErrors": []
   },
@@ -304,22 +304,21 @@
    "viewport": "1024x768",
    "locale": "en-US",
    "tz": "America/New_York",
-   "attempts": 1,
    "lang": "en",
    "region": "intl",
    "title": "Support SC117 — More VRAM · More Models",
    "paint": [
     {
      "name": "first-paint",
-     "ms": 588
+     "ms": 84
     },
     {
      "name": "first-contentful-paint",
-     "ms": 588
+     "ms": 84
     }
    ],
    "lcp": {
-    "ms": 588,
+    "ms": 84,
     "size": 689786,
     "tag": "IMG",
     "cls": "sky-photo-img",
@@ -329,11 +328,11 @@
    "scrollW": 1024,
    "innerW": 1024,
    "innerH": 768,
-   "scrollH": 1774,
+   "scrollH": 1758,
    "embed": "ready",
    "afdianButton": {
     "x": 473,
-    "y": 1061,
+    "y": 1067,
     "w": 494,
     "h": 60
    },
@@ -347,16 +346,16 @@
     {
      "id": "card-afdian",
      "x": 456,
-     "y": 864,
+     "y": 862,
      "w": 528,
-     "h": 681
+     "h": 667
     },
     {
      "id": "card-kofi",
      "x": 456,
      "y": 165,
      "w": 528,
-     "h": 686
+     "h": 684
     }
    ],
    "hint": "Showing first: Ko-fi",
@@ -376,22 +375,21 @@
    "viewport": "360x640",
    "locale": "en-US",
    "tz": "America/New_York",
-   "attempts": 2,
    "lang": "en",
    "region": "intl",
    "title": "Support SC117 — More VRAM · More Models",
    "paint": [
     {
      "name": "first-paint",
-     "ms": 96
+     "ms": 68
     },
     {
      "name": "first-contentful-paint",
-     "ms": 96
+     "ms": 68
     }
    ],
    "lcp": {
-    "ms": 96,
+    "ms": 68,
     "size": 126575,
     "tag": "IMG",
     "cls": "sky-fill",
@@ -401,17 +399,17 @@
    "scrollW": 360,
    "innerW": 360,
    "innerH": 640,
-   "scrollH": 1715,
+   "scrollH": 1729,
    "embed": "ready",
    "afdianButton": {
     "x": 25,
-    "y": 929,
+    "y": 954,
     "w": 309,
     "h": 60
    },
    "kofiFrame": {
     "x": 26,
-    "y": 136,
+    "y": 135,
     "w": 307,
     "h": 558
    },
@@ -419,16 +417,16 @@
     {
      "id": "card-afdian",
      "x": 14,
-     "y": 773,
+     "y": 768,
      "w": 331,
-     "h": 664
+     "h": 683
     },
     {
      "id": "card-kofi",
      "x": 14,
      "y": 57,
      "w": 331,
-     "h": 702
+     "h": 697
     }
    ],
    "hint": "Showing first: Ko-fi",
@@ -438,8 +436,8 @@
     "h": 46
    },
    "kofiTipInViewport": {
-    "top": 588,
-    "bottom": 634
+    "top": 587,
+    "bottom": 633
    },
    "consoleErrors": []
   },
@@ -448,22 +446,21 @@
    "viewport": "360x640",
    "locale": "zh-CN",
    "tz": "Asia/Shanghai",
-   "attempts": 3,
    "lang": "zh-CN",
    "region": "cn",
    "title": "支持 SC117 — 更多显存 · 更多模型",
    "paint": [
     {
      "name": "first-paint",
-     "ms": 220
+     "ms": 100
     },
     {
      "name": "first-contentful-paint",
-     "ms": 220
+     "ms": 100
     }
    ],
    "lcp": {
-    "ms": 220,
+    "ms": 100,
     "size": 126575,
     "tag": "IMG",
     "cls": "sky-fill",
@@ -473,17 +470,17 @@
    "scrollW": 360,
    "innerW": 360,
    "innerH": 640,
-   "scrollH": 1704,
+   "scrollH": 1686,
    "embed": "ready",
    "afdianButton": {
     "x": 25,
-    "y": 317,
+    "y": 325,
     "w": 309,
     "h": 60
    },
    "kofiFrame": {
     "x": 26,
-    "y": 824,
+    "y": 809,
     "w": 307,
     "h": 558
    },
@@ -493,14 +490,14 @@
      "x": 14,
      "y": 182,
      "w": 331,
-     "h": 578
+     "h": 563
     },
     {
      "id": "card-kofi",
      "x": 14,
-     "y": 774,
+     "y": 759,
      "w": 331,
-     "h": 673
+     "h": 669
     }
    ],
    "hint": "优先显示：爱发电",
@@ -510,8 +507,8 @@
     "h": 46
    },
    "kofiTipInViewport": {
-    "top": 1276,
-    "bottom": 1322
+    "top": 1261,
+    "bottom": 1307
    },
    "consoleErrors": []
   }
@@ -524,15 +521,15 @@
    "paint": [
     {
      "name": "first-paint",
-     "ms": 104
+     "ms": 108
     },
     {
      "name": "first-contentful-paint",
-     "ms": 104
+     "ms": 108
     }
    ],
    "lcp": {
-    "ms": 104,
+    "ms": 140,
     "size": 42823,
     "tag": "IMG",
     "cls": "sky-fill",
@@ -542,17 +539,17 @@
    "scrollW": 1440,
    "innerW": 1440,
    "innerH": 900,
-   "scrollH": 1086,
+   "scrollH": 1078,
    "embed": "loading",
    "afdianButton": {
     "x": 1048,
-    "y": 401,
+    "y": 408,
     "w": 335,
     "h": 60
    },
    "kofiFrame": {
     "x": 659,
-    "y": 297,
+    "y": 293,
     "w": 333,
     "h": 558
    },
@@ -560,16 +557,16 @@
     {
      "id": "card-afdian",
      "x": 1031,
-     "y": 205,
+     "y": 203,
      "w": 369,
-     "h": 729
+     "h": 723
     },
     {
      "id": "card-kofi",
      "x": 641,
-     "y": 205,
+     "y": 203,
      "w": 369,
-     "h": 729
+     "h": 723
     }
    ],
    "hint": "Showing first: Ko-fi"
@@ -581,15 +578,15 @@
    "paint": [
     {
      "name": "first-paint",
-     "ms": 104
+     "ms": 108
     },
     {
      "name": "first-contentful-paint",
-     "ms": 104
+     "ms": 108
     }
    ],
    "lcp": {
-    "ms": 104,
+    "ms": 140,
     "size": 42823,
     "tag": "IMG",
     "cls": "sky-fill",
@@ -599,17 +596,17 @@
    "scrollW": 1440,
    "innerW": 1440,
    "innerH": 900,
-   "scrollH": 1086,
+   "scrollH": 1078,
    "embed": "slow",
    "afdianButton": {
     "x": 1048,
-    "y": 401,
+    "y": 408,
     "w": 335,
     "h": 60
    },
    "kofiFrame": {
     "x": 659,
-    "y": 297,
+    "y": 293,
     "w": 333,
     "h": 558
    },
@@ -617,16 +614,16 @@
     {
      "id": "card-afdian",
      "x": 1031,
-     "y": 205,
+     "y": 203,
      "w": 369,
-     "h": 729
+     "h": 723
     },
     {
      "id": "card-kofi",
      "x": 641,
-     "y": 205,
+     "y": 203,
      "w": 369,
-     "h": 729
+     "h": 723
     }
    ],
    "hint": "Showing first: Ko-fi"

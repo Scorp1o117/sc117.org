@@ -14,6 +14,9 @@ request is not a redirect.
 | `public/support/index.html` | the page: bilingual markup, inline pre-paint script, the sky layer, Ko-fi iframe, Afdian deep link |
 | `public/assets/support.css` | all styles for `/support` only (the home pages keep `tokens.css` / `site.css`) |
 | `public/assets/support.js` | manual controls: language, swap, amount, Ko-fi ready state, iframe focus ring, sky parallax |
+| `public/assets/support/fonts/ResourceHanRounded-{Regular,Medium,Bold}.woff2` | the page's typeface, subset to the 260 characters it paints (32.2 / 32.2 / 32.7 KB) |
+| `public/assets/support/fonts/OFL.txt` | the SIL OFL 1.1 licence the font is distributed under |
+| `scripts/subset-font.py` | regenerates the three subsets and prints the fallback metrics (see **Typeface**) |
 | `public/support/zh/index.html` | Chinese share link: carries the Chinese Open Graph card, then sends the visitor to `/support/?lang=zh&region=cn` |
 | `public/assets/support/sky-{640,960,1280,1600,1920,2560}.{avif,webp}`, `sky-1280.jpg` | the full-page sky background, one picture in six sizes (AVIF 28–121 KB, WebP 30–176 KB, one JPEG fallback) |
 | `public/assets/support/sky-fill.webp`, `sky-fill@2x.webp` | cloud tile cut from the same artwork, continues the sky below the photo (15 and 14 KB) |
@@ -24,9 +27,11 @@ request is not a redirect.
 | `public/sitemap.xml` | one added `<url>` for `/support/` with zh / en / x-default alternates |
 | `docs/support-page/` | evidence: screenshots, `evidence.json`, interaction checks, viewport matrix, layout and contrast checks, rendered audits |
 
-No analytics, no third-party script, no CDN, no web font. The only third-party request the page
-makes is the Ko-fi iframe; inside that frame Ko-fi loads its own things (PayPal, Google Tag Manager,
-Cloudflare Insights, Google Fonts), which the page does not control.
+No analytics, no third-party script, no CDN. The only third-party request the page makes is the
+Ko-fi iframe; inside that frame Ko-fi loads its own things (PayPal, Google Tag Manager, Cloudflare
+Insights, Google Fonts), which the page does not control. The page's own typeface is served from
+this repo (`public/assets/support/fonts/`), so nothing about it needs a network the visitor may not
+have.
 
 ## How the page decides what to show
 
@@ -140,9 +145,9 @@ The pay button never moves within a tier, and the order control is always visibl
   viewport.
 - `viewport-matrix.txt`: 17 viewports × both regions. The primary pay control is inside the first
   screen in every case from 360×640 up, with no horizontal overflow anywhere. Ko-fi pay button
-  bottom: 795 px at 1440×900, 802 px at 390×844, 799 px at 360×844, 634 px at 360×640, 737 px at
-  1024×768, 755 px at 1280×800 and at 1366×768. The one miss is 320×568 with Ko-fi first (button at
-  588–634 px), below the 360 px floor in the brief.
+  bottom: 791 px at 1440×900, 800 px at 390×844, 798 px at 360×844, 633 px at 360×640, 737 px at
+  1024×768, 753 px at 1280×800 and at 1366×768. The one miss is 320×568 with Ko-fi first (button at
+  587–633 px), below the 360 px floor in the brief.
 - `layout-checks.txt`: 20 viewports × both regions. Nothing covers the title, a badge, a link, the
   order control, the amount chips, a pay button, the lede, a trust item or the "why" list; no text
   leaves its box; the content column starts clear of the girl (her body ends at about 41 % of the
@@ -151,27 +156,32 @@ The pay button never moves within a tier, and the order control is always visibl
   corner.
 - `contrast-checks.txt`: every visible text run in six viewports × both regions, measured against
   the lightest (or darkest) pixel actually painted behind it. All pass WCAG AA; the worst large
-  text is the gradient headline at 4.22:1 (needs 3:1) and the worst body text is the selected amount
-  chip at 5.87:1 (needs 4.5:1).
+  text is the gradient headline at 4.22:1 (needs 3:1) and the worst body text is the trust row at
+  5.7:1 (needs 4.5:1).
 - `interaction-checks.txt`: 47 of 47 pass — detection for ten locales, swap (order, DOM order,
   hint, live region, persistence, URL clean-up, motion through many in-between positions on an
   arc), amount chips and custom amount (link, label, invalid amounts blocked with focus moved to
   the field), language switch, URL parameters beating the stored choice, same-tab payment links, tab
   order and focus rings, arrow keys in the amount group, no-JavaScript fallback, sky parallax
   (follows the scroll, eases in, settles without lean, starts unshifted), reduced motion (swap is
-  instant, ambient animation off, the sky does not drift).
-- `rendered-audit-without-kofi.md`: design-director rendered audit with the Ko-fi frame replaced by
-  a local stub of the same size — **passed** at 1440×900, 1024×768, 390×844, 360×640 and 320×568
-  (0 overflow, 0 contrast failures, 0 small targets, 0 missing or obscured focus, 0 console errors,
-  0 layout shift). `rendered-audit.md` is the same audit against the live Ko-fi frame: identical
-  except for 2 console errors and 1 failed request from `ko-fi.com`, which are the Cloudflare
-  challenge described above.
-- Static lint: 0 failures on the page, the stylesheet, the script and the share link. Warnings accepted on purpose: the font stacks are
-  three system roles with fallbacks; the two "ease-in" hits are continuous loops (sparkles, skeleton
-  sheen) that must ease in and out; the 520 ms swap is a large surface; thirteen radius values are
-  the chip / card / embed / panel / pill steps.
-- `wrangler deploy --dry-run` reads 124 files from `public/` and makes no request;
-  `scripts/deploy.sh --dry-run` passes its preflight.
+  instant, the amount marker does not glide, ambient animation off, the sky does not drift).
+- **Late font.** With the three font files held back for 900 ms so the fallback paints first, the
+  swap measures 0 layout shift in nine configurations (1440×900 en and cn, 1440×900 zh, 1920×1080,
+  1280×720, 1024×768, 390×844 en and zh, 360×640). No element moves more than 2.7 px, and Chromium
+  records nothing under 3 px.
+- `rendered-audit-without-kofi.md` and `rendered-audit.md`: design-director rendered audit of the
+  build before the typeface and the Plinth port (0 overflow, 0 contrast failures, 0 small targets,
+  0 missing or obscured focus, 0 console errors, 0 layout shift at 1440×900, 1024×768, 390×844,
+  360×640 and 320×568; the live-frame variant adds 2 console errors and 1 failed request from
+  `ko-fi.com`, which are the Cloudflare challenge described above). Not repeated for this build —
+  the checks above cover the same ground.
+- Static lint: 0 failures on the page, the stylesheet, the script and the share link. Warnings
+  accepted on purpose: the font stacks (the self-hosted face, its two metric-matched fallbacks and
+  the system roles behind them); two static "1:1 contrast" hits on `.lang-link:hover` and
+  `.quiet-link:hover`, which are the hover wash over a surface the analyser cannot see and are
+  measured in the render above; `user-select: none` on the pay button; eleven radius values, the
+  chip / card / embed / panel / pill steps.
+- `scripts/deploy.sh --dry-run` reads `public/` (112 files, 20 MB) and makes no request.
 
 ## Hugging Face banner endpoint
 
@@ -202,27 +212,49 @@ language, format and headers; 30 requests spread over all three styles; `/`, `/z
 
 ## Design
 
-Direction: the banner, made usable, with the approved sky artwork as the whole page. The picture is
-fixed behind everything; the title block, the two cards and the line under the cards are frosted
-glass (a white tint over a blur, with a 95 % white fallback where `backdrop-filter` is missing, as
-in old WeChat or QQ webviews). Ice-blue ground, saturated blue gradient, the heavy italic display
-line and the sparkles come from the Hugging Face banner the visitor just clicked; the payment
-controls are still the plainest, most solid things on the page (one saturated button, one white
-panel, nothing decorative near them). Typography is system-only: Segoe UI Variable / system-ui for
-display and text, a monospace for the eyebrow and the wordmark.
+Direction: the banner, made usable, with the approved sky artwork as the whole page, dressed in the
+furniture of the Plinth desktop app ("Basalt Period"). The picture is fixed behind everything; the
+title block, the two cards and the line under the cards are frosted glass (a white tint over a blur,
+with a 95 % white fallback where `backdrop-filter` is missing, as in old WeChat or QQ webviews).
+Ice-blue ground, saturated blue gradient, the heavy italic display line and the sparkles come from
+the Hugging Face banner the visitor just clicked; the payment controls are still the plainest, most
+solid things on the page (one dark button, one white panel, nothing decorative near them).
+
+### What came from the Plinth app
+
+Read-only, from `D:\Workspace\plinth\plinth` on `main`; nothing there was changed.
+
+| Plinth file | What came across |
+|---|---|
+| `design/tokens/tokens.css` | the token names and values in the `:root` block of `support.css`: radii (tile 3, day-box 18, row 22, panel 26, card 28, slab 34, full 9999), layout (card padding 20, control height 44 / 36, hairline 1 px, outline 1.5 px, focus 2 px + 2 px offset), icon stroke 1.5, the type scale (`--type-*`) and the motion tokens (`--motion-*`, `--t-fast`, `--t-select`, `--t-base`, `--t-press`, `--t-release`) |
+| `design/mockups/app.css` | the component shapes: the capsule button (44 px min height, `--type-button`, hover opacity, press scale .97 with an instant exit), the flat pebble card with one radius, the coloured ellipse badge (24 px tall, `--type-badge`, uppercase with 3 px tracking, a plain variant for Han and numbers), the segmented control with its gliding white pill, the input with its 1.5 px outline and `danger-wash` error state, the thin-line `svg.icon` |
+| `crates/plinth-desktop/ui/js/motion.js` | `flip()` (three keyframes, the middle one 55 % of the way along an arc), `swapIn()` (opacity plus a small rise on `--motion-short` / `--motion-ease-enter`), the token readers `tok` / `ms` / `px` / `curve` and `reduceMotion()` — ported as plain JS in `support.js`, no framework |
+| `crates/plinth-desktop/ui/css/fonts.css` | the font setup this page reuses: the family name, the weight mapping (Regular 400, Medium 500–600, Bold 700 and up; the release has no 600) and the `unicode-range` that leaves U+00B7 to the system font |
+
+Adapted instead of copied, because the page sits on a photograph rather than the app's paper:
+
+- `--color-secondary` is `#5A5D5F`, one step darker than the app's `#66696B`: behind the frosted
+  cards the sky is darker than paper, and body text has to stay at 4.5:1 over the darkest part of it.
+- The app's pebble, chip and hairline surfaces are the tints of the frosted cards; the sky is never
+  replaced by Basalt colours, and the badge is the app's mist (`#CAD6E2`) with ink text.
+- Kept as approved: the sky, the GPT art and stickers, the layout, the frosted cards and the
+  region-based order.
 
 The headline's gradient span is an inline-block with room on its right: an italic glyph leans past
 its advance width, and with `background-clip: text` the overhang has no background to paint on, so
 the last "7" of SC117 lost its top-right corner. The fix was checked on zoomed crops of the
 rendered title at 1440, 390 and 360 px in both languages.
 
-Motion is physical and never in front of a payment control: the selected chip's marker slides with a
-slight overshoot, the button's arrow travels on a curve because x and y ease differently, the two
-cards swap along opposite arcs, sparkles and the skeleton sheen ease in and out, and the sky drifts
-up slightly slower than the page scrolls — it follows the scroll position with an eased step and
-leans a few pixels sideways while it moves, so it starts and stops softly on a slight curve.
-Nothing on the payment path animates in on load. `prefers-reduced-motion: reduce` turns all of it
-into instant state changes and the sky stays put.
+Motion follows the same rule as the app — it behaves like an object, nothing starts or stops
+instantly — and never in front of a payment control: the selected amount's marker glides on the
+app's spring and overshoots slightly, the two cards swap along opposite arcs (x and y ease
+differently, so the path curves), the region name and badge that come in with the swap rise into
+place, press and hover answer with opacity and a slight scale, sparkles and the skeleton sheen ease
+in and out, and the sky drifts up slightly slower than the page scrolls — it follows the scroll
+position with an eased step and leans a few pixels sideways while it moves, so it starts and stops
+softly on a slight curve. Nothing on the payment path animates in on load: the pay controls are in
+the first frame. `prefers-reduced-motion: reduce` collapses every distance to zero and stops the
+ambient loops (the app's rule: movement collapses, opacity and colour feedback stay).
 
 Accessibility: one `h1`, labelled landmarks, a skip link, visible focus rings on every control
 including the iframe (the parent document gets no focus event when the focus enters a frame, so
@@ -234,6 +266,39 @@ current home pages) say brand blue may appear only inside the 117 mark. The brie
 for the banner's visual language, and the live home pages already use blue gradients and cyan
 accents. The new colours therefore live in `public/assets/support.css` under `--sp-*` tokens and
 touch nothing else. If the Basalt rule is still binding, this page is the file to revisit.
+
+## Typeface
+
+**Resource Han Rounded CN 0.990** (SIL OFL 1.1, © 2018-2022 Cyano Hao, portions © 2014-2021 Adobe),
+self-hosted and subset to the characters this page can paint. No CDN and no Google Fonts: the page
+has to load in China without a VPN, and the only external request it makes is the Ko-fi iframe.
+
+- **Where it comes from.** The site had no web font, so the setup is the one the Plinth app already
+  uses (`crates/plinth-desktop/ui/css/fonts.css`, `crates/plinth-desktop/ui/fonts/FONTS.md`): the
+  same family name, weight mapping and `unicode-range`. The full TTFs (14 MB each) stay outside the
+  repo.
+- **What is in the subset.** Every character found in `public/support/index.html`,
+  `public/support/zh/index.html`, `public/assets/support.js` (the strings it swaps in at run time)
+  and `public/assets/support.css` (its `content:` strings), plus Basic Latin and `¥`: 260 characters,
+  none missing from the font, 294 glyphs per file. Three weights, because the page paints 400, 600
+  and 700 — Regular 32.2 KB, Medium 32.2 KB, Bold 32.7 KB (WOFF2, hinting removed, `kern` / `ccmp` /
+  `locl` / `tnum` / `pnum` / `palt` / `vert` / `vrt2` / `calt` / `liga` kept). `OFL.txt` sits next to
+  them: the subsets are Modified Versions under the same licence, and the only Reserved Font Name is
+  "Source", which the upstream name does not use.
+- **Regenerating it.** `python scripts/subset-font.py <dir with ResourceHanRoundedCN-*.ttf>` rewrites
+  the three files and prints the fallback metrics; it needs `fonttools` and `brotli`. Run it whenever
+  the page text changes — the subset only holds the characters it finds, so a new character would
+  silently fall back to a system font.
+- **Loading.** `font-display: swap`, and only the Bold subset is preloaded: Bold is the weight of the
+  headline, the card titles and the badge that fill the first screen. Regular and Medium arrive with
+  the stylesheet.
+- **Fallback.** `RHR Fallback` (Latin) and `RHR Fallback CJK` are `local()` faces carrying the
+  subset's metrics — `size-adjust` scales Segoe UI to the subset's average advance at that weight,
+  and the ascent / descent / line-gap overrides give every fallback face the subset's line box. The
+  numbers are printed by the script. Latin and CJK are two families on purpose: Chromium picks one
+  face per family before it looks at `unicode-range`, so a CJK face whose weight range overlaps the
+  Latin ones shadows them and the browser falls through to an unadjusted system font.
+
 
 ## Art
 
