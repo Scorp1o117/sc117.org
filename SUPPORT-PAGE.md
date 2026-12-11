@@ -13,14 +13,16 @@ request is not a redirect.
 | `public/support/index.html` | the page: bilingual markup, inline pre-paint script, Ko-fi iframe, Afdian deep link |
 | `public/assets/support.css` | all styles for `/support` only (the home pages keep `tokens.css` / `site.css`) |
 | `public/assets/support.js` | manual controls: language, swap, amount, Ko-fi ready state, iframe focus ring |
-| `public/assets/support/hero-{640,960,1280,1920}.webp` | hero art, one picture in four sizes (31 / 57 / 81 / 135 KB) |
-| `public/assets/support/mascot-{thanks,heart}.webp` | 160 px avatar crops for the two card heads (10 KB each) |
-| `public/assets/support/og-banner.jpg`, `og.jpg`, `og.html` | finished 4:1 banner and its 1200×630 Open Graph letterbox; `og.html` is the source |
+| `public/support/zh/index.html` | Chinese share link: carries the Chinese Open Graph card, then sends the visitor to `/support/?lang=zh&region=cn` |
+| `public/assets/support/hero-{640,960,1280,1600}.webp` | hero art, one picture in four sizes (34 / 64 / 88 / 118 KB) |
+| `public/assets/support/sticker-{kofi,afdian}.webp` | transparent chibi stickers for the two cards (15 and 18 KB) |
+| `public/assets/support/og-banner.jpg`, `og-banner-zh.jpg`, `og.jpg`, `og-zh.jpg`, `og.html` | finished 3:1 banners and their 1200×630 Open Graph letterboxes; `og.html` is the source |
 | `public/sitemap.xml` | one added `<url>` for `/support/` with zh / en / x-default alternates |
 | `docs/support-page/` | evidence: screenshots, `evidence.json`, interaction checks, viewport matrix, rendered audits |
 
-No analytics, no third-party script, no CDN, no web font. The only third-party request is the Ko-fi
-iframe.
+No analytics, no third-party script, no CDN, no web font. The only third-party request the page
+makes is the Ko-fi iframe; inside that frame Ko-fi loads its own things (PayPal, Google Tag Manager,
+Cloudflare Insights, Google Fonts), which the page does not control.
 
 ## How the page decides what to show
 
@@ -113,10 +115,11 @@ The swap control and the pay button never move.
   the no-JavaScript page, and the 1024×768 and 360×640 layouts.
 - `evidence.json`: per shot the detected language and region, paint timings, layout shift (0), card
   and button boxes, and where the Ko-fi pay button ended up in the viewport.
-- `viewport-matrix.txt`: 16 viewports × both regions. The primary pay control is inside the first
+- `viewport-matrix.txt`: 17 viewports × both regions. The primary pay control is inside the first
   screen in every case from 360×640 up, with no horizontal overflow anywhere. Ko-fi pay button
-  bottom: 889 px at 1440×900, 779 px at 390×844, 595 px at 360×640, 758 px at 1024×768. The one
-  miss is 320×568 with Ko-fi first (button at 578–624 px), below the 360 px floor in the brief.
+  bottom: 893 px at 1440×900, 830 px at 390×844, 796 px at 360×844, 595 px at 360×640, 758 px at
+  1024×768. The one miss is 320×568 with Ko-fi first (button at 578–624 px), below the 360 px
+  floor in the brief.
 - `interaction-checks.txt`: 41 of 41 pass — detection for ten locales, swap (order, DOM order,
   hint, live region, persistence, URL clean-up, mid-flight motion), amount chips and custom amount
   (link, label, invalid amounts blocked with focus moved to the field), language switch, URL
@@ -128,11 +131,11 @@ The swap control and the pay button never move.
   0 layout shift). `rendered-audit.md` is the same audit against the live Ko-fi frame: identical
   except for 2 console errors and 1 failed request from `ko-fi.com`, which are the Cloudflare
   challenge described above.
-- Static lint: 0 failures on the three files. Warnings accepted on purpose: the font stacks are
+- Static lint: 0 failures on the page, the stylesheet, the script and the share link. Warnings accepted on purpose: the font stacks are
   three system roles with fallbacks; the two "ease-in" hits are continuous loops (sparkles, skeleton
-  sheen) that must ease in and out; the 520 ms swap is a large surface; twelve radius values are
-  the chip / card / embed / pill steps.
-- `wrangler deploy --dry-run` reads 96 files from `public/` and makes no request;
+  sheen) that must ease in and out; the 520 ms swap is a large surface; thirteen radius values are
+  the chip / card / embed / panel / pill steps.
+- `wrangler deploy --dry-run` reads 100 files from `public/` and makes no request;
   `scripts/deploy.sh --dry-run` passes its preflight.
 
 ## Design
@@ -140,8 +143,9 @@ The swap control and the pay button never move.
 Direction: the banner, made usable. Ice-blue ground, saturated blue gradient, white cards, the heavy
 italic display line, sparkles and diagonal light streaks all come from the Hugging Face banner the
 visitor just clicked; the payment controls are the plainest, most solid things on the page (one
-saturated button, one white panel). Typography is system-only: Segoe UI Variable / system-ui for
-display and text, a monospace for the eyebrow and the wordmark.
+saturated button, one white panel). The hero is the sky picture with the headline on its open sky
+inside a frosted panel, the same construction as the finished banners. Typography is system-only:
+Segoe UI Variable / system-ui for display and text, a monospace for the eyebrow and the wordmark.
 
 Motion is physical and never in front of a payment control: the selected chip's marker slides with a
 slight overshoot, the button's arrow travels on a curve because x and y ease differently, the two
@@ -163,26 +167,33 @@ touch nothing else. If the Basalt rule is still binding, this page is the file t
 
 ## Art
 
-Supplied in `D:\Workspace\sc117-assets\sponsor-2026-12\` and converted here with sharp:
+The page uses the GPT Image set from `D:\Workspace\sc117-assets\sponsor-2026-12\gpt\`, converted
+here with sharp. The Nano Banana files copied in earlier are gone from the repo.
 
-- hero: `hero-wide-1.jpg` (2720×1530) → four WebP sizes, used as one picture with `srcset` /
-  `sizes` and a responsive preload. It is the LCP image: 31–57 KB on phones, 81 KB on a 1× desktop.
-- card avatars: 160 px WebP face crops of `mascot-thanks-1.png` (Ko-fi) and `mascot-heart-1.png`
-  (爱发电), sized to the head row so they never push the pay button down.
-- Open Graph: `hf-banner-en-2.jpg` (4096×1024, text baked in) → `og-banner.jpg` (2400×600),
-  letterboxed to 1200×630 in `og.jpg` so Twitter, Facebook and LinkedIn do not crop its sides.
-- Not used on the page: the layer files (`hero-wide-layer-*`, which do not line up with the
-  composite), the `-2` alternates, `kofi-header-1.jpg`, `afdian-header-1.jpg`, and the zh banner.
+- hero: `hero-sky.png` (1672×941) → four WebP sizes, one picture with `srcset` / `sizes` and a
+  responsive preload. It is the LCP image: 34–64 KB on phones, 88 KB on a 1× desktop.
+- cards: `sticker-kofi-mug.png` and `sticker-afdian-heart.png`, trimmed and scaled to 228 px high
+  WebP with alpha (15 and 18 KB). Each stands on its card's top-left corner, out of flow, so the
+  head row keeps its height and the pay button does not move.
+- Open Graph: `hf-banner-en-cafe.png` and `hf-banner-zh-cafe.png` (2172×724, text baked in) →
+  `og-banner.jpg` / `og-banner-zh.jpg` (1600×533), letterboxed to 1200×630 in `og.jpg` and
+  `og-zh.jpg` so Twitter, Facebook and LinkedIn do not crop their sides. The page's own tags use
+  `og.jpg`; `og-zh.jpg` is served by the share link `/support/zh/`.
+- Not used on the page: the night, pop and watercolor banner variants, and the two 3:1 platform
+  headers.
 
 All page text and every button are real HTML; nothing textual is baked into a page image.
 
 ## Open questions
 
-1. **Open Graph language.** The page's static tags carry the English banner, because the HTML is
-   English before the script runs. A Chinese share card (WeChat in particular) would need either a
-   separate URL with its own tags or server-side negotiation.
-2. **WeChat crops share images to 5:4**, which would cut the sides of a 4:1 banner. A 5:4 card
-   would be a separate asset.
+1. **Open Graph language.** The page's own tags carry the English card. `/support/zh/` is a small
+   static page that carries the Chinese card and then sends the visitor to
+   `/support/?lang=zh&region=cn`; it is not linked from the page, only for sharing. It is the one
+   thing here that was not asked for in so many words: delete `public/support/zh/` if a single
+   share card is enough. With JavaScript off the redirect still works, but the page then shows its
+   English default.
+2. **WeChat crops share images to 5:4**, which would cut the sides of the 3:1 banner inside the
+   letterbox. A 5:4 card would be a separate asset.
 3. **Short phones with Ko-fi first.** Below about 640 px of viewport height (for example an iPhone SE
    in Safari with both toolbars showing) the Tip button is partly below the fold; the panel is
    visible and a short scroll reaches it. With 爱发电 first every tested size fits.

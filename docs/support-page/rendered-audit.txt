@@ -1,5 +1,5 @@
-serving D:/Workspace/sc117.org/support-page/public on 4656
-# Rendered audit — http://localhost:4656/support/
+serving D:/Workspace/sc117.org/support-page/public on 4663
+# Rendered audit — http://localhost:4663/support/
 Status: FAILED
 ## desktop — FAILED
 - overflow: 0px
@@ -10,7 +10,7 @@ Status: FAILED
 - console errors: 2
 - failed requests: 1
 - layout shift: 0
-- LCP: 132ms
+- LCP: 144ms
 - screenshot: D:\Workspace\_scratch\audit-final\desktop-1440x900.png
 - FAIL: 2 console error(s)
 ## vp1 — FAILED
@@ -22,7 +22,7 @@ Status: FAILED
 - console errors: 2
 - failed requests: 1
 - layout shift: 0
-- LCP: 120ms
+- LCP: 124ms
 - screenshot: D:\Workspace\_scratch\audit-final\vp1-1024x768.png
 - FAIL: 2 console error(s)
 ## mobile — FAILED
@@ -34,7 +34,7 @@ Status: FAILED
 - console errors: 2
 - failed requests: 1
 - layout shift: 0
-- LCP: 108ms
+- LCP: 120ms
 - screenshot: D:\Workspace\_scratch\audit-final\mobile-390x844.png
 - FAIL: 2 console error(s)
 ## mobile — FAILED
@@ -46,7 +46,7 @@ Status: FAILED
 - console errors: 2
 - failed requests: 1
 - layout shift: 0
-- LCP: 112ms
+- LCP: 108ms
 - screenshot: D:\Workspace\_scratch\audit-final\mobile-360x640.png
 - FAIL: 2 console error(s)
 ## mobile — FAILED

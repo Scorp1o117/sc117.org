@@ -3,9 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>SC117 — /support Open Graph image source (1200×630)</title>
-<!-- Source for /assets/support/og.jpg. Rasterise at 1200×630 (device scale 1) as JPEG, quality 90.
-     The finished 4:1 banner (og-banner.jpg, text baked in, social use only) is letterboxed into
-     the 1.91:1 Open Graph frame so Twitter, Facebook and LinkedIn do not crop its sides. -->
+<!-- Source for /assets/support/og.jpg (English) and og-zh.jpg (Chinese).
+     Rasterise at 1200×630 (device scale 1) as JPEG, quality 90:
+       og.html          -> og.jpg
+       og.html?lang=zh  -> og-zh.jpg
+     The finished 3:1 banners (og-banner.jpg, og-banner-zh.jpg; text baked in, social use only)
+     are letterboxed into the 1.91:1 Open Graph frame so Twitter, Facebook and LinkedIn do not
+     crop their sides. -->
 <style>
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
   body {
@@ -21,6 +25,11 @@
 </style>
 </head>
 <body>
-  <img src="og-banner.jpg" alt="">
+  <img id="banner" src="og-banner.jpg" alt="">
+  <script>
+    if (new URLSearchParams(location.search).get('lang') === 'zh') {
+      document.getElementById('banner').src = 'og-banner-zh.jpg';
+    }
+  </script>
 </body>
 </html>
