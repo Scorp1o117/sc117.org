@@ -194,14 +194,13 @@ Model cards embed:
 `GET /support/hf-banner` is answered by `src/hf-banner.js`, the only script on the site; every
 other request still goes straight to the static assets.
 
-- **Language.** The first `Accept-Language` preference decides (highest `q`, header order for
-  ties): `zh`, `zh-CN`, `zh-TW`, `zh-HK`… → the Chinese banner; everything else, including no
-  header at all → the English one.
+- **Language.** Always the English banner, whatever `Accept-Language` says: Hugging Face is
+  an English-language site (owner, 2026-12-11). The Chinese banners stay as fixed images.
 - **Style.** One of `cafe`, `night`, `watercolor`, picked at random per request. The `pop`
   banner is not used.
 - **Format.** `image/webp` when `Accept` lists `image/webp` with a non-zero `q`, otherwise the
   JPEG fallback. `Content-Type` always matches what is sent.
-- **Headers.** `Cache-Control: public, max-age=600`, `Vary: Accept, Accept-Language`.
+- **Headers.** `Cache-Control: public, max-age=600`, `Vary: Accept`.
 - **`?r=`.** Informational only: it is never read, and no value of it can make the request fail.
 - **Fixed images.** `/support/banners/<style>-<lang>.webp` and `.jpg` are plain static assets,
   for when one specific picture is wanted.
