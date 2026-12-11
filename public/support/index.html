@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-region="intl" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4F9FF">
+  <title>Support SC117 — More VRAM · More Models</title>
+  <meta name="description" content="Support SC117: more VRAM, more models. Pay on Ko-fi with PayPal or a card, no account needed, or on Afdian with WeChat Pay or Alipay. Everything stays free; support is optional.">
+  <link rel="canonical" href="https://sc117.org/support/">
+  <link rel="alternate" hreflang="zh-CN" href="https://sc117.org/support/?lang=zh">
+  <link rel="alternate" hreflang="en" href="https://sc117.org/support/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://sc117.org/support/">
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/117-avatar-light.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/117-avatar-light-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/brand/117-avatar-light-64.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SC117">
+  <meta property="og:title" content="Support SC117 — More VRAM · More Models">
+  <meta property="og:description" content="Two ways to support SC117: Ko-fi (PayPal or card, no account needed) and Afdian (WeChat Pay or Alipay). Everything stays free; support is optional.">
+  <meta property="og:url" content="https://sc117.org/support/">
+  <meta property="og:image" content="https://sc117.org/assets/support/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@Scorp1o_117">
+  <meta name="twitter:image" content="https://sc117.org/assets/support/og.jpg">
+  <link rel="preconnect" href="https://ko-fi.com" crossorigin>
+  <link rel="preload" as="image" href="../assets/support/hero-1280.webp" fetchpriority="high"
+        imagesrcset="../assets/support/hero-640.webp 640w, ../assets/support/hero-960.webp 960w, ../assets/support/hero-1280.webp 1280w, ../assets/support/hero-1920.webp 1920w"
+        imagesizes="(max-width: 899px) 100vw, 1180px">
+
+  <!-- Decide language and platform order before the first paint, so nothing moves afterwards.
+       Priority: URL (?lang= / ?region=) > a choice the visitor made before > detection. -->
+  <script>
+  (function () {
+    var root = document.documentElement;
+    var CN_TZ = /^(Asia\/(Shanghai|Chongqing|Urumqi|Harbin|Hong_Kong|Macau|Taipei))$/i;
+    var lang = '', tz = '';
+    try { lang = String(navigator.language || navigator.userLanguage || '').toLowerCase(); } catch (e) {}
+    try { tz = String(Intl.DateTimeFormat().resolvedOptions().timeZone || ''); } catch (e) {}
+    var zh = /^zh\b/.test(lang) || CN_TZ.test(tz);
+    var region = zh ? 'cn' : 'intl';
+    var ui = zh ? 'zh' : 'en';
+    var saved = null;
+    try { saved = JSON.parse(window.localStorage.getItem('sc117.support') || 'null'); } catch (e) {}
+    if (saved) {
+      if (saved.region === 'cn' || saved.region === 'intl') region = saved.region;
+      if (saved.lang === 'zh' || saved.lang === 'en') ui = saved.lang;
+    }
+    var qs = window.location.search, m;
+    if ((m = /(?:^|[?&])lang=(zh|en)(?:&|$)/.exec(qs))) ui = m[1];
+    if ((m = /(?:^|[?&])region=(cn|intl)(?:&|$)/.exec(qs))) region = m[1];
+    root.setAttribute('data-lang', ui);
+    root.setAttribute('data-region', region);
+    root.setAttribute('lang', ui === 'zh' ? 'zh-CN' : 'en');
+    root.className = 'js';
+    try { document.title = ui === 'zh' ? '支持 SC117 — 更多显存 · 更多模型' : 'Support SC117 — More VRAM · More Models'; } catch (e) {}
+  })();
+  </script>
+  <link rel="stylesheet" href="../assets/support.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8.5h14l-4-4M20 15.5H6l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.6 4.6L19 7.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-gem" viewBox="0 0 24 24"><path d="M12 3l7 9-7 9-7-9z"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#main">
+    <span data-t="en">Skip to payment</span>
+    <span data-t="zh" lang="zh-CN">跳到支付</span>
+  </a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../">
+        <img class="brand-mark" src="../assets/brand/117-primary.svg" alt="" width="32" height="26">
+        <span class="brand-name">SC117</span>
+      </a>
+      <nav class="lang" aria-label="Language · 语言">
+        <a class="lang-link" href="?lang=zh" data-set-lang="zh" lang="zh-CN" hreflang="zh-CN">中</a>
+        <a class="lang-link" href="?lang=en" data-set-lang="en" lang="en" hreflang="en">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ hero ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-inner">
+        <div class="hero-art" aria-hidden="true">
+          <img src="../assets/support/hero-1280.webp"
+               srcset="../assets/support/hero-640.webp 640w, ../assets/support/hero-960.webp 960w, ../assets/support/hero-1280.webp 1280w, ../assets/support/hero-1920.webp 1920w"
+               sizes="(max-width: 899px) 100vw, 1180px"
+               alt="" width="2720" height="1530" fetchpriority="high" decoding="async">
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span data-t="en">OPEN-SOURCE LLMs · QUANTIZATION · FIT-GGUF</span>
+            <span data-t="zh" lang="zh-CN">开源大模型 · 量化 · FIT-GGUF</span>
+          </p>
+          <h1 id="hero-title" class="hero-title">
+            <span class="grad" data-t="en">Support SC117</span>
+            <span class="grad" data-t="zh" lang="zh-CN">支持 <i class="latin">SC117</i></span>
+          </h1>
+          <p class="tagline">
+            <span data-t="en">More VRAM · More Models</span>
+            <span data-t="zh" lang="zh-CN">更多显存 · 更多模型</span>
+          </p>
+          <p class="reassure">
+            <svg class="reassure-icon" aria-hidden="true" focusable="false"><use href="#i-gem"/></svg>
+            <span data-t="en">Everything I release will remain freely available. Support is optional, never required.</span>
+            <span data-t="zh" lang="zh-CN"><span class="nb">我发布的一切都会保持免费，</span><span class="nb">赞助全凭自愿</span></span>
+          </p>
+          <svg class="spark spark--a" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
+          <svg class="spark spark--b" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
+          <svg class="spark spark--c" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ payment deck ============ -->
+    <section class="deck" aria-labelledby="deck-title">
+      <div class="shell">
+        <h2 id="deck-title" class="sr-only">
+          <span data-t="en">Ways to support</span>
+          <span data-t="zh" lang="zh-CN">赞助方式</span>
+        </h2>
+
+        <div class="deck-head">
+          <p class="deck-hint" id="deck-hint">
+            <span data-t="en">Showing first: <b data-region-name="en">Ko-fi</b></span>
+            <span data-t="zh" lang="zh-CN">优先显示：<b data-region-name="zh">Ko-fi</b></span>
+          </p>
+          <button class="swap" type="button" id="swap" aria-describedby="deck-hint">
+            <svg class="swap-icon" aria-hidden="true" focusable="false"><use href="#i-swap"/></svg>
+            <span data-t="en">Swap</span>
+            <span data-t="zh" lang="zh-CN">换一下</span>
+          </button>
+        </div>
+
+        <div class="deck-grid" id="deck-grid">
+
+          <!-- Ko-fi: embedded panel, so the visitor pays without leaving the page -->
+          <article class="card card--kofi" id="card-kofi" aria-labelledby="kofi-title">
+            <header class="card-head">
+              <img class="mascot" src="../assets/support/mascot-thanks.webp" alt="" width="40" height="40" decoding="async">
+              <h3 id="kofi-title" class="card-title">Ko-fi</h3>
+              <span class="badge">
+                <svg aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
+                <span data-t="en">Recommended</span>
+                <span data-t="zh" lang="zh-CN">推荐</span>
+              </span>
+              <a class="quiet-link card-head-link" href="https://ko-fi.com/sc117">
+                <span data-t="en">Open on Ko-fi</span>
+                <span data-t="zh" lang="zh-CN">在 Ko-fi 上打开</span>
+                <svg aria-hidden="true" focusable="false"><use href="#i-out"/></svg>
+              </a>
+            </header>
+
+            <div class="embed" id="kofi-embed" data-state="loading">
+              <div class="skeleton" aria-hidden="true">
+                <span class="sk-banner"></span>
+                <span class="sk-avatar"></span>
+                <span class="sk-title"></span>
+                <span class="sk-tabs"></span>
+                <span class="sk-field"></span>
+                <span class="sk-field"></span>
+                <span class="sk-field sk-field--tall"></span>
+                <span class="sk-btn"></span>
+                <span class="sk-foot"></span>
+              </div>
+              <iframe class="embed-frame" id="kofi-frame" title="Ko-fi donation panel"
+                      src="https://ko-fi.com/sc117/?hidefeed=true&amp;widget=true&amp;embed=true&amp;preview=true"
+                      width="420" height="560" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              <p class="embed-fallback" id="kofi-fallback" role="status" hidden>
+                <span data-t="en">The payment panel didn’t load. You can still pay directly on Ko-fi.</span>
+                <span data-t="zh" lang="zh-CN">支付面板没有加载出来，可以直接在 Ko-fi 上完成支付</span>
+                <a href="https://ko-fi.com/sc117">ko-fi.com/sc117</a>
+              </p>
+            </div>
+
+            <ul class="trust">
+              <li>
+                <svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+                <span data-t="en">PayPal or card</span>
+                <span data-t="zh" lang="zh-CN">PayPal 或银行卡</span>
+              </li>
+              <li>
+                <svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+                <span data-t="en">No account needed</span>
+                <span data-t="zh" lang="zh-CN">无需注册账号</span>
+              </li>
+              <li>
+                <svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+                <span data-t="en">One-time or monthly</span>
+                <span data-t="zh" lang="zh-CN">面板为英文界面</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Afdian: one plain link straight into checkout with the amount pre-filled.
+               /order/create?user_id=…&custom_price=… was verified to open the checkout for
+               SC117's custom-amount plan; the page is a SPA that cannot be deep-linked further. -->
+          <article class="card card--afdian" id="card-afdian" aria-labelledby="afdian-title">
+            <header class="card-head">
+              <img class="mascot" src="../assets/support/mascot-heart.webp" alt="" width="40" height="40" decoding="async">
+              <h3 id="afdian-title" class="card-title">
+                <span data-t="en">Afdian</span>
+                <span data-t="zh" lang="zh-CN">爱发电</span>
+              </h3>
+              <span class="badge">
+                <svg aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
+                <span data-t="en">Recommended</span>
+                <span data-t="zh" lang="zh-CN">推荐</span>
+              </span>
+            </header>
+
+            <p class="card-lede">
+              <span data-t="en">The easiest way to support from mainland China. Your amount is pre-filled on the next step.</span>
+              <span data-t="zh" lang="zh-CN">国内最顺手的赞助方式，金额自动填好</span>
+            </p>
+
+            <fieldset class="amounts" id="amounts">
+              <legend class="sr-only">
+                <span data-t="en">Choose an amount</span>
+                <span data-t="zh" lang="zh-CN">选择金额</span>
+              </legend>
+              <span class="amount-pill" aria-hidden="true"></span>
+              <label class="chip is-on"><input type="radio" name="amount" value="5" checked><span class="chip-text">¥5</span></label>
+              <label class="chip"><input type="radio" name="amount" value="20"><span class="chip-text">¥20</span></label>
+              <label class="chip"><input type="radio" name="amount" value="50"><span class="chip-text">¥50</span></label>
+              <label class="chip"><input type="radio" name="amount" value="custom" id="amount-custom"><span class="chip-text"><span data-t="en">Custom</span><span data-t="zh" lang="zh-CN">自定义</span></span></label>
+            </fieldset>
+
+            <div class="custom" id="custom">
+              <label class="custom-label" for="custom-amount">
+                <span data-t="en">Custom amount</span>
+                <span data-t="zh" lang="zh-CN">自定义金额</span>
+              </label>
+              <div class="custom-field">
+                <span aria-hidden="true">¥</span>
+                <input id="custom-amount" type="number" inputmode="decimal" min="1" max="30000" step="1" value="88" autocomplete="off" aria-describedby="custom-note">
+              </div>
+              <p class="custom-note" id="custom-note" role="status"></p>
+            </div>
+
+            <a class="btn btn-primary" id="afdian-go"
+               href="https://ifdian.net/order/create?user_id=20d18af0f2c511f1be5a525400c8052f&amp;custom_price=5.00">
+              <span class="btn-label">
+                <span data-t="en">Pay <span class="amt" data-amt>¥5</span> on Afdian</span>
+                <span data-t="zh" lang="zh-CN">去爱发电支付 <span class="amt" data-amt>¥5</span></span>
+              </span>
+              <svg class="btn-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
+            </a>
+
+            <ul class="trust">
+              <li>
+                <svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+                <span data-t="en">WeChat Pay or Alipay</span>
+                <span data-t="zh" lang="zh-CN">微信支付或支付宝</span>
+              </li>
+              <li>
+                <svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+                <span data-t="en">Afdian account needed</span>
+                <span data-t="zh" lang="zh-CN">需要登录爱发电账号</span>
+              </li>
+              <li>
+                <svg aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+                <span data-t="en">Change the amount any time</span>
+                <span data-t="zh" lang="zh-CN">金额到页面后还能改</span>
+              </li>
+            </ul>
+
+            <div class="why">
+              <p class="why-title">
+                <span data-t="en">Your support becomes</span>
+                <span data-t="zh" lang="zh-CN">你的支持会变成</span>
+              </p>
+              <ul>
+                <li>
+                  <svg aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
+                  <span><b><span data-t="en">More VRAM</span><span data-t="zh" lang="zh-CN">更多显存</span></b><span data-t="en">Bigger models and more size tiers can be tested on real hardware.</span><span data-t="zh" lang="zh-CN">能在真机上测更大的模型、更多体积档位</span></span>
+                </li>
+                <li>
+                  <svg aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
+                  <span><b><span data-t="en">More models</span><span data-t="zh" lang="zh-CN">更多模型</span></b><span data-t="en">New quantized releases, benchmark runs and tools.</span><span data-t="zh" lang="zh-CN">新的量化版本、评测和工具</span></span>
+                </li>
+                <li>
+                  <svg aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
+                  <span><b><span data-t="en">Stays free</span><span data-t="zh" lang="zh-CN">保持免费</span></b><span data-t="en">Models and tools stay public under their licences. Sponsoring is never a requirement.</span><span data-t="zh" lang="zh-CN">模型和工具继续按各自许可证公开，赞助不是门槛</span></span>
+                </li>
+              </ul>
+            </div>
+
+            <a class="quiet-link" href="https://ifdian.net/a/SC117">
+              <span data-t="en">See my Afdian page first</span>
+              <span data-t="zh" lang="zh-CN">先看看我的爱发电主页</span>
+              <svg aria-hidden="true" focusable="false"><use href="#i-out"/></svg>
+            </a>
+          </article>
+        </div>
+
+        <!-- shown instead of the hero line when the screen is too short to keep both -->
+        <p class="reassure reassure--below">
+          <svg class="reassure-icon" aria-hidden="true" focusable="false"><use href="#i-gem"/></svg>
+          <span data-t="en">Everything I release will remain freely available. Support is optional, never required.</span>
+          <span data-t="zh" lang="zh-CN"><span class="nb">我发布的一切都会保持免费，</span><span class="nb">赞助全凭自愿</span></span>
+        </p>
+
+        <p class="sr-only" role="status" aria-live="polite" id="live"></p>
+
+        <noscript>
+          <p class="noscript-note">JavaScript is off, so this page shows English with Ko-fi first. · 未启用 JavaScript，默认显示英文并把 Ko-fi 放在前面</p>
+        </noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="footer-brand" href="../">
+        <img class="footer-mark" src="../assets/brand/117-white.svg" alt="" width="24" height="20">
+        <span>SC117</span>
+      </a>
+      <nav class="footer-links" aria-label="SC117">
+        <a href="https://github.com/Scorp1o117">GitHub</a>
+        <a href="https://huggingface.co/SC117">Hugging Face</a>
+        <a href="https://x.com/Scorp1o_117">X @Scorp1o_117</a>
+      </nav>
+      <p class="footer-note">
+        <span data-t="en">models Apache-2.0 · site MIT</span>
+        <span data-t="zh" lang="zh-CN">模型 Apache-2.0 · 站点 MIT</span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="../assets/support.js" defer></script>
+</body>
+</html>

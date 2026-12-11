@@ -1,0 +1,263 @@
+/* SC117 — /support interactions.
+   Everything is already rendered and ordered by CSS before this file runs (the inline
+   script in <head> decides language and platform order before the first paint).
+   This file only adds the manual controls and the Ko-fi panel's ready state. */
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var STORE = 'sc117.support';
+  /* Verified: this link opens Afdian's checkout for SC117's custom-amount plan with the
+     amount pre-filled (see SUPPORT-PAGE.md). Keep the user_id in sync with the profile. */
+  var ORDER_URL = 'https://ifdian.net/order/create?user_id=20d18af0f2c511f1be5a525400c8052f&custom_price=';
+  var MIN = 1;
+  var MAX = 30000;
+
+  var TEXT = {
+    en: {
+      title: 'Support SC117 — More VRAM · More Models',
+      frame: 'Ko-fi donation panel',
+      first: { cn: 'Afdian', intl: 'Ko-fi' },
+      announced: { cn: 'Afdian is now shown first.', intl: 'Ko-fi is now shown first.' },
+      range: 'Enter an amount between ¥1 and ¥30,000.'
+    },
+    zh: {
+      title: '支持 SC117 — 更多显存 · 更多模型',
+      frame: 'Ko-fi 支付面板',
+      first: { cn: '爱发电', intl: 'Ko-fi' },
+      announced: { cn: '已优先显示爱发电', intl: '已优先显示 Ko-fi' },
+      range: '请输入 1 到 30000 之间的金额'
+    }
+  };
+
+  var frame = document.getElementById('kofi-frame');
+  var langLinks = Array.prototype.slice.call(document.querySelectorAll('[data-set-lang]'));
+  var regionNames = Array.prototype.slice.call(document.querySelectorAll('[data-region-name]'));
+  var swapBtn = document.getElementById('swap');
+  var swapIcon = swapBtn.querySelector('.swap-icon');
+  var grid = document.getElementById('deck-grid');
+  var afdian = document.getElementById('card-afdian');
+  var kofi = document.getElementById('card-kofi');
+  var live = document.getElementById('live');
+  var amounts = document.getElementById('amounts');
+  var radios = Array.prototype.slice.call(amounts.querySelectorAll('input[name="amount"]'));
+  var customInput = document.getElementById('custom-amount');
+  var note = document.getElementById('custom-note');
+  var go = document.getElementById('afdian-go');
+  var amts = Array.prototype.slice.call(document.querySelectorAll('[data-amt]'));
+  var embed = document.getElementById('kofi-embed');
+  var fallback = document.getElementById('kofi-fallback');
+
+  var turns = 0;
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function lang() { return root.getAttribute('data-lang') === 'zh' ? 'zh' : 'en'; }
+  function region() { return root.getAttribute('data-region') === 'cn' ? 'cn' : 'intl'; }
+
+  function save() {
+    try { window.localStorage.setItem(STORE, JSON.stringify({ lang: lang(), region: region() })); } catch (e) {}
+  }
+
+  function cleanUrl() {
+    try { window.history.replaceState(null, '', window.location.pathname); } catch (e) {}
+  }
+
+  /* ---------- language ---------- */
+
+  function applyRegionText() {
+    var r = region();
+    regionNames.forEach(function (el) {
+      el.textContent = TEXT[el.getAttribute('data-region-name')].first[r];
+    });
+  }
+
+  function applyLang(next, persist) {
+    root.setAttribute('data-lang', next);
+    root.setAttribute('lang', next === 'zh' ? 'zh-CN' : 'en');
+    document.title = TEXT[next].title;
+    frame.setAttribute('title', TEXT[next].frame);
+    langLinks.forEach(function (a) {
+      if (a.getAttribute('data-set-lang') === next) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    applyRegionText();
+    setAmount();
+    if (persist) save();
+  }
+
+  langLinks.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      applyLang(a.getAttribute('data-set-lang'), true);
+      cleanUrl();
+    });
+  });
+
+  /* ---------- swap the order of the two cards ---------- */
+
+  /* keep the DOM order equal to the visual order, so Tab follows what the eye sees */
+  function orderDom() {
+    var first = region() === 'cn' ? afdian : kofi;
+    var second = first === afdian ? kofi : afdian;
+    if (grid.firstElementChild !== first) grid.insertBefore(first, second);
+  }
+
+  /* FLIP along a curved path: the two cards travel past each other on opposite arcs */
+  function flip(el, from, dir) {
+    var to = el.getBoundingClientRect();
+    var dx = from.left - to.left;
+    var dy = from.top - to.top;
+    var len = Math.sqrt(dx * dx + dy * dy);
+    if (len < 1 || !el.animate) return;
+    var nx = -dy / len;
+    var ny = dx / len;
+    var bulge = 34 * dir;
+    var cx = dx / 2 + nx * bulge * 2;
+    var cy = dy / 2 + ny * bulge * 2;
+    var frames = [];
+    var steps = 10;
+    for (var i = 0; i <= steps; i++) {
+      var t = i / steps;
+      var u = 1 - t;
+      var x = u * u * dx + 2 * u * t * cx;
+      var y = u * u * dy + 2 * u * t * cy;
+      frames.push({ transform: 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px)' });
+    }
+    el.animate(frames, { duration: 520, easing: 'cubic-bezier(.23,1,.32,1)' });
+  }
+
+  swapBtn.addEventListener('click', function () {
+    var first = region() === 'cn' ? afdian : kofi;
+    var second = first === afdian ? kofi : afdian;
+    var r1 = first.getBoundingClientRect();
+    var r2 = second.getBoundingClientRect();
+    var next = region() === 'cn' ? 'intl' : 'cn';
+
+    root.setAttribute('data-region', next);
+    orderDom();
+    applyRegionText();
+    save();
+    cleanUrl();
+
+    turns += 1;
+    swapIcon.style.transform = 'rotate(' + (turns * 180) + 'deg)';
+    if (!reduceMotion) {
+      first.style.zIndex = '2';
+      flip(first, r1, 1);
+      flip(second, r2, -1);
+      window.setTimeout(function () { first.style.zIndex = ''; }, 580);
+    }
+    live.textContent = TEXT[lang()].announced[next];
+  });
+
+  /* ---------- amount ---------- */
+
+  function checked() { return amounts.querySelector('input[name="amount"]:checked') || radios[0]; }
+
+  function amountValue() {
+    var c = checked();
+    return c.value === 'custom' ? Number(customInput.value) : Number(c.value);
+  }
+
+  function formatAmount(n) {
+    return '¥' + (Math.abs(n - Math.round(n)) < 0.005 ? String(Math.round(n)) : n.toFixed(2));
+  }
+
+  function setAmount() {
+    var c = checked();
+    amounts.style.setProperty('--i', String(radios.indexOf(c)));
+    radios.forEach(function (r) { r.parentNode.classList.toggle('is-on', r === c); });
+    amounts.classList.toggle('is-custom', c.value === 'custom');
+
+    var v = amountValue();
+    if (isFinite(v) && v >= MIN && v <= MAX) {
+      go.href = ORDER_URL + v.toFixed(2);
+      go.removeAttribute('aria-disabled');
+      note.textContent = '';
+      amts.forEach(function (el) { el.textContent = formatAmount(v); });
+    } else {
+      go.setAttribute('aria-disabled', 'true');
+      note.textContent = TEXT[lang()].range;
+      amts.forEach(function (el) { el.textContent = '¥'; });
+    }
+  }
+
+  radios.forEach(function (r) { r.addEventListener('change', setAmount); });
+  customInput.addEventListener('input', setAmount);
+
+  go.addEventListener('click', function (e) {
+    if (go.getAttribute('aria-disabled') !== 'true') return;
+    e.preventDefault();
+    customInput.focus();
+  });
+
+  /* ---------- Ko-fi panel ---------- */
+
+  /* The panel posts a postrobot handshake to its parent once it is up. A blocked or
+     challenged frame never posts, so the timeout below is the failure signal. */
+  var ready = false;
+
+  function markReady() {
+    if (ready) return;
+    ready = true;
+    embed.setAttribute('data-state', 'ready');
+    fallback.hidden = true;
+  }
+
+  window.addEventListener('message', function (e) {
+    if (e.origin === 'https://ko-fi.com') markReady();
+  });
+
+  window.setTimeout(function () {
+    if (ready) return;
+    embed.setAttribute('data-state', 'slow');
+    fallback.hidden = false;
+  }, 9000);
+
+  /* the keyboard focus can go into the panel; mark it so the frame shows a ring */
+  var usingKeyboard = false;
+
+  function syncEmbedFocus() {
+    frame.classList.toggle('is-focused', usingKeyboard && document.activeElement === frame);
+  }
+
+  function syncEmbedFocusSoon() { window.setTimeout(syncEmbedFocus, 0); }
+
+  function isFocusKey(e) { return e.key === 'Tab' || e.key.indexOf('Arrow') === 0; }
+
+  /* Tab from the link above the panel lands inside it. The parent document gets no focus
+     event for that (an iframe matches neither :focus nor :focus-within), so look one step
+     ahead in the tab order and mark the frame before the focus moves. */
+  function tabStops() {
+    return Array.prototype.filter.call(document.querySelectorAll('a[href], button, input, iframe, [tabindex]'), function (el) {
+      if (el.disabled || el.tabIndex < 0) return false;
+      if (el.type === 'radio' && !el.checked) return false;
+      return el.getClientRects().length > 0;
+    });
+  }
+
+  function tabLandsInFrame(e) {
+    if (e.key !== 'Tab' || e.altKey || e.ctrlKey || e.metaKey) return false;
+    var stops = tabStops();
+    var i = stops.indexOf(document.activeElement);
+    if (i < 0) return false;
+    return stops[e.shiftKey ? i - 1 : i + 1] === frame;
+  }
+
+  window.addEventListener('keydown', function (e) {
+    if (!isFocusKey(e)) return;
+    usingKeyboard = true;
+    if (tabLandsInFrame(e)) frame.classList.add('is-focused');
+    else syncEmbedFocusSoon();
+  }, true);
+
+  window.addEventListener('pointerdown', function () { usingKeyboard = false; syncEmbedFocusSoon(); }, true);
+  document.addEventListener('focusin', syncEmbedFocus);
+  document.addEventListener('focusout', syncEmbedFocusSoon);
+
+  /* ---------- init ---------- */
+
+  orderDom();
+  applyLang(lang(), false);
+})();

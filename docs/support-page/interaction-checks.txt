@@ -1,0 +1,43 @@
+PASS detect en-US / America/New_York  → {"lang":"en","region":"intl","htmlLang":"en"}
+PASS detect zh-CN / Asia/Shanghai  → {"lang":"zh","region":"cn","htmlLang":"zh-CN"}
+PASS detect en-US / Asia/Shanghai  → {"lang":"zh","region":"cn","htmlLang":"zh-CN"}
+PASS detect zh-TW / America/New_York  → {"lang":"zh","region":"cn","htmlLang":"zh-CN"}
+PASS detect en-GB / Europe/London  → {"lang":"en","region":"intl","htmlLang":"en"}
+PASS detect ja-JP / Asia/Tokyo  → {"lang":"en","region":"intl","htmlLang":"en"}
+PASS detect en-US / Asia/Hong_Kong  → {"lang":"zh","region":"cn","htmlLang":"zh-CN"}
+PASS detect en-US / Asia/Taipei  → {"lang":"zh","region":"cn","htmlLang":"zh-CN"}
+PASS detect en-US / Asia/Singapore  → {"lang":"en","region":"intl","htmlLang":"en"}
+PASS detect fr-FR / Europe/Paris  → {"lang":"en","region":"intl","htmlLang":"en"}
+PASS swap flips region  → {"before":"intl","after":"cn"}
+PASS swap changes visual order  → {"before":"kofi-left","after":"afdian-left"}
+PASS swap changes DOM order  → "card-afdian,card-kofi"
+PASS swap updates hint  → "Showing first: Afdian"
+PASS swap announces  → "Afdian is now shown first."
+PASS swap persists  → "{\"lang\":\"en\",\"region\":\"cn\"}"
+PASS swap cleans url  → "http://localhost:4606/support/"
+PASS swap animates (cards moved mid-flight)  → [{"id":"card-afdian","x":191,"y":283},{"id":"card-kofi","x":710,"y":283}]
+PASS choice survives reload  → "cn"
+PASS default amount ¥5  → {"href":"https://ifdian.net/order/create?user_id=20d18af0f2c511f1be5a525400c8052f&custom_price=5.00","amt":"¥5|¥5"}
+PASS chip ¥20 updates link and label  → {"href":"https://ifdian.net/order/create?user_id=20d18af0f2c511f1be5a525400c8052f&custom_price=20.00","amt":"¥20|¥20","i":"1"}
+PASS custom chip reveals the field  → {"customShown":true,"i":"3"}
+PASS custom 88 → link  → {"href":"https://ifdian.net/order/create?user_id=20d18af0f2c511f1be5a525400c8052f&custom_price=88.00","amt":"¥88|¥88"}
+PASS custom 0 → disabled + message  → {"disabled":"true","note":"请输入 1 到 30000 之间的金额"}
+PASS invalid amount: no navigation, focus on input  → {"navigated":false,"focusId":"custom-amount"}
+PASS custom 40000 → disabled  → "请输入 1 到 30000 之间的金额"
+PASS custom 12.5 → ¥12.50  → {"href":"https://ifdian.net/order/create?user_id=20d18af0f2c511f1be5a525400c8052f&custom_price=12.50","amt":"¥12.50|¥12.50"}
+PASS language switch → zh  → {"title":"支持 SC117 — 更多显存 · 更多模型","frameTitle":"Ko-fi 支付面板","current":"true,-"}
+PASS language switch keeps region  → "intl"
+PASS language switch cleans url  → "http://localhost:4606/support/"
+PASS language switch persists  → "{\"lang\":\"zh\",\"region\":\"intl\"}"
+PASS url params beat storage  → {"lang":"en","region":"cn"}
+PASS payment links open in the same tab  → [{"href":"https://ifdian.net/order/create?user_id=","target":null,"rel":null},{"href":"https://ifdian.net/a/SC117","target":null,"rel":null},{"href":"https://ko-fi.com/sc117","target":null,"rel":null},{"href":"https://ko-fi.com/sc117","target":null,"rel":null}]
+PASS tab order follows the visual order (focus never jumps back up)  → "skip:8 | brand:8 | lang-link:8 | lang-link:8 | swap:236 | quiet-link card-head-lin:305 | :424 | afdian-go:488 | quiet-link:699 | footer-brand:842 | GitHub:830 | Hugging Face:830 | X @Scorp1o_117:830"
+PASS every focused control shows a ring  → []
+PASS arrow keys move the amount selection  → {"i":"1","href":"https://ifdian.net/order/create?user_id=20d18af0f2c511f1be5a525400c8052f&custom_price=20.00"}
+PASS no-JS: page keeps the no-js class and English default  → "no-js"
+PASS no-JS: noscript note present  → true
+PASS no-JS: both cards and the plain links are in the HTML  → true
+PASS reduced motion: swap is instant  → {"region":"cn","afdianX":170}
+PASS reduced motion: ambient animation off  → {"spark":"none","pill":"1e-05s"}
+
+41/41 passed

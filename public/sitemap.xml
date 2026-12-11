@@ -13,4 +13,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://sc117.org/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sc117.org/"/>
   </url>
+  <url>
+    <loc>https://sc117.org/support/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sc117.org/support/?lang=zh"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sc117.org/support/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sc117.org/support/"/>
+  </url>
 </urlset>
