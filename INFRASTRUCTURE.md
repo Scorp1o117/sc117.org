@@ -60,7 +60,7 @@ Expected serving behaviour, verified with `curl -I` on 2026-12-08:
 | `https://sc117.org/nope-test` | `404` (Worker assets `not_found_handling: none`) |
 | `http://sc117.org/` | `301 → https://sc117.org/` (Always Use HTTPS) |
 | `https://www.sc117.org/zh/?a=1&b=2` | `301 → https://sc117.org/zh/?a=1&b=2` (path + query preserved) |
-| `workers.dev hostname` | `404` — the `workers.dev` subdomain is disabled; the site is only on the custom domain |
+| `workers.dev` hostname of the Worker | `404` — the `workers.dev` subdomain is disabled; the site is only on the custom domain |
 | `https://plinth.sc117.org/` | `200` from `Server: GitHub.com` |
 | `https://bench.sc117.org/` | `200` from `Server: GitHub.com` |
 | `http://plinth.sc117.org/`, `http://bench.sc117.org/` | `301 → https://…` (GitHub "Enforce HTTPS") |
@@ -496,14 +496,16 @@ Recorded honestly so the next person does not have to rediscover them:
 
 **Receiving — Cloudflare Email Routing (free, unlimited).** The apex MX records are
 `route1/2/3.mx.cloudflare.net` (priorities 77/69/67), created by Email Routing. There is one
-verified destination, the owner's Gmail, and a few literal rules forward to it:
+verified destination, the owner's Gmail, and a few literal forwarding rules. Two of the
+addresses are public (listed here and on the site footer); the private ones (personal use and
+aliases) are deliberately **not** written down in this public repository:
 
 | Address | Rule |
 |---|---|
 | `contact@sc117.org` | forward to the owner's Gmail — the public/official contact, also on the site footer |
 | `dev@sc117.org` | forward — the publicly listed developer address (site footer) |
 
-Catch-all is **disabled** on purpose: only the listed addresses accept mail.
+Catch-all is **disabled** on purpose: only the configured addresses accept mail.
 
 **Sending — Resend (free tier: 3,000 emails/month, 100/day).** The domain `sc117.org` is verified
 in Resend (region us-east-1) with three records this repository manages:
@@ -523,9 +525,9 @@ Resend → API Keys.
 DMARC: `_dmarc` = `v=DMARC1; p=none; rua=mailto:contact@sc117.org; adkim=r; aspf=r`. Cloudflare's
 Email Routing also publishes `cf2024-1._domainkey`.
 
-**Verified 2026-12-08:** three test messages sent through the Resend API from
-`contact@sc117.org` to `dev@`, `contact@` and `me@` all reported `delivered` and all three landed
-in the destination Gmail, which proves both directions in one shot.
+**Verified 2026-12-08:** test messages sent through the Resend API from
+`contact@sc117.org` to `dev@`, `contact@` and the private addresses all reported `delivered`
+and all landed in the destination Gmail, which proves both directions in one shot.
 
 > Do not add an MX record for a third-party mail host at the apex while Email Routing is enabled:
 > it replaces Cloudflare's MX records and stops delivery.

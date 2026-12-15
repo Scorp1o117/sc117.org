@@ -2,7 +2,7 @@
 
 方向 **A · 基座**。配色**保持 Plinth 的 Basalt 不动**（纸色 + 近黑 + 赭红），只把 `117-brand-pack` 的**主标志**引进来。内容、令牌、结构、验收都在这里；实现时不得自行改文案或加板块。
 
-品牌来源：`the 117-brand-pack folder`，已复制到 `public/assets/brand/`（原文件不动）。
+品牌来源：`117-brand-pack`（主人本机的品牌素材目录，产物已复制到 `public/assets/brand/`，原文件不动）。
 
 ## 0. 产出结构
 
