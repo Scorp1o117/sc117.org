@@ -91,6 +91,8 @@
       <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.6 4.6L19 7.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-gem" viewBox="0 0 24 24"><path d="M12 3l7 9-7 9-7-9z"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15.5V6.5A2.5 2.5 0 0 1 7.5 4H15"/></symbol>
+      <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4.5l8.5 15h-17z"/><path d="M12 10.5v4"/><path d="M12 17.4v.2"/></symbol>
     </defs>
   </svg>
 
@@ -398,6 +400,118 @@
               <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-out"/></svg>
             </a>
           </article>
+
+          <!-- Crypto: one address per chain, behind three tabs. The addresses are never written in
+               this file: support.js renders the text, the copy button and the QR code from the one
+               constant in ../assets/support-crypto.js, so the three can never drift apart. The
+               card never takes the first slot — the region still decides that between Ko-fi and
+               爱发电. -->
+          <article class="card card--crypto glass" id="card-crypto" aria-labelledby="crypto-title">
+            <header class="card-head">
+              <h3 id="crypto-title" class="card-title">
+                <span data-t="en">Crypto</span>
+                <span data-t="zh" lang="zh-CN">加密货币</span>
+              </h3>
+            </header>
+
+            <p class="card-lede">
+              <span data-t="en">Send straight to my wallet — no account needed.</span>
+              <span data-t="zh" lang="zh-CN">直接转到我的钱包，不需要账号</span>
+            </p>
+
+            <div class="tabs" role="tablist" aria-labelledby="crypto-title">
+              <span class="tabs-pill" aria-hidden="true"></span>
+              <button class="tab" type="button" role="tab" id="tab-evm" aria-controls="panel-evm" aria-selected="true" data-chain="evm">EVM</button>
+              <button class="tab" type="button" role="tab" id="tab-solana" aria-controls="panel-solana" aria-selected="false" data-chain="solana" tabindex="-1">Solana</button>
+              <button class="tab" type="button" role="tab" id="tab-bitcoin" aria-controls="panel-bitcoin" aria-selected="false" data-chain="bitcoin" tabindex="-1">Bitcoin</button>
+            </div>
+
+            <div class="crypto-panels">
+              <section class="crypto-panel is-on" role="tabpanel" id="panel-evm" aria-labelledby="tab-evm" data-chain="evm">
+                <div class="crypto-body">
+                  <p class="crypto-net">
+                    <span data-t="en">Only USDC, USDT and ETH on <b>Ethereum, Base, Arbitrum and BNB Chain</b>.</span>
+                    <span data-t="zh" lang="zh-CN">只收 <b>Ethereum、Base、Arbitrum、BNB Chain</b> 上的 USDC、USDT、ETH</span>
+                  </p>
+                  <p class="crypto-warn">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-warn"/></svg>
+                    <span data-t="en">Check the network before you send: coins sent on the wrong network cannot be recovered. Do not send from other networks such as Tron.</span>
+                    <span data-t="zh" lang="zh-CN">请确认网络正确，打错网络的币无法找回；不要从 Tron 等其他网络发送。</span>
+                  </p>
+                  <code class="addr" data-addr></code>
+                  <button class="copy" type="button" data-copy>
+                    <span class="copy-label" data-state="idle">
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>
+                      <span data-t="en">Copy address</span>
+                      <span data-t="zh" lang="zh-CN">复制地址</span>
+                    </span>
+                    <span class="copy-label" data-state="done" aria-hidden="true">
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+                      <span data-t="en">Copied</span>
+                      <span data-t="zh" lang="zh-CN">已复制</span>
+                    </span>
+                  </button>
+                </div>
+                <div class="crypto-qr" data-qr role="img"></div>
+              </section>
+
+              <section class="crypto-panel" role="tabpanel" id="panel-solana" aria-labelledby="tab-solana" data-chain="solana">
+                <div class="crypto-body">
+                  <p class="crypto-net">
+                    <span data-t="en">Only USDC and SOL on <b>Solana</b>.</span>
+                    <span data-t="zh" lang="zh-CN">只收 <b>Solana</b> 上的 USDC、SOL</span>
+                  </p>
+                  <p class="crypto-warn">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-warn"/></svg>
+                    <span data-t="en">Check the network before you send: coins sent on the wrong network cannot be recovered. Do not send from other networks such as Tron.</span>
+                    <span data-t="zh" lang="zh-CN">请确认网络正确，打错网络的币无法找回；不要从 Tron 等其他网络发送。</span>
+                  </p>
+                  <code class="addr" data-addr></code>
+                  <button class="copy" type="button" data-copy>
+                    <span class="copy-label" data-state="idle">
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>
+                      <span data-t="en">Copy address</span>
+                      <span data-t="zh" lang="zh-CN">复制地址</span>
+                    </span>
+                    <span class="copy-label" data-state="done" aria-hidden="true">
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+                      <span data-t="en">Copied</span>
+                      <span data-t="zh" lang="zh-CN">已复制</span>
+                    </span>
+                  </button>
+                </div>
+                <div class="crypto-qr" data-qr role="img"></div>
+              </section>
+
+              <section class="crypto-panel" role="tabpanel" id="panel-bitcoin" aria-labelledby="tab-bitcoin" data-chain="bitcoin">
+                <div class="crypto-body">
+                  <p class="crypto-net">
+                    <span data-t="en">Only BTC on the <b>Bitcoin mainnet</b>.</span>
+                    <span data-t="zh" lang="zh-CN">只收<b>比特币主网</b>的 BTC</span>
+                  </p>
+                  <p class="crypto-warn">
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-warn"/></svg>
+                    <span data-t="en">Check the network before you send: coins sent on the wrong network cannot be recovered. Do not send from other networks such as Tron.</span>
+                    <span data-t="zh" lang="zh-CN">请确认网络正确，打错网络的币无法找回；不要从 Tron 等其他网络发送。</span>
+                  </p>
+                  <code class="addr" data-addr></code>
+                  <button class="copy" type="button" data-copy>
+                    <span class="copy-label" data-state="idle">
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>
+                      <span data-t="en">Copy address</span>
+                      <span data-t="zh" lang="zh-CN">复制地址</span>
+                    </span>
+                    <span class="copy-label" data-state="done" aria-hidden="true">
+                      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
+                      <span data-t="en">Copied</span>
+                      <span data-t="zh" lang="zh-CN">已复制</span>
+                    </span>
+                  </button>
+                </div>
+                <div class="crypto-qr" data-qr role="img"></div>
+              </section>
+            </div>
+          </article>
         </div>
 
         <!-- shown instead of the title block's line when the screen is too short to keep both -->
@@ -434,6 +548,10 @@
     </div>
   </footer>
 
+  <!-- the addresses and the QR encoder are first-party files: no third-party request is made for
+       either, and support.js renders the crypto card from them -->
+  <script src="../assets/support-crypto.js" defer></script>
+  <script src="../assets/support-qr.js" defer></script>
   <script src="../assets/support.js" defer></script>
 </body>
 </html>

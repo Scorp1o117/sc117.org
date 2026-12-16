@@ -352,6 +352,8 @@ html[data-region="cn"] .card--afdian { order: 1; }
 html[data-region="cn"] .card--kofi { order: 2; }
 html[data-region="intl"] .card--kofi { order: 1; }
 html[data-region="intl"] .card--afdian { order: 2; }
+/* crypto never takes the first slot: the region still decides that between the other two */
+.card--crypto { order: 3; }
 
 /* ---------- full-bleed sky ----------
    assets/support/sky-wide-*.{avif,webp}: one picture in six sizes, made for this page — the 117
@@ -1257,6 +1259,236 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
   font-size: 12.5px;
 }
 
+/* ---------- crypto card ----------
+   The third way to support, always last and never carrying the badge or the selected edge. The
+   address text, the copy button and the QR code are rendered by support.js from the one constant
+   in support-crypto.js, so the card stays out of sight until they are in place — it keeps its box
+   meanwhile, so nothing below it moves — and then fades in. */
+
+.card--crypto {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--motion-short) var(--motion-ease-enter),
+              visibility 0s linear var(--motion-short),
+              background-color var(--t-base), border-color var(--t-base), transform var(--t-release);
+}
+
+.card--crypto.is-ready {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--motion-short) var(--motion-ease-enter),
+              visibility 0s linear 0s,
+              background-color var(--t-base), border-color var(--t-base), transform var(--t-release);
+}
+
+/* without the script there is no address to show, so the card is not shown at all */
+.no-js .card--crypto { display: none; }
+
+/* no sticker in this card's corner, so nothing has to be kept clear of one */
+.card--crypto .card-head { padding-right: 0; }
+.card--crypto .card-lede::before { display: none; }
+
+/* the app's segmented control again: one capsule track, and a single surface that glides to the
+   chosen tab instead of a background appearing under it */
+.tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding: 4px;
+  border-radius: var(--radius-full);
+  background: var(--color-chip);
+}
+
+.tab {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text);
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: color var(--t-select), opacity var(--t-fast), transform var(--t-release);
+}
+
+.tab[aria-selected="true"] { color: var(--color-ink); font-weight: 700; }
+
+.tab:active {
+  opacity: var(--motion-press-opacity);
+  transform: scale(var(--motion-press-scale));
+  transition-duration: var(--motion-instant);
+  transition-timing-function: var(--motion-ease-exit);
+}
+
+.tabs-pill {
+  position: absolute;
+  z-index: 0;
+  top: 4px;
+  left: 4px;
+  width: calc((100% - 12px) / 3);
+  height: 48px;
+  border-radius: var(--radius-full);
+  background: var(--color-pebble);
+  transform: translateX(calc(var(--i, 0) * (100% + 2px)));
+  transition: transform var(--motion-base) var(--motion-spring-selection);
+}
+
+/* the three panels share one grid cell, so the card keeps the height of the tallest of them and
+   a tab change moves nothing: the one that comes in fades in while the one that goes fades out */
+.crypto-panels { display: grid; }
+
+.crypto-panel {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(var(--motion-shift-xs));
+  transition: opacity var(--motion-short) var(--motion-ease-exit),
+              transform var(--motion-short) var(--motion-ease-exit),
+              visibility 0s linear var(--motion-short);
+}
+
+.crypto-panel.is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity var(--motion-short) var(--motion-ease-enter),
+              transform var(--motion-short) var(--motion-ease-enter),
+              visibility 0s linear 0s;
+}
+
+.crypto-body { display: grid; gap: 10px; min-width: 0; }
+
+/* what is accepted, stated plainly: this is the line a visitor has to read before sending */
+.crypto-net {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-day-box);
+  background: var(--color-chip);
+  color: var(--color-ink);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.crypto-net b { font-weight: 700; }
+
+.crypto-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  color: var(--color-text);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.crypto-warn svg { width: 16px; height: 16px; margin-top: 2px; color: var(--color-ink); }
+
+/* the whole address, in the page's monospace face, wrapping inside the card and selectable by
+   hand (nothing here may ever switch selection off) */
+.addr {
+  display: block;
+  padding: 10px 12px;
+  border: var(--layout-outline-w) solid var(--color-outline);
+  border-radius: var(--radius-day-box);
+  background: var(--color-pebble);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* the app's small outline capsule; the two labels share one cell, so the button is as wide as
+   the wider of them and swapping them moves nothing */
+.copy {
+  display: inline-grid;
+  justify-self: start;
+  align-items: center;
+  justify-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: var(--layout-outline-w) solid var(--color-outline);
+  border-radius: var(--radius-full);
+  background: var(--color-pebble);
+  color: var(--color-ink);
+  font: var(--type-meta);
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast), opacity var(--t-fast), transform var(--t-release);
+}
+
+.copy-label {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity var(--motion-short) var(--motion-ease-exit), transform var(--motion-short) var(--motion-ease-exit);
+}
+
+.copy-label svg { width: 16px; height: 16px; }
+
+.copy-label[data-state="done"] {
+  opacity: 0;
+  transform: translateY(var(--motion-shift-xs));
+}
+
+.copy.is-copied { border-color: var(--color-ink); }
+
+.copy.is-copied .copy-label[data-state="idle"] {
+  opacity: 0;
+  transform: translateY(calc(var(--motion-shift-xs) * -1));
+}
+
+.copy.is-copied .copy-label[data-state="done"] {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--motion-short) var(--motion-ease-enter), transform var(--motion-short) var(--motion-ease-enter);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .copy:hover { background: var(--color-hover); border-color: var(--color-ink); }
+}
+
+.copy:active {
+  opacity: var(--motion-press-opacity);
+  transform: scale(var(--motion-press-scale));
+  transition-duration: var(--motion-instant);
+  transition-timing-function: var(--motion-ease-exit);
+}
+
+/* the quiet zone is the white box: the encoder writes the address and nothing else */
+.crypto-qr {
+  width: 168px;
+  height: 168px;
+  padding: 8px;
+  border: var(--layout-hairline) solid var(--color-hairline);
+  border-radius: var(--radius-day-box);
+  background: var(--color-pebble);
+}
+
+.crypto-qr svg { display: block; width: 100%; height: 100%; }
+
+.crypto-qr path { fill: var(--color-ink); shape-rendering: crispEdges; }
+
 /* ---------- footer ---------- */
 
 .site-footer {
@@ -1425,6 +1657,9 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
   .spark--a { top: -11px; left: -9px; width: 22px; height: 22px; }
   .spark--b { top: auto; bottom: -9px; right: 16%; width: 14px; height: 14px; }
   .spark--c { display: block; top: 44%; right: -10px; width: 16px; height: 16px; }
+
+  /* the address and the QR side by side, the QR as wide as it is tall */
+  .crypto-panel { grid-template-columns: minmax(0, 1fr) auto; gap: 12px 20px; }
 }
 
 /* the eyebrow shares its row with the hint; below this width there is no room for both */
@@ -1447,6 +1682,10 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
     gap: 22px;
     align-items: stretch;
   }
+
+  /* the third card runs under both of the others, so the two that can come first keep their
+     boxes and their pay controls where they were */
+  .card--crypto { grid-column: 1 / -1; }
 }
 
 /* narrower desktop windows: the cards stack in the right column, where they have room */
@@ -1552,10 +1791,10 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
   html { scroll-behavior: auto; }
 
   /* a press is still answered, without the scale */
-  .btn:active, .swap:active, .lang-link:active, .chip input:active + .chip-text { transform: none; }
+  .btn:active, .swap:active, .lang-link:active, .chip input:active + .chip-text, .tab:active, .copy:active { transform: none; }
 
   /* nothing travels: the marker, the swap icon and the skip link change state where they are */
-  .amount-pill, .swap-icon, .skip { transition: none; }
+  .amount-pill, .tabs-pill, .swap-icon, .skip { transition: none; }
 
   /* the ambient loops stop; the sky stays put */
   .spark { animation: none; opacity: .6; }

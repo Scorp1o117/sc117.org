@@ -23,14 +23,18 @@
       frame: 'Ko-fi donation panel',
       first: { cn: 'Afdian', intl: 'Ko-fi' },
       announced: { cn: 'Afdian is now shown first.', intl: 'Ko-fi is now shown first.' },
-      range: 'Enter an amount between ¥1 and ¥30,000.'
+      range: 'Enter an amount between ¥1 and ¥30,000.',
+      qr: 'QR code for the address above',
+      copied: 'Address copied'
     },
     zh: {
       title: '支持 SC117 — 更多显存 · 更多模型',
       frame: 'Ko-fi 支付面板',
       first: { cn: '爱发电', intl: 'Ko-fi' },
       announced: { cn: '已优先显示爱发电', intl: '已优先显示 Ko-fi' },
-      range: '请输入 1 到 30000 之间的金额'
+      range: '请输入 1 到 30000 之间的金额',
+      qr: '上方地址的二维码',
+      copied: '地址已复制'
     }
   };
 
@@ -52,6 +56,7 @@
   var amts = Array.prototype.slice.call(document.querySelectorAll('[data-amt]'));
   var embed = document.getElementById('kofi-embed');
   var fallback = document.getElementById('kofi-fallback');
+  var cryptoCard = document.getElementById('card-crypto');
 
   var turns = 0;
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -103,6 +108,7 @@
       else a.removeAttribute('aria-current');
     });
     applyRegionText();
+    applyCryptoText();
     setAmount();
     if (persist) save();
   }
@@ -221,6 +227,138 @@
     customInput.focus();
   });
 
+  /* ---------- crypto card ---------- */
+
+  /* The three addresses are written once, in support-crypto.js. The text on the card, what the
+     copy button puts on the clipboard and what the QR code encodes are all taken from there, so
+     they cannot drift apart. The QR is drawn here from the local encoder (support-qr.js): no
+     request leaves the page. */
+  var ADDRESSES = window.SC117_CRYPTO || null;
+  var tabStrip = cryptoCard ? cryptoCard.querySelector('.tabs') : null;
+  var tabs = tabStrip ? Array.prototype.slice.call(tabStrip.querySelectorAll('[role="tab"]')) : [];
+  var panels = cryptoCard ? Array.prototype.slice.call(cryptoCard.querySelectorAll('[role="tabpanel"]')) : [];
+  var qrBoxes = cryptoCard ? Array.prototype.slice.call(cryptoCard.querySelectorAll('[data-qr]')) : [];
+  var copiedBtn = null;
+  var copiedTimer = 0;
+
+  function chainOf(el) { return el.getAttribute('data-chain'); }
+
+  function applyCryptoText() {
+    qrBoxes.forEach(function (box) { box.setAttribute('aria-label', TEXT[lang()].qr); });
+  }
+
+  function renderQr(box, text) {
+    var qr = window.qrcode(0, 'M');
+    qr.addData(text);
+    qr.make();
+    var count = qr.getModuleCount(), quiet = 4, side = count + quiet * 2, d = '';
+    for (var r = 0; r < count; r++) {
+      for (var c = 0; c < count; c++) {
+        if (qr.isDark(r, c)) d += 'M' + (c + quiet) + ' ' + (r + quiet) + 'h1v1h-1z';
+      }
+    }
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + side + ' ' + side);
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    var path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', d);
+    svg.appendChild(path);
+    box.appendChild(svg);
+  }
+
+  function selectTab(next, focus) {
+    var chain = chainOf(next);
+    tabs.forEach(function (tab) {
+      var on = tab === next;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function (panel) { panel.classList.toggle('is-on', chainOf(panel) === chain); });
+    tabStrip.style.setProperty('--i', String(tabs.indexOf(next)));
+    if (focus) next.focus();
+  }
+
+  function onTabsKeydown(e) {
+    var i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    var next = null;
+    if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+    else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+    else if (e.key === 'Home') next = tabs[0];
+    else if (e.key === 'End') next = tabs[tabs.length - 1];
+    if (!next) return;
+    e.preventDefault();
+    selectTab(next, true);
+  }
+
+  /* the clipboard API where it exists, the old selection copy where it does not */
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var field = document.createElement('textarea');
+      field.value = text;
+      field.setAttribute('readonly', '');
+      field.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(field);
+      field.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(field);
+      if (ok) resolve(); else reject(new Error('copy'));
+    });
+  }
+
+  function setCopied(btn, on) {
+    btn.classList.toggle('is-copied', on);
+    btn.querySelector('[data-state="idle"]').setAttribute('aria-hidden', on ? 'true' : 'false');
+    btn.querySelector('[data-state="done"]').setAttribute('aria-hidden', on ? 'false' : 'true');
+  }
+
+  function markCopied(btn) {
+    if (copiedBtn && copiedBtn !== btn) setCopied(copiedBtn, false);
+    copiedBtn = btn;
+    setCopied(btn, true);
+    live.textContent = TEXT[lang()].copied;
+    window.clearTimeout(copiedTimer);
+    copiedTimer = window.setTimeout(function () {
+      setCopied(btn, false);
+      if (copiedBtn === btn) copiedBtn = null;
+    }, 2000);
+  }
+
+  function wireCopy(btn, panel, text) {
+    btn.addEventListener('click', function () {
+      copyText(text).then(function () {
+        markCopied(btn);
+      }, function () {
+        /* no clipboard access: leave the address selected, so it can still be copied by hand */
+        var range = document.createRange();
+        range.selectNodeContents(panel.querySelector('[data-addr]'));
+        var selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+      });
+    });
+  }
+
+  function setupCrypto() {
+    if (!cryptoCard || !ADDRESSES || !window.qrcode) return;
+    panels.forEach(function (panel) {
+      var text = ADDRESSES[chainOf(panel)];
+      panel.querySelector('[data-addr]').textContent = text;
+      renderQr(panel.querySelector('[data-qr]'), text);
+      wireCopy(panel.querySelector('[data-copy]'), panel, text);
+    });
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () { selectTab(tab, false); });
+    });
+    tabStrip.addEventListener('keydown', onTabsKeydown);
+    /* everything the card shows is in place, so it can come into view */
+    cryptoCard.classList.add('is-ready');
+  }
+
   /* ---------- Ko-fi panel ---------- */
 
   /* The panel posts a postrobot handshake to its parent once it is up. A blocked or
@@ -330,5 +468,6 @@
   /* ---------- init ---------- */
 
   orderDom();
+  setupCrypto();
   applyLang(lang(), false);
 })();
