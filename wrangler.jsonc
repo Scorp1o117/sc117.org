@@ -16,16 +16,13 @@
   },
   "routes": [
     { "pattern": "sc117.org", "custom_domain": true }
-  ]
+  ],
 
-  // Supporters list storage. Until the database exists and its id is filled in here the
-  // supporters endpoints answer 503 and the rest of the site is untouched.
-  //   npx wrangler d1 create sc117-supporters
-  //   npx wrangler d1 execute sc117-supporters --remote --file=src/supporters/schema.sql
-  // "d1_databases": [
-  //   { "binding": "DB", "database_name": "sc117-supporters", "database_id": "<from the create command>" }
-  // ],
+  // Supporters list storage (schema: src/supporters/schema.sql, loaded 2026-12-16).
+  "d1_databases": [
+    { "binding": "DB", "database_name": "sc117-supporters", "database_id": "04070f84-031c-405c-b85b-dd41988ce766" }
+  ],
 
   // Afdian backfill: pulls orders a missed webhook did not deliver.
-  // "triggers": { "crons": ["23 4 * * *"] }
+  "triggers": { "crons": ["23 4 * * *"] }
 }
