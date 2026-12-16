@@ -177,6 +177,38 @@ test("an unsigned push for an order the API does not have is refused and nothing
   assert.equal((await db.prepare("SELECT * FROM supporters").all()).results.length, 0);
 });
 
+test("a signed push for an order the API does not have is refused (another creator's order replayed)", async () => {
+  const key = await keyPair();
+  const db = memoryD1();
+  const env = { AFDIAN_USER_ID: "creator-1", AFDIAN_TOKEN: "secret", AFDIAN_WEBHOOK_PUBLIC_KEY: key.pem, DB: db };
+  const signed = await signedOrder({}, key);
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = afdianFetch({ [`/api/open/query-order:${signed.out_trade_no}`]: { list: [] } });
+  try {
+    const response = await handleAfdianWebhook(pushRequest(signed), env);
+    assert.equal(response.status, 400);
+    assert.deepEqual(await response.json(), { ec: 400, em: "order not found" });
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+  assert.equal((await db.prepare("SELECT * FROM supporters").all()).results.length, 0);
+});
+
+test("a signed push is still stored when the API cannot be reached", async () => {
+  const key = await keyPair();
+  const db = memoryD1();
+  const env = { AFDIAN_USER_ID: "creator-1", AFDIAN_TOKEN: "secret", AFDIAN_WEBHOOK_PUBLIC_KEY: key.pem, DB: db };
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async () => { throw new Error("network down"); };
+  try {
+    const response = await handleAfdianWebhook(pushRequest(await signedOrder({}, key)), env);
+    assert.equal(response.status, 200);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+  assert.equal((await db.prepare("SELECT * FROM supporters").all()).results.length, 1);
+});
+
 test("Afdian's own test order is acknowledged and never stored", async () => {
   const db = memoryD1();
   const response = await handleAfdianWebhook(pushRequest(order({ out_trade_no: TEST_ORDER })), { DB: db });

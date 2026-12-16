@@ -113,13 +113,18 @@ export async function handleAfdianWebhook(request, env) {
     let names = new Map();
     if (hasApi) {
       let found = null;
+      let looked = false;
       try {
         found = await afdianOrder(env, order.out_trade_no);
+        looked = true;
       } catch (error) {
         // an unsigned push is only proven by that lookup, so a failed lookup has to fail the push
         if (!signed) throw error;
       }
-      if (!found && !signed) return reply(400, "order not found");
+      // when the API answered, the order has to be one of ours, signed or not: a signed order
+      // from another creator's page replayed here is refused (a missed push comes back in the
+      // nightly backfill)
+      if (!found && (looked || !signed)) return reply(400, "order not found");
       if (found) full = { ...order, ...found };
       try {
         names = await afdianSponsorNames(env, { maxPages: 5 });
