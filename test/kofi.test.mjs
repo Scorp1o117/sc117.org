@@ -32,7 +32,7 @@ async function rows(db) {
   return (await db.prepare("SELECT * FROM supporters").all()).results;
 }
 
-test("a push with the right verification token is stored as a pending entry", async () => {
+test("a push with the right verification token is listed at once, without review", async () => {
   const db = memoryD1();
   const response = await handleKofiWebhook(push(), { KOFI_VERIFICATION_TOKEN: TOKEN, DB: db });
   assert.equal(response.status, 200);
@@ -47,7 +47,7 @@ test("a push with the right verification token is stored as a pending entry", as
   assert.equal(stored[0].amount, "5.00");
   assert.equal(stored[0].currency, "USD");
   assert.equal(stored[0].channel, "Ko-fi");
-  assert.equal(stored[0].status, "pending");
+  assert.equal(stored[0].status, "approved");
   assert.equal(stored[0].occurred_at, Date.parse("2026-07-05T14:22:31Z"));
 });
 
@@ -75,14 +75,18 @@ test("without a configured token the endpoint answers 503 and stores nothing", a
   assert.equal(response.status, 503);
 });
 
-test("only public donations and membership payments are kept", async () => {
+test("a private donation is listed without its message, and a shop order is not listed", async () => {
   const db = memoryD1();
   const env = { KOFI_VERIFICATION_TOKEN: TOKEN, DB: db };
   const priv = await handleKofiWebhook(push({ is_public: false }), env);
-  assert.deepEqual(await priv.json(), { ok: true, skipped: "not public" });
+  assert.deepEqual(await priv.json(), { ok: true, inserted: true });
   const shop = await handleKofiWebhook(push({ type: "Shop Order", kofi_transaction_id: "shop-1" }), env);
   assert.deepEqual(await shop.json(), { ok: true, skipped: "not a donation" });
-  assert.equal((await rows(db)).length, 0);
+  const stored = await rows(db);
+  assert.equal(stored.length, 1);
+  assert.equal(stored[0].display_name, "Jo Example");
+  assert.equal(stored[0].message, "");
+  assert.equal(stored[0].status, "approved");
 });
 
 test("the JSON body is read as well as the documented form field", async () => {

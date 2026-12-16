@@ -108,7 +108,7 @@ test("the platform public key in the source is a usable RSA key", async () => {
   assert.equal(key.algorithm.name, "RSASSA-PKCS1-v1_5");
 });
 
-test("a signed push is stored as a pending entry", async () => {
+test("a signed push is listed at once, without review", async () => {
   const key = await keyPair();
   const db = memoryD1();
   const env = { AFDIAN_USER_ID: "creator-1", AFDIAN_WEBHOOK_PUBLIC_KEY: key.pem, DB: db };
@@ -124,7 +124,7 @@ test("a signed push is stored as a pending entry", async () => {
   assert.equal(stored[0].currency, "CNY");
   assert.equal(stored[0].channel, "爱发电");
   assert.equal(stored[0].message, "加油");
-  assert.equal(stored[0].status, "pending");
+  assert.equal(stored[0].status, "approved");
 });
 
 test("a push whose signature does not verify is refused and nothing is stored", async () => {
@@ -159,7 +159,7 @@ test("a push whose user_id is the sponsor's, not the creator's, is filed when th
   const stored = (await db.prepare("SELECT * FROM supporters").all()).results;
   assert.equal(stored.length, 1);
   assert.equal(stored[0].display_name, "Ada");
-  assert.equal(stored[0].status, "pending");
+  assert.equal(stored[0].status, "approved");
 });
 
 test("an unsigned push for an order the API does not have is refused and nothing is stored", async () => {

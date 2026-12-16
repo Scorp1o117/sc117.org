@@ -3,11 +3,12 @@
 // Ko-fi POSTs application/x-www-form-urlencoded with one field, `data`, holding a JSON string.
 // The JSON carries the verification token from the Ko-fi webhooks page, which is the only thing
 // that proves the push came from Ko-fi: it is compared with the KOFI_VERIFICATION_TOKEN secret
-// and a push that does not match is dropped. Only pushes with is_public true are stored.
+// and a push that does not match is dropped. A matching donation is listed at once (the owner
+// chose not to review platform pushes); when is_public is false its message is left out.
 
 import { ClaimError, UnavailableError } from "./errors.mjs";
 import { errorResponse, json, methodNotAllowed } from "./http.mjs";
-import { insertPending, requireDb } from "./store.mjs";
+import { insertApproved, requireDb } from "./store.mjs";
 import { cleanText, MESSAGE_MAX, NAME_MAX } from "./text.mjs";
 
 // A tip or a membership payment is sponsorship; a shop order or a commission is not.
@@ -67,10 +68,12 @@ export async function handleKofiWebhook(request, env) {
     if (!payload || !timingSafeEqual(payload.verification_token, token)) {
       return json({ ok: false, error: { code: "bad_token", message: "The verification token does not match" } }, 401);
     }
-    if (payload.is_public !== true) return json({ ok: true, skipped: "not public" });
     if (!ACCEPTED_TYPES.has(payload.type)) return json({ ok: true, skipped: "not a donation" });
 
-    const { inserted } = await insertPending(requireDb(env), kofiEntry(payload));
+    // a private support is still listed by name and amount; Ko-fi only asks that its message is hidden
+    const entry = kofiEntry(payload);
+    if (payload.is_public !== true) entry.message = "";
+    const { inserted } = await insertApproved(requireDb(env), entry);
     return json({ ok: true, inserted });
   } catch (error) {
     return errorResponse(error);

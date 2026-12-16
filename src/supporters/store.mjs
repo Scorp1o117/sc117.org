@@ -16,11 +16,23 @@ export function requireDb(env) {
 
 /** Inserts a pending entry. Returns inserted: false when the dedupe key is already there. */
 export async function insertPending(db, entry) {
+  return insertEntry(db, entry, "pending");
+}
+
+/** Inserts an entry that is public at once: a payment the platform itself pushed or listed
+ *  (Ko-fi, Afdian), which the owner chose not to review. Crypto claims stay pending, since the
+ *  claimant types the name. Returns inserted: false when the dedupe key is already there. */
+export async function insertApproved(db, entry) {
+  return insertEntry(db, entry, "approved");
+}
+
+async function insertEntry(db, entry, status) {
+  const now = Date.now();
   const result = await db
     .prepare(
       `INSERT INTO supporters
-         (source, dedupe_key, claim_key, display_name, message, amount, currency, channel, occurred_at, status, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?)
+         (source, dedupe_key, claim_key, display_name, message, amount, currency, channel, occurred_at, status, created_at, reviewed_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT (dedupe_key) DO NOTHING`
     )
     .bind(
@@ -33,7 +45,9 @@ export async function insertPending(db, entry) {
       entry.currency,
       entry.channel,
       entry.occurredAt,
-      Date.now()
+      status,
+      now,
+      status === "approved" ? now : null
     )
     .run();
   return { inserted: (result.meta?.changes ?? 0) > 0 };

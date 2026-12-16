@@ -8,7 +8,7 @@
 import { afdianApiSign, AFDIAN_PLATFORM_PUBLIC_KEY, verifyAfdianWebhookSign } from "./afdian-sign.mjs";
 import { UnavailableError } from "./errors.mjs";
 import { json, methodNotAllowed, readJson } from "./http.mjs";
-import { fillMissingName, insertPending, requireDb } from "./store.mjs";
+import { fillMissingName, insertApproved, requireDb } from "./store.mjs";
 import { cleanText, MESSAGE_MAX, NAME_MAX } from "./text.mjs";
 
 const API_BASE = "https://afdian.com";
@@ -141,7 +141,7 @@ export async function handleAfdianWebhook(request, env) {
     if (Number(order.status) !== 2) return reply(200);
     const entry = afdianEntry(full, afdianName(full, names));
     if (!entry) return reply(200);
-    await insertPending(requireDb(env), entry);
+    await insertApproved(requireDb(env), entry);
     return reply(200);
   } catch (error) {
     return reply(error?.status || 500, error?.message || "server error");
@@ -166,7 +166,7 @@ export async function backfillAfdian(env, { maxPages = 20, fetchImpl = fetch } =
       if (!entry) continue;
       if (entry.name && (await fillMissingName(db, entry.dedupeKey, entry.name))) result.named += 1;
       if (Number(order.status) !== 2) continue;
-      const { inserted } = await insertPending(db, entry);
+      const { inserted } = await insertApproved(db, entry);
       if (inserted) result.inserted += 1;
     }
     if (page >= Number(data.total_page || page)) break;

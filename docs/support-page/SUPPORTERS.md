@@ -1,8 +1,11 @@
 # Supporters list on `/support`
 
 The block under the three payment cards. Every entry shows a name, an optional message, the
-amount in the currency it was paid in (never converted), the channel and the date. Nothing is
-public until the owner approves it on `/support/admin`.
+amount in the currency it was paid in (never converted), the channel and the date. Ko-fi and
+爱发电 entries come from the platforms themselves and are public at once (the owner's choice,
+2026-12-17); a crypto claim names itself, so it stays hidden until the owner approves it on
+`/support/admin`, where any entry can also be rejected or deleted later. A private Ko-fi
+donation is listed by name and amount without its message.
 
 ## Endpoints
 
