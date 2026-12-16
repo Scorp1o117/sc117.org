@@ -27,12 +27,16 @@ request is not a redirect.
 | `public/assets/support/mascot-{a,b,c}-{240,480,640,760,900,1100}.{avif,webp}`, `mascot-{a,b,c}-640.png` | the three full-body mascots; no longer on the page since the layout was centred (see **Layout and screen size**) |
 | `public/assets/support/sticker-{kofi,afdian,crypto}.webp` | transparent chibi stickers for the three cards (15, 18 and 18 KB) |
 | `public/assets/support/og-banner.jpg`, `og-banner-zh.jpg`, `og.jpg`, `og-zh.jpg`, `og.html` | finished 3:1 banners and their 1200×630 Open Graph letterboxes; `og.html` is the source |
-| `src/hf-banner.js` | the only server code on the site: `/support/hf-banner` (see below) |
+| `src/index.js` | the site's server code: it routes `/support/hf-banner`, the supporters endpoints and `/support/admin`, and hands every other request to the assets |
+| `src/hf-banner.mjs` | `/support/hf-banner` (see below) |
+| `src/supporters/` | the supporters list: the Ko-fi and Afdian webhooks, the crypto claim check, the public list and the review page (see `docs/support-page/SUPPORTERS.md`) |
+| `test/*.test.mjs`, `test/fixtures/` | the supporters unit tests and the recorded chain responses they replay |
 | `public/support/banners/<style>-<lang>.{webp,jpg}` | the six Hugging Face banners (cafe, night, watercolor × en, zh) at 1600×533, 147–339 KB WebP and 186–237 KB JPEG |
 | `public/sitemap.xml` | one added `<url>` for `/support/` with zh / en / x-default alternates |
 | `docs/support-page/` | evidence: screenshots, `evidence.json`, interaction checks, viewport matrix, layout and contrast checks, rendered audits |
 | `docs/support-page/screenshots-crypto/` | the crypto card: desktop and phone, Chinese and English, including the copied state |
 | `docs/support-page/screenshots-layout/` | the centred three-card layout: 1440×900, 1920×1080 and 2560×1440 first screens in Chinese, 1440×900 in English, 390×844 in Chinese |
+| `docs/support-page/screenshots-supporters/` | the supporters list on desktop and phone in both languages, the claim form and the review page |
 
 The page itself adds no analytics and no third-party script, and no CDN; the only one is the
 cookieless Web Analytics Cloudflare injects at the edge (`static.cloudflareinsights.com`), which
@@ -240,7 +244,7 @@ Model cards embed:
 <a href="https://sc117.org/support/?from=hf"><img src="https://sc117.org/support/hf-banner?r=REPO_NAME"></a>
 ```
 
-`GET /support/hf-banner` is answered by `src/hf-banner.js`, the only script on the site; every
+`GET /support/hf-banner` is answered by `src/hf-banner.mjs`, routed there by `src/index.js`; every
 other request still goes straight to the static assets.
 
 - **Language.** Always the English banner, whatever `Accept-Language` says: Hugging Face is

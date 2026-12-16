@@ -68,10 +68,11 @@ Expected serving behaviour, verified with `curl -I` on 2026-12-08:
 ## 2. Hosting: the `sc117-org` Worker
 
 The site is a static-assets Worker: no build step and almost no server code. `public/` is
-uploaded as static assets and Cloudflare serves them directly. The one script,
-`src/hf-banner.js`, answers only `/support/hf-banner` (the image Hugging Face model cards
-embed) and hands every other request back to the assets, so all other URLs behave exactly as
-before.
+uploaded as static assets and Cloudflare serves them directly. `src/index.js` only sees the
+requests no asset matches: `/support/hf-banner` (the image Hugging Face model cards embed) and
+the supporters endpoints, which answer 503 until the D1 binding is filled in
+(`docs/support-page/SUPPORTERS.md`); every other request goes back to the assets, so all other
+URLs behave exactly as before.
 
 | Field | Value |
 |---|---|
@@ -83,7 +84,7 @@ before.
 | `workers.dev` subdomain | **disabled** (`subdomain.enabled = false`); the Worker answers only on `sc117.org` |
 | Live version | version `10` (`4a99e105-…`), deployed `2026-12-08T06:35:00Z` |
 | Observability | off (no logs, no traces) |
-| Functions / SSR | none, except `/support/hf-banner` (`src/hf-banner.js`), which picks a banner image and falls through to the assets for everything else |
+| Functions / SSR | none, except `/support/hf-banner` (`src/hf-banner.mjs`) and the supporters endpoints (`src/supporters/`), which fall through to the assets for everything else |
 
 `wrangler.jsonc` is committed and authoritative. Because there is no build step, the file
 does not need a `build` section: `wrangler deploy` uploads `public/` as-is.
@@ -92,7 +93,7 @@ does not need a `build` section: `wrangler deploy` uploads `public/` as-is.
 {
   "name": "sc117-org",
   "compatibility_date": "2026-12-08",
-  "main": "src/hf-banner.js",
+  "main": "src/index.js",
   "assets": { "directory": "./public", "binding": "ASSETS" },
   "routes": [{ "pattern": "sc117.org", "custom_domain": true }]
 }
