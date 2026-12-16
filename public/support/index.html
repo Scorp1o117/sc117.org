@@ -355,6 +355,10 @@
                 <span data-t="en">Crypto</span>
                 <span data-t="zh" lang="zh-CN">加密货币</span>
               </h3>
+              <button class="quiet-link card-head-link" type="button" id="claim-toggle" aria-expanded="false" aria-controls="claim-form">
+                <span data-t="en">Add your name</span>
+                <span data-t="zh" lang="zh-CN">留个名字</span>
+              </button>
             </header>
 
             <p class="card-lede">
@@ -454,6 +458,57 @@
                 <div class="crypto-qr" data-qr role="img"></div>
               </section>
             </div>
+
+            <!-- the claim form: opened from the card head, never on the payment path. The page
+                 never shows the sender's wallet address, only the name typed here. -->
+            <form class="claim-form" id="claim-form" hidden novalidate>
+              <p class="claim-hint">
+                <span data-t="en">Send first, then fill this in. The transaction is checked on chain before anything is saved.</span>
+                <span data-t="zh" lang="zh-CN">先转账再填这里，提交后会到链上核对这笔交易是否真的付到了这个地址</span>
+              </p>
+              <label class="claim-field">
+                <span class="claim-label">
+                  <span data-t="en">Network</span>
+                  <span data-t="zh" lang="zh-CN">网络</span>
+                </span>
+                <select id="claim-network" name="network">
+                  <option value="ethereum">Ethereum</option>
+                  <option value="base">Base</option>
+                  <option value="arbitrum">Arbitrum</option>
+                  <option value="bnb">BNB Chain</option>
+                  <option value="solana">Solana</option>
+                  <option value="bitcoin">Bitcoin</option>
+                </select>
+              </label>
+              <label class="claim-field">
+                <span class="claim-label">
+                  <span data-t="en">Transaction hash</span>
+                  <span data-t="zh" lang="zh-CN">交易哈希</span>
+                </span>
+                <input id="claim-hash" name="txHash" type="text" inputmode="text" maxlength="90" autocomplete="off" spellcheck="false" autocapitalize="off">
+              </label>
+              <label class="claim-field">
+                <span class="claim-label">
+                  <span data-t="en">Name to show</span>
+                  <span data-t="zh" lang="zh-CN">要显示的名字</span>
+                </span>
+                <input id="claim-name" name="name" type="text" maxlength="40" autocomplete="off">
+              </label>
+              <label class="claim-field">
+                <span class="claim-label">
+                  <span data-t="en">Message, optional</span>
+                  <span data-t="zh" lang="zh-CN">留言，可不填</span>
+                </span>
+                <textarea id="claim-message" name="message" rows="2" maxlength="200"></textarea>
+              </label>
+              <button class="btn btn-primary claim-submit" type="submit" id="claim-submit">
+                <span class="btn-label">
+                  <span data-t="en">Check and send</span>
+                  <span data-t="zh" lang="zh-CN">核对并提交</span>
+                </span>
+              </button>
+              <p class="claim-result" id="claim-result" role="status"></p>
+            </form>
           </article>
         </div>
 
@@ -465,6 +520,32 @@
         </p>
 
         <p class="sr-only" role="status" aria-live="polite" id="live"></p>
+
+        <!-- ============ supporters ============
+             Approved entries only, newest first; support.js reads them from
+             /support/api/supporters and paints every field with textContent. -->
+        <section class="supporters glass" id="supporters" aria-labelledby="supporters-title">
+          <header class="supporters-head">
+            <h2 id="supporters-title" class="supporters-title">
+              <span data-t="en">Supporters</span>
+              <span data-t="zh" lang="zh-CN">赞助名单</span>
+            </h2>
+            <p class="supporters-note">
+              <span data-t="en">Everyone who chipped in, newest first. Names and messages appear as they were given.</span>
+              <span data-t="zh" lang="zh-CN">每一位赞助的朋友，新的在前，名字和留言按对方填写的显示</span>
+            </p>
+          </header>
+          <p class="supporters-empty" id="supporters-empty" hidden>
+            <span data-t="en">No one here yet. Be the first — and thank you either way.</span>
+            <span data-t="zh" lang="zh-CN">名单还是空的，等你来当第一位，谢谢你</span>
+          </p>
+          <ol class="supporters-list" id="supporters-list"></ol>
+          <button class="supporters-more" type="button" id="supporters-more" hidden>
+            <span data-t="en">Show more</span>
+            <span data-t="zh" lang="zh-CN">显示更多</span>
+          </button>
+          <p class="supporters-status" id="supporters-status" role="status"></p>
+        </section>
 
         <noscript>
           <p class="noscript-note glass">JavaScript is off, so this page shows English with Ko-fi first. · 未启用 JavaScript，默认显示英文并把 Ko-fi 放在前面</p>

@@ -25,7 +25,25 @@
       announced: { cn: 'Afdian is now shown first.', intl: 'Ko-fi is now shown first.' },
       range: 'Enter an amount between ¥1 and ¥30,000.',
       qr: 'QR code for the address above',
-      copied: 'Address copied'
+      copied: 'Address copied',
+      anonymous: 'Anonymous',
+      listFailed: 'The list could not be loaded right now.',
+      claimOk: 'Checked on chain. It will appear here once the owner approves it.',
+      claimFailed: 'Could not check this right now. Nothing was saved — please try again later.',
+      claimErrors: {
+        bad_request: 'Something in the form could not be read. Please try again.',
+        bad_name: 'Please fill in the name you want shown.',
+        bad_network: 'Pick the network you sent on.',
+        bad_tx_hash: 'That does not look like a transaction hash for this network.',
+        tx_not_found: 'The network does not know this transaction. Check the hash and the network.',
+        tx_pending: 'This transaction is not confirmed yet. Try again in a minute.',
+        tx_failed: 'This transaction failed on chain, so nothing was sent.',
+        not_ours: 'This transaction did not pay this page’s address.',
+        unsupported_token: 'That coin is not one this page accepts on this network.',
+        already_claimed: 'This transaction has already been claimed.',
+        rate_limited: 'Too many attempts from here. Please try again later.',
+        too_large: 'That is longer than this page accepts.'
+      }
     },
     zh: {
       title: '支持 SC117 — 更多显存 · 更多模型',
@@ -34,7 +52,25 @@
       announced: { cn: '已优先显示爱发电', intl: '已优先显示 Ko-fi' },
       range: '请输入 1 到 30000 之间的金额',
       qr: '上方地址的二维码',
-      copied: '地址已复制'
+      copied: '地址已复制',
+      anonymous: '匿名',
+      listFailed: '名单暂时读取不出来',
+      claimOk: '链上核对通过，等主人审核后显示',
+      claimFailed: '现在没法核对，没有保存任何东西，请稍后再试',
+      claimErrors: {
+        bad_request: '表单里的内容读不出来，请再试一次',
+        bad_name: '请填写要显示的名字',
+        bad_network: '请选择你转账用的网络',
+        bad_tx_hash: '这个交易哈希看起来不对',
+        tx_not_found: '链上找不到这笔交易，请核对哈希和网络',
+        tx_pending: '这笔交易还没确认，过一会儿再试',
+        tx_failed: '这笔交易在链上失败了，没有转账成功',
+        not_ours: '这笔交易没有付到这个页面的地址',
+        unsupported_token: '这个网络上的这种币这里不收',
+        already_claimed: '这笔交易已经认领过了',
+        rate_limited: '尝试太多次了，请稍后再试',
+        too_large: '填的内容太长了'
+      }
     }
   };
 
@@ -109,6 +145,8 @@
     });
     applyRegionText();
     applyCryptoText();
+    renderSupporters();
+    renderClaimResult();
     setAmount();
     if (persist) save();
   }
@@ -359,6 +397,172 @@
     cryptoCard.classList.add('is-ready');
   }
 
+  /* ---------- supporters list ----------
+     Reads /support/api/supporters, which only ever returns entries the owner approved, and
+     paints every field with textContent: nothing a supporter typed can become markup. */
+
+  var SUPPORTERS_URL = '/support/api/supporters';
+  var SUPPORTERS_PAGE = 12;
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var supportersList = document.getElementById('supporters-list');
+  var supportersEmpty = document.getElementById('supporters-empty');
+  var supportersMore = document.getElementById('supporters-more');
+  var supportersStatus = document.getElementById('supporters-status');
+  var supporters = { entries: [], total: 0, state: 'loading' };
+
+  /* the amount in its own currency, never converted: ¥20, $5, 10 USDC, 0.002 ETH, 0.0001 BTC.
+     Any other currency is written out (5 EUR), so nothing depends on a symbol the page's font
+     subset may not carry. */
+  function formatAmount(amount, currency) {
+    var value = String(amount == null ? '' : amount).replace(/(\.\d*?[1-9])0+$/, '$1').replace(/\.0+$/, '');
+    if (currency === 'CNY') return '¥' + value;
+    if (currency === 'USD') return '$' + value;
+    return value + ' ' + currency;
+  }
+
+  /* digits and latin month names only, so the date needs no glyph the page's font subset lacks */
+  function formatDate(at) {
+    var date = new Date(at);
+    if (isNaN(date.getTime())) return '';
+    var y = date.getFullYear();
+    var m = date.getMonth();
+    var d = date.getDate();
+    if (lang() === 'zh') return y + '-' + (m < 9 ? '0' : '') + (m + 1) + '-' + (d < 10 ? '0' : '') + d;
+    return d + ' ' + MONTHS[m] + ' ' + y;
+  }
+
+  function renderSupporters() {
+    if (!supportersList) return;
+    supportersList.textContent = '';
+    supporters.entries.forEach(function (entry) {
+      var item = document.createElement('li');
+      item.className = 'supporter';
+
+      var row = document.createElement('div');
+      row.className = 'supporter-row';
+      var name = document.createElement('span');
+      name.className = 'supporter-name';
+      name.textContent = entry.name || TEXT[lang()].anonymous;
+      var amount = document.createElement('span');
+      amount.className = 'supporter-amount';
+      amount.textContent = formatAmount(entry.amount, entry.currency);
+      row.appendChild(name);
+      row.appendChild(amount);
+      item.appendChild(row);
+
+      if (entry.message) {
+        var message = document.createElement('p');
+        message.className = 'supporter-message';
+        message.textContent = entry.message;
+        item.appendChild(message);
+      }
+
+      var meta = document.createElement('p');
+      meta.className = 'supporter-meta';
+      var at = new Date(entry.at);
+      var time = document.createElement('time');
+      if (!isNaN(at.getTime())) time.setAttribute('datetime', at.toISOString());
+      time.textContent = formatDate(entry.at);
+      meta.appendChild(document.createTextNode(entry.channel + ' · '));
+      meta.appendChild(time);
+      item.appendChild(meta);
+
+      supportersList.appendChild(item);
+    });
+
+    supportersEmpty.hidden = !(supporters.state === 'ready' && supporters.entries.length === 0);
+    supportersMore.hidden = supporters.entries.length >= supporters.total;
+    supportersStatus.textContent = supporters.state === 'failed' ? TEXT[lang()].listFailed : '';
+  }
+
+  function loadSupporters(append) {
+    if (!supportersList || !window.fetch) return;
+    var offset = append ? supporters.entries.length : 0;
+    window.fetch(SUPPORTERS_URL + '?limit=' + SUPPORTERS_PAGE + '&offset=' + offset)
+      .then(function (response) { return response.json(); })
+      .then(function (body) {
+        if (!body || !body.ok || !body.entries) throw new Error('list');
+        supporters.entries = append ? supporters.entries.concat(body.entries) : body.entries;
+        supporters.total = body.total || supporters.entries.length;
+        supporters.state = 'ready';
+        renderSupporters();
+      })
+      .catch(function () {
+        supporters.state = 'failed';
+        renderSupporters();
+      });
+  }
+
+  if (supportersMore) {
+    supportersMore.addEventListener('click', function () { loadSupporters(true); });
+  }
+
+  /* ---------- crypto claim form ----------
+     The form asks the Worker to check the transaction on chain; the answer is one of the
+     sentences in TEXT, chosen by the code the Worker returns. */
+
+  var claimToggle = document.getElementById('claim-toggle');
+  var claimForm = document.getElementById('claim-form');
+  var claimResult = document.getElementById('claim-result');
+  var claimSubmit = document.getElementById('claim-submit');
+  var claimState = null;
+
+  function renderClaimResult() {
+    if (!claimResult) return;
+    if (!claimState) {
+      claimResult.textContent = '';
+      claimResult.removeAttribute('data-state');
+      return;
+    }
+    var text = claimState.ok
+      ? TEXT[lang()].claimOk
+      : (TEXT[lang()].claimErrors[claimState.code] || TEXT[lang()].claimFailed);
+    claimResult.textContent = text;
+    claimResult.setAttribute('data-state', claimState.ok ? 'ok' : 'bad');
+  }
+
+  if (claimToggle && claimForm) {
+    claimToggle.addEventListener('click', function () {
+      var open = claimForm.hidden;
+      claimForm.hidden = !open;
+      claimToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) document.getElementById('claim-network').focus();
+    });
+  }
+
+  if (claimForm) {
+    claimForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (claimSubmit.getAttribute('aria-disabled') === 'true') return;
+      claimSubmit.setAttribute('aria-disabled', 'true');
+      window.fetch('/support/api/claim', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          network: document.getElementById('claim-network').value,
+          txHash: document.getElementById('claim-hash').value.trim(),
+          name: document.getElementById('claim-name').value,
+          message: document.getElementById('claim-message').value
+        })
+      })
+        .then(function (response) {
+          return response.json().then(function (body) { return { ok: response.ok && body.ok === true, body: body }; });
+        })
+        .then(function (result) {
+          claimState = result.ok
+            ? { ok: true }
+            : { ok: false, code: result.body && result.body.error ? result.body.error.code : 'unknown' };
+          renderClaimResult();
+          if (result.ok) claimForm.reset();
+        })
+        .catch(function () {
+          claimState = { ok: false, code: 'network' };
+          renderClaimResult();
+        })
+        .then(function () { claimSubmit.removeAttribute('aria-disabled'); });
+    });
+  }
+
   /* ---------- Ko-fi panel ---------- */
 
   /* The panel posts a postrobot handshake to its parent once it is up. A blocked or
@@ -470,4 +674,5 @@
   orderDom();
   setupCrypto();
   applyLang(lang(), false);
+  loadSupporters(false);
 })();
