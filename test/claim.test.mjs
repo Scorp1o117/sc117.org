@@ -86,6 +86,140 @@ test("the same transaction cannot be claimed twice", async () => {
   assert.equal((await db.prepare("SELECT * FROM supporters").all()).results.length, 1);
 });
 
+test("the same transaction in another letter case, or without the 0x, is the same claim", async () => {
+  const db = memoryD1();
+  const env = { DB: db };
+  await withFetch(replayFetch({ evm: ethToUs }), () =>
+    handleClaim(claim({ network: "ethereum", txHash: native.txHash, name: "Ada" }), env)
+  );
+
+  const pasted = [
+    native.txHash.toUpperCase().replace("0X", "0x"),
+    native.txHash.slice(2),
+    native.txHash.slice(2).toUpperCase(),
+    `  ${native.txHash}  `
+  ];
+  for (const txHash of pasted) {
+    const again = await withFetch(replayFetch({ evm: ethToUs }), () =>
+      handleClaim(claim({ network: "ethereum", txHash, name: "Someone else" }), env)
+    );
+    assert.equal(again.status, 409, `pasted as ${txHash}`);
+    assert.equal((await again.json()).error.code, "already_claimed");
+  }
+  assert.equal((await db.prepare("SELECT * FROM supporters").all()).results.length, 1);
+});
+
+test("a hash pasted without the 0x is filed under the one key", async () => {
+  const db = memoryD1();
+  const response = await withFetch(replayFetch({ evm: ethToUs }), () =>
+    handleClaim(claim({ network: "ethereum", txHash: native.txHash.slice(2).toUpperCase(), name: "Ada" }), { DB: db })
+  );
+  assert.equal(response.status, 200);
+  const stored = (await db.prepare("SELECT dedupe_key, claim_key FROM supporters").all()).results[0];
+  assert.equal(stored.dedupe_key, `crypto:ethereum:${native.txHash.toLowerCase()}:ETH`);
+  assert.equal(stored.claim_key, `crypto:ethereum:${native.txHash.toLowerCase()}`);
+});
+
+test("two claims of one transaction at the same moment file one entry", async () => {
+  const db = memoryD1();
+  const env = { DB: db };
+  const responses = await withFetch(replayFetch({ evm: ethToUs }), () =>
+    Promise.all([
+      handleClaim(claim({ network: "ethereum", txHash: native.txHash, name: "Ada" }, "203.0.113.1"), env),
+      handleClaim(claim({ network: "ethereum", txHash: native.txHash, name: "Bob" }, "203.0.113.2"), env)
+    ])
+  );
+  assert.deepEqual(
+    responses.map((response) => response.status).sort(),
+    [200, 409]
+  );
+  assert.equal((await db.prepare("SELECT * FROM supporters").all()).results.length, 1);
+  assert.equal((await db.prepare("SELECT * FROM crypto_claims").all()).results.length, 1);
+});
+
+test("a transaction that is already in the list cannot be claimed", async () => {
+  const db = memoryD1();
+  const claimKey = `crypto:ethereum:${native.txHash.toLowerCase()}`;
+  // a row filed for this transaction by some other path (an import, a webhook)
+  await db
+    .prepare(
+      `INSERT INTO supporters (source, dedupe_key, claim_key, display_name, message, amount, currency, channel, occurred_at, status, created_at)
+       VALUES ('crypto', ?, ?, 'Ada', '', '0.10199', 'ETH', 'Ethereum', 1, 'approved', 1)`
+    )
+    .bind(`${claimKey}:ETH`, claimKey)
+    .run();
+
+  // the chain is never asked: the row is enough to refuse
+  const response = await handleClaim(claim({ network: "ethereum", txHash: native.txHash, name: "Bob" }), { DB: db });
+  assert.equal(response.status, 409);
+  assert.equal((await response.json()).error.code, "already_claimed");
+  assert.equal((await db.prepare("SELECT * FROM supporters").all()).results.length, 1);
+});
+
+test("a claim the chain refuses does not use up the transaction", async () => {
+  const db = memoryD1();
+  const env = { DB: db };
+  const tooEarly = await withFetch(replayFetch({ evm: { tx: native.tx, receipt: null } }), () =>
+    handleClaim(claim({ network: "ethereum", txHash: native.txHash, name: "Ada" }), env)
+  );
+  assert.equal((await tooEarly.json()).error.code, "tx_pending");
+  assert.equal((await db.prepare("SELECT * FROM crypto_claims").all()).results.length, 0);
+
+  const later = await withFetch(replayFetch({ evm: ethToUs }), () =>
+    handleClaim(claim({ network: "ethereum", txHash: native.txHash, name: "Ada" }), env)
+  );
+  assert.equal(later.status, 200);
+});
+
+test("when the rows cannot be filed the transaction goes back, so the claim can be retried", async () => {
+  const db = memoryD1();
+  const flaky = {
+    prepare(sql) {
+      const inner = db.prepare(sql);
+      if (!sql.includes("INSERT INTO supporters")) return inner;
+      return {
+        bind: (...values) => ({
+          all: () => inner.bind(...values).all(),
+          first: () => inner.bind(...values).first(),
+          run: async () => {
+            throw new Error("D1 write failed");
+          }
+        })
+      };
+    }
+  };
+
+  const body = { network: "ethereum", txHash: native.txHash, name: "Ada" };
+  const failed = await withFetch(replayFetch({ evm: ethToUs }), () => handleClaim(claim(body), { DB: flaky }));
+  assert.equal(failed.status, 500);
+  assert.equal((await db.prepare("SELECT * FROM crypto_claims").all()).results.length, 0);
+
+  const retry = await withFetch(replayFetch({ evm: ethToUs }), () => handleClaim(claim(body), { DB: db }));
+  assert.equal(retry.status, 200);
+});
+
+test("a Solana signature is case-sensitive, so another case is another transaction", async () => {
+  const db = memoryD1();
+  const env = { DB: db };
+  const signature = "A".repeat(40) + "a".repeat(47);
+  await db
+    .prepare(
+      `INSERT INTO supporters (source, dedupe_key, claim_key, display_name, message, amount, currency, channel, occurred_at, status, created_at)
+       VALUES ('crypto', ?, ?, 'Ada', '', '25', 'USDC', 'Solana', 1, 'pending', 1)`
+    )
+    .bind(`crypto:solana:${signature}:USDC`, `crypto:solana:${signature}`)
+    .run();
+
+  const same = await handleClaim(claim({ network: "solana", txHash: signature, name: "Bob" }), env);
+  assert.equal((await same.json()).error.code, "already_claimed");
+
+  // the lowercased signature is a different key, so it is looked up on chain instead
+  const other = await withFetch(replayFetch({}), () =>
+    handleClaim(claim({ network: "solana", txHash: signature.toLowerCase(), name: "Bob" }), env)
+  );
+  assert.equal((await other.json()).error.code, "tx_not_found");
+});
+
 test("a USDC claim records the token amount, not the transaction's own value", async () => {
   const db = memoryD1();
   const response = await withFetch(replayFetch({ evm: usdcToUs }), () =>

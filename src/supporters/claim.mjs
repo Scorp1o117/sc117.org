@@ -8,7 +8,7 @@ import { ADDRESSES } from "./addresses.mjs";
 import { normalizeTxHash, verifyTransfer } from "./chains.mjs";
 import { ClaimError } from "./errors.mjs";
 import { errorResponse, ipHash, json, methodNotAllowed, readJson } from "./http.mjs";
-import { existsWithClaimKey, hitRateLimit, insertPending, requireDb } from "./store.mjs";
+import { claimTransaction, hitRateLimit, insertPending, isTransactionTaken, releaseTransaction, requireDb } from "./store.mjs";
 import { cleanText, MESSAGE_MAX, NAME_MAX } from "./text.mjs";
 
 const CLAIM_LIMIT = 5;
@@ -39,26 +39,38 @@ export async function handleClaim(request, env) {
     if (!name) throw new ClaimError("bad_name", "A display name is required");
 
     const claimKey = `crypto:${network}:${txHash}`;
-    if (await existsWithClaimKey(db, claimKey)) {
+    if (await isTransactionTaken(db, claimKey)) {
       throw new ClaimError("already_claimed", "This transaction was already claimed", 409);
     }
 
     const { channel, payments, occurredAt } = await verifyTransfer({ network, txHash, addresses: ADDRESSES });
 
+    // the database decides who gets the transaction: two claims that were checked at the same
+    // moment cannot both file rows for it
+    if (!(await claimTransaction(db, claimKey))) {
+      throw new ClaimError("already_claimed", "This transaction was already claimed", 409);
+    }
+
     const filed = [];
-    for (const payment of payments) {
-      const { inserted } = await insertPending(db, {
-        source: "crypto",
-        dedupeKey: `${claimKey}:${payment.asset}`,
-        claimKey,
-        name,
-        message,
-        amount: payment.amount,
-        currency: payment.asset,
-        channel,
-        occurredAt
-      });
-      if (inserted) filed.push({ amount: payment.amount, currency: payment.asset });
+    try {
+      for (const payment of payments) {
+        const { inserted } = await insertPending(db, {
+          source: "crypto",
+          dedupeKey: `${claimKey}:${payment.asset}`,
+          claimKey,
+          name,
+          message,
+          amount: payment.amount,
+          currency: payment.asset,
+          channel,
+          occurredAt
+        });
+        if (inserted) filed.push({ amount: payment.amount, currency: payment.asset });
+      }
+    } catch (error) {
+      // nothing was filed, so the transaction goes back and the claim can be tried again
+      await releaseTransaction(db, claimKey);
+      throw error;
     }
     if (!filed.length) throw new ClaimError("already_claimed", "This transaction was already claimed", 409);
 

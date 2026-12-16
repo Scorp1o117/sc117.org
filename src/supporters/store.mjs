@@ -39,11 +39,28 @@ export async function insertPending(db, entry) {
   return { inserted: (result.meta?.changes ?? 0) > 0 };
 }
 
-/** True when a claim for this transaction was filed before (a transaction that paid two coins
- *  files two rows, both carrying the same claim key). */
-export async function existsWithClaimKey(db, claimKey) {
-  const row = await db.prepare("SELECT id FROM supporters WHERE claim_key = ? LIMIT 1").bind(claimKey).first();
-  return Boolean(row);
+/** True when this transaction was claimed before: a row for it in the list (however it got
+ *  there) or its key in the claim ledger. */
+export async function isTransactionTaken(db, claimKey) {
+  const inList = await db.prepare("SELECT id FROM supporters WHERE claim_key = ? LIMIT 1").bind(claimKey).first();
+  if (inList) return true;
+  const inLedger = await db.prepare("SELECT claim_key FROM crypto_claims WHERE claim_key = ?").bind(claimKey).first();
+  return Boolean(inLedger);
+}
+
+/** Takes the transaction for this claim. True when this call is the one that got it, so two
+ *  claims that passed the check at the same moment cannot both file rows. */
+export async function claimTransaction(db, claimKey) {
+  const result = await db
+    .prepare("INSERT INTO crypto_claims (claim_key, created_at) VALUES (?, ?) ON CONFLICT (claim_key) DO NOTHING")
+    .bind(claimKey, Date.now())
+    .run();
+  return (result.meta?.changes ?? 0) > 0;
+}
+
+/** Gives the transaction back when its rows could not be filed, so the claim can be retried. */
+export async function releaseTransaction(db, claimKey) {
+  await db.prepare("DELETE FROM crypto_claims WHERE claim_key = ?").bind(claimKey).run();
 }
 
 const PUBLIC_COLUMNS = "display_name, message, amount, currency, channel, occurred_at";

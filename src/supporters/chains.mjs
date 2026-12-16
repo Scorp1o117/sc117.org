@@ -87,7 +87,8 @@ export const NETWORKS = {
 };
 
 const TX_HASH = {
-  evm: /^0x[0-9a-fA-F]{64}$/,
+  // the 0x is optional on the way in: a hash copied without it is the same transaction
+  evm: /^(?:0[xX])?[0-9a-fA-F]{64}$/,
   solana: /^[1-9A-HJ-NP-Za-km-z]{86,88}$/,
   bitcoin: /^[0-9a-fA-F]{64}$/
 };
@@ -105,7 +106,11 @@ export function normalizeTxHash(name, value) {
   if (!TX_HASH[network.kind].test(hash)) {
     throw new ClaimError("bad_tx_hash", `That is not a ${network.label} transaction hash`);
   }
-  return network.kind === "solana" ? hash : hash.toLowerCase();
+  // one form per chain, so a transaction has one key however it was pasted. Base58 is
+  // case-sensitive, so a Solana signature is left exactly as it came.
+  if (network.kind === "evm") return "0x" + hash.replace(/^0[xX]/, "").toLowerCase();
+  if (network.kind === "bitcoin") return hash.toLowerCase();
+  return hash;
 }
 
 function paddedTopic(address) {

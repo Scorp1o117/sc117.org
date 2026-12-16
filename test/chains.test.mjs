@@ -260,3 +260,16 @@ test("the hash has to look like a hash of that chain", () => {
     assert.ok(code === "bad_tx_hash" || code === "bad_network", `${network} ${value} gave ${code}`);
   }
 });
+
+test("one transaction has one key, however the hash was pasted", () => {
+  const lower = "0x" + "ab".repeat(32);
+  // the 0x is optional on an EVM hash and the case never matters
+  assert.equal(normalizeTxHash("ethereum", "AB".repeat(32)), lower);
+  assert.equal(normalizeTxHash("ethereum", "0X" + "AB".repeat(32)), lower);
+  assert.equal(normalizeTxHash("ethereum", "  " + lower.toUpperCase().replace("0X", "") + "  "), lower);
+  assert.equal(normalizeTxHash("bitcoin", "CD".repeat(32)), normalizeTxHash("bitcoin", "cd".repeat(32)));
+  // base58 is case-sensitive: a Solana signature is not lowercased into another transaction
+  const mixed = "A".repeat(40) + "a".repeat(47);
+  assert.equal(normalizeTxHash("solana", mixed), mixed);
+  assert.notEqual(normalizeTxHash("solana", mixed), normalizeTxHash("solana", mixed.toLowerCase()));
+});
