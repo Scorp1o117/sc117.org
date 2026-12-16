@@ -1,12 +1,15 @@
 /* SC117 — the three crypto addresses /support accepts.
    The only place in the source where they are written: the address text, the copy button and
-   the QR code on the page are all rendered from this object by support.js.
+   the QR code on the page are all rendered from this object by support.js, and the Worker's
+   claim check (src/supporters/addresses.mjs) imports this same file.
    ASCII only, so the font subset (scripts/subset-font.py) never has to read this file. */
 (function (root, factory) {
   'use strict';
   var addresses = factory();
+  /* the global is always set, so the Worker can import this file for its side effect whatever
+     the bundler makes of the module.exports line below */
+  root.SC117_CRYPTO = addresses;
   if (typeof module === 'object' && module.exports) module.exports = addresses;
-  else root.SC117_CRYPTO = addresses;
 }(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
   return {
