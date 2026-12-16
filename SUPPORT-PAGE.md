@@ -25,7 +25,7 @@ request is not a redirect.
 | `public/assets/support/sky-wide-{640,960,1280,1600,1920,2172}.{avif,webp}`, `sky-wide-1600.jpg` | the sky behind the whole page on desktop and tablet, one picture in six sizes (AVIF 7–34 KB, WebP 9–51 KB, one JPEG fallback) |
 | `public/assets/support/sky-tall-{480,720,941}.{avif,webp}`, `sky-tall-941.jpg` | the same sky in portrait, for phones (AVIF 13–29 KB, WebP 19–47 KB, one JPEG fallback) |
 | `public/assets/support/mascot-{a,b,c}-{240,480,640,760,900,1100}.{avif,webp}`, `mascot-{a,b,c}-640.png` | the three full-body mascots; no longer on the page since the layout was centred (see **Layout and screen size**) |
-| `public/assets/support/sticker-{kofi,afdian}.webp` | transparent chibi stickers for the two payment cards (15 and 18 KB) |
+| `public/assets/support/sticker-{kofi,afdian,crypto}.webp` | transparent chibi stickers for the three cards (15, 18 and 18 KB) |
 | `public/assets/support/og-banner.jpg`, `og-banner-zh.jpg`, `og.jpg`, `og-zh.jpg`, `og.html` | finished 3:1 banners and their 1200×630 Open Graph letterboxes; `og.html` is the source |
 | `src/hf-banner.js` | the only server code on the site: `/support/hf-banner` (see below) |
 | `public/support/banners/<style>-<lang>.{webp,jpg}` | the six Hugging Face banners (cafe, night, watercolor × en, zh) at 1600×533, 147–339 KB WebP and 186–237 KB JPEG |
@@ -72,7 +72,7 @@ One layer sits behind the content: the **sky**, one picture fixed to the viewpor
 every size, so there is no second image to join to and no seam; what falls outside the frame is
 cropped sky. The full-body **mascot** that stood on the left was taken off the page when the layout
 was centred; her pictures are still in `public/assets/support/` and `scripts/build-backdrop.js`
-still regenerates them, but the page no longer loads them. The small stickers on the two payment
+still regenerates them, but the page no longer loads them. The small stickers on the three
 cards stay.
 
 The title block and the cards share one column that is centred in the page — at most 1560 px wide,
