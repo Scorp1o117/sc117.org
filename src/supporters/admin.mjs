@@ -78,7 +78,10 @@ const PAGE = `<!DOCTYPE html>
 
   function formatDate(at) {
     var date = new Date(at);
-    return isNaN(date.getTime()) ? '' : date.toISOString().slice(0, 16).replace('T', ' ');
+    if (isNaN(date.getTime())) return '';
+    // the reviewer's own clock, the same time the Afdian and Ko-fi dashboards show
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return date.getFullYear() + '-' + p(date.getMonth() + 1) + '-' + p(date.getDate()) + ' ' + p(date.getHours()) + ':' + p(date.getMinutes());
   }
 
   function act(id, action, method) {

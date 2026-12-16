@@ -39,12 +39,15 @@ export async function insertPending(db, entry) {
   return { inserted: (result.meta?.changes ?? 0) > 0 };
 }
 
-/** Fills in the name of an entry that was filed without one, whatever its status. True when a row
- *  was changed; an entry that already has a name is left alone. */
+/** Fills in the name of an entry that was filed without one, whatever its status, and keeps a
+ *  pending entry's name in step with the source. True when a row was changed; an approved or
+ *  rejected entry that already has a name is left alone. */
 export async function fillMissingName(db, dedupeKey, name) {
   const result = await db
-    .prepare("UPDATE supporters SET display_name = ? WHERE dedupe_key = ? AND display_name = ''")
-    .bind(name, dedupeKey)
+    .prepare(
+      "UPDATE supporters SET display_name = ? WHERE dedupe_key = ? AND (display_name = '' OR (status = 'pending' AND display_name <> ?))",
+    )
+    .bind(name, dedupeKey, name)
     .run();
   return (result.meta?.changes ?? 0) > 0;
 }

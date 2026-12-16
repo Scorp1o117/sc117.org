@@ -276,11 +276,12 @@ test("the sponsor map answers to the private id an order names and to the sponso
   assert.equal(names.get("sponsor-user-2"), "Grace");
 });
 
-test("the name an order carries itself wins over the sponsor list", () => {
+test("the sponsor list wins over the name an order carries, which is only a fallback", () => {
+  // live 2026-12-16: an order carried another sponsor's user_name; the sponsor list had the right one
   const names = new Map([["sponsor-private-1", "Grace"]]);
-  assert.equal(afdianName(live.order, names), "Ada");
-  // a blank name is no name: the list is read instead
-  assert.equal(afdianName({ ...live.order, user_name: "   " }, names), "Grace");
+  assert.equal(afdianName(live.order, names), "Grace");
+  assert.equal(afdianName(live.order, new Map()), "Ada");
+  assert.equal(afdianName({ ...live.order, user_name: "   " }, new Map()), "");
 });
 
 test("an order without a name is looked up by private id, then by user id", () => {
@@ -303,7 +304,7 @@ test("the remark is the message of the entry", () => {
   assert.equal(entry.occurredAt, live.order.create_time * 1000);
 });
 
-test("the backfill files an order under the name the order carries", async () => {
+test("the backfill files an order under the sponsor list's name, not the one the order carries", async () => {
   const db = memoryD1();
   const env = { AFDIAN_USER_ID: "creator-1", AFDIAN_TOKEN: "secret", DB: db };
   const pages = {
@@ -317,7 +318,7 @@ test("the backfill files an order under the name the order carries", async () =>
   assert.deepEqual(result, { pages: 1, seen: 1, inserted: 1, named: 0 });
   const stored = (await db.prepare("SELECT * FROM supporters").all()).results;
   assert.equal(stored.length, 1);
-  assert.equal(stored[0].display_name, "Ada");
+  assert.equal(stored[0].display_name, "Somebody else");
   assert.equal(stored[0].message, "加油");
 });
 
@@ -335,21 +336,24 @@ test("the backfill names entries that were filed without a name, whatever their 
   await filed("202607051422310000000000001", "", "pending");
   await filed("202607051422310000000000002", "", "approved");
   await filed("202607051422310000000000003", "", "rejected");
-  await filed("202607051422310000000000004", "Grace", "pending");
+  await filed("202607051422310000000000004", "Grace", "approved");
+  await filed("202607051422310000000000005", "Wrong name", "pending");
 
   const orders = [
     { ...live.order, out_trade_no: "202607051422310000000000001" },
     { ...live.order, out_trade_no: "202607051422310000000000002" },
     { ...live.order, out_trade_no: "202607051422310000000000003" },
-    // this one would be Ada as well, but the entry already has a name and is left alone
-    { ...live.order, out_trade_no: "202607051422310000000000004", user_name: "" }
+    // this one would be Ada as well, but it is approved under a name and is left alone
+    { ...live.order, out_trade_no: "202607051422310000000000004", user_name: "" },
+    // a pending entry follows the source
+    { ...live.order, out_trade_no: "202607051422310000000000005" }
   ];
   const pages = {
     "/api/open/query-sponsor:1": { list: live.sponsors, total_page: 1 },
     "/api/open/query-order:1": { list: orders, total_page: 1 }
   };
   const result = await backfillAfdian(env, { fetchImpl: afdianFetch(pages) });
-  assert.deepEqual(result, { pages: 1, seen: 4, inserted: 0, named: 3 });
+  assert.deepEqual(result, { pages: 1, seen: 5, inserted: 0, named: 4 });
 
   const stored = (await db.prepare("SELECT dedupe_key, display_name, status FROM supporters ORDER BY id").all())
     .results.map((row) => ({ ...row }));
@@ -357,7 +361,8 @@ test("the backfill names entries that were filed without a name, whatever their 
     { dedupe_key: "afdian:202607051422310000000000001", display_name: "Ada", status: "pending" },
     { dedupe_key: "afdian:202607051422310000000000002", display_name: "Ada", status: "approved" },
     { dedupe_key: "afdian:202607051422310000000000003", display_name: "Ada", status: "rejected" },
-    { dedupe_key: "afdian:202607051422310000000000004", display_name: "Grace", status: "pending" }
+    { dedupe_key: "afdian:202607051422310000000000004", display_name: "Grace", status: "approved" },
+    { dedupe_key: "afdian:202607051422310000000000005", display_name: "Ada", status: "pending" }
   ]);
 });
 

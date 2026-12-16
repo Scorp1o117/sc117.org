@@ -65,12 +65,15 @@ export async function afdianSponsorNames(env, { maxPages = 10, fetchImpl = fetch
   return names;
 }
 
-/** The name to show for an order: the one the order itself carries, then the sponsor list by the
- *  sponsor's private id, then by the sponsor's user id. */
+/** The name to show for an order: the sponsor list by the sponsor's user id, then by their private
+ *  id, and only then the name the order carries. The order's user_name is not reliable: on the
+ *  live API (2026-12-16) order 20261208202121499952543638415 from sponsor 99ce5a1e… carried
+ *  another sponsor's name, while the sponsor list and the Afdian dashboard had the right one. */
 export function afdianName(order, sponsorNames = new Map()) {
-  if (typeof order.user_name === "string" && order.user_name.trim() !== "") return order.user_name;
   const fromList = (id) => (typeof id === "string" && id ? sponsorNames.get(id) : "") || "";
-  return fromList(order.user_private_id) || fromList(order.user_id);
+  const listed = fromList(order.user_id) || fromList(order.user_private_id);
+  if (listed) return listed;
+  return typeof order.user_name === "string" ? order.user_name.trim() : "";
 }
 
 /** The row an Afdian order becomes, or null when nothing was actually paid (a redeem code). */
