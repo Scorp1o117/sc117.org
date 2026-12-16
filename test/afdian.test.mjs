@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 
 import {
   afdianApiSign,
@@ -8,9 +11,20 @@ import {
   md5Hex,
   verifyAfdianWebhookSign
 } from "../src/supporters/afdian-sign.mjs";
-import { afdianEntry, backfillAfdian, handleAfdianWebhook, TEST_ORDER } from "../src/supporters/afdian.mjs";
+import {
+  afdianEntry,
+  afdianName,
+  afdianSponsorNames,
+  backfillAfdian,
+  handleAfdianWebhook,
+  TEST_ORDER
+} from "../src/supporters/afdian.mjs";
 import { memoryD1 } from "./helpers/d1.mjs";
 import { afdianFetch } from "./helpers/fetch.mjs";
+
+const here = dirname(fileURLToPath(import.meta.url));
+// an order and a sponsor list as Afdian's open API answers them
+const live = JSON.parse(readFileSync(join(here, "fixtures", "afdian-live.json"), "utf8"));
 
 // https://guide.afdian.com/creator/developer — the guide's own worked example
 test("the API signature matches the example in Afdian's documentation", () => {
@@ -181,7 +195,7 @@ test("the backfill files paid orders once and leaves the rest alone", async () =
   globalThis.fetch = afdianFetch(pages);
   try {
     const first = await backfillAfdian(env);
-    assert.deepEqual(first, { pages: 1, seen: 3, inserted: 1 });
+    assert.deepEqual(first, { pages: 1, seen: 3, inserted: 1, named: 0 });
     const stored = (await db.prepare("SELECT * FROM supporters").all()).results;
     assert.equal(stored.length, 1);
     assert.equal(stored[0].display_name, "Ada");
@@ -192,4 +206,133 @@ test("the backfill files paid orders once and leaves the rest alone", async () =
   } finally {
     globalThis.fetch = realFetch;
   }
+});
+
+test("the sponsor map answers to the private id an order names and to the sponsor's own id", async () => {
+  const env = { AFDIAN_USER_ID: "creator-1", AFDIAN_TOKEN: "secret" };
+  const names = await afdianSponsorNames(env, {
+    fetchImpl: afdianFetch({ "/api/open/query-sponsor:1": { list: live.sponsors, total_page: 1 } })
+  });
+  assert.equal(names.get("sponsor-private-1"), "Ada");
+  assert.equal(names.get("sponsor-user-1"), "Ada");
+  assert.equal(names.get("sponsor-user-2"), "Grace");
+});
+
+test("the name an order carries itself wins over the sponsor list", () => {
+  const names = new Map([["sponsor-private-1", "Grace"]]);
+  assert.equal(afdianName(live.order, names), "Ada");
+  // a blank name is no name: the list is read instead
+  assert.equal(afdianName({ ...live.order, user_name: "   " }, names), "Grace");
+});
+
+test("an order without a name is looked up by private id, then by user id", () => {
+  const names = new Map([
+    ["sponsor-private-1", "Ada"],
+    ["sponsor-user-2", "Grace"]
+  ]);
+  const unnamed = { ...live.order, user_name: "" };
+  assert.equal(afdianName(unnamed, names), "Ada");
+  assert.equal(afdianName({ ...unnamed, user_private_id: "somebody-else" }, names), "");
+  assert.equal(afdianName({ ...unnamed, user_private_id: "somebody-else", user_id: "sponsor-user-2" }, names), "Grace");
+  assert.equal(afdianName(unnamed), "");
+});
+
+test("the remark is the message of the entry", () => {
+  const entry = afdianEntry(live.order, afdianName(live.order));
+  assert.equal(entry.name, "Ada");
+  assert.equal(entry.message, "加油");
+  assert.equal(entry.dedupeKey, `afdian:${live.order.out_trade_no}`);
+  assert.equal(entry.occurredAt, live.order.create_time * 1000);
+});
+
+test("the backfill files an order under the name the order carries", async () => {
+  const db = memoryD1();
+  const env = { AFDIAN_USER_ID: "creator-1", AFDIAN_TOKEN: "secret", DB: db };
+  const pages = {
+    "/api/open/query-sponsor:1": {
+      list: [{ user: { user_id: "sponsor-user-1", name: "Somebody else", user_private_id: "sponsor-private-1" } }],
+      total_page: 1
+    },
+    "/api/open/query-order:1": { list: [live.order], total_page: 1 }
+  };
+  const result = await backfillAfdian(env, { fetchImpl: afdianFetch(pages) });
+  assert.deepEqual(result, { pages: 1, seen: 1, inserted: 1, named: 0 });
+  const stored = (await db.prepare("SELECT * FROM supporters").all()).results;
+  assert.equal(stored.length, 1);
+  assert.equal(stored[0].display_name, "Ada");
+  assert.equal(stored[0].message, "加油");
+});
+
+test("the backfill names entries that were filed without a name, whatever their status", async () => {
+  const db = memoryD1();
+  const env = { AFDIAN_USER_ID: "creator-1", AFDIAN_TOKEN: "secret", DB: db };
+  const filed = (outTradeNo, name, status) =>
+    db
+      .prepare(
+        `INSERT INTO supporters (source, dedupe_key, display_name, message, amount, currency, channel, occurred_at, status, created_at)
+         VALUES ('afdian', ?, ?, '加油', '20.00', 'CNY', '爱发电', 1, ?, 1)`
+      )
+      .bind(`afdian:${outTradeNo}`, name, status)
+      .run();
+  await filed("202607051422310000000000001", "", "pending");
+  await filed("202607051422310000000000002", "", "approved");
+  await filed("202607051422310000000000003", "", "rejected");
+  await filed("202607051422310000000000004", "Grace", "pending");
+
+  const orders = [
+    { ...live.order, out_trade_no: "202607051422310000000000001" },
+    { ...live.order, out_trade_no: "202607051422310000000000002" },
+    { ...live.order, out_trade_no: "202607051422310000000000003" },
+    // this one would be Ada as well, but the entry already has a name and is left alone
+    { ...live.order, out_trade_no: "202607051422310000000000004", user_name: "" }
+  ];
+  const pages = {
+    "/api/open/query-sponsor:1": { list: live.sponsors, total_page: 1 },
+    "/api/open/query-order:1": { list: orders, total_page: 1 }
+  };
+  const result = await backfillAfdian(env, { fetchImpl: afdianFetch(pages) });
+  assert.deepEqual(result, { pages: 1, seen: 4, inserted: 0, named: 3 });
+
+  const stored = (await db.prepare("SELECT dedupe_key, display_name, status FROM supporters ORDER BY id").all())
+    .results.map((row) => ({ ...row }));
+  assert.deepEqual(stored, [
+    { dedupe_key: "afdian:202607051422310000000000001", display_name: "Ada", status: "pending" },
+    { dedupe_key: "afdian:202607051422310000000000002", display_name: "Ada", status: "approved" },
+    { dedupe_key: "afdian:202607051422310000000000003", display_name: "Ada", status: "rejected" },
+    { dedupe_key: "afdian:202607051422310000000000004", display_name: "Grace", status: "pending" }
+  ]);
+});
+
+test("a signed push is stored under the name the order carries", async () => {
+  const key = await keyPair();
+  const db = memoryD1();
+  const env = { AFDIAN_USER_ID: "creator-1", AFDIAN_WEBHOOK_PUBLIC_KEY: key.pem, DB: db };
+  const response = await handleAfdianWebhook(pushRequest(await signedOrder({ ...live.order }, key)), env);
+  assert.equal(response.status, 200);
+  const stored = (await db.prepare("SELECT * FROM supporters").all()).results;
+  assert.equal(stored.length, 1);
+  assert.equal(stored[0].display_name, "Ada");
+  assert.equal(stored[0].message, "加油");
+});
+
+test("a push whose order carries no name is named from the sponsor list", async () => {
+  const key = await keyPair();
+  const db = memoryD1();
+  const env = { AFDIAN_USER_ID: "creator-1", AFDIAN_TOKEN: "secret", AFDIAN_WEBHOOK_PUBLIC_KEY: key.pem, DB: db };
+  const unnamed = { ...live.order, user_name: "" };
+  const pages = {
+    [`/api/open/query-order:${live.order.out_trade_no}`]: { list: [unnamed] },
+    "/api/open/query-sponsor:1": { list: live.sponsors, total_page: 1 }
+  };
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = afdianFetch(pages);
+  try {
+    const response = await handleAfdianWebhook(pushRequest(await signedOrder(unnamed, key)), env);
+    assert.equal(response.status, 200);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+  const stored = (await db.prepare("SELECT * FROM supporters").all()).results;
+  assert.equal(stored.length, 1);
+  assert.equal(stored[0].display_name, "Ada");
 });

@@ -1,0 +1,41 @@
+{
+  "sponsors": [
+    {
+      "user": {
+        "user_id": "sponsor-user-1",
+        "name": "Ada",
+        "avatar": "https://pic1.afdiancdn.com/user/sponsor-user-1/avatar/avatar.png",
+        "user_private_id": "sponsor-private-1"
+      }
+    },
+    {
+      "user": {
+        "user_id": "sponsor-user-2",
+        "name": "Grace",
+        "avatar": "https://pic1.afdiancdn.com/user/sponsor-user-2/avatar/avatar.png"
+      }
+    }
+  ],
+  "order": {
+    "out_trade_no": "202607051422310000000000001",
+    "user_id": "creator-1",
+    "plan_id": "e1c1a1b2c3d4e5f6",
+    "month": 1,
+    "total_amount": "20.00",
+    "show_amount": "20.00",
+    "status": 2,
+    "remark": "加油",
+    "redeem_id": "",
+    "product_type": 0,
+    "discount": "0.00",
+    "sku_detail": [],
+    "create_time": 1751708551,
+    "remote_id": "",
+    "user_name": "Ada",
+    "plan_title": "一杯咖啡",
+    "user_private_id": "sponsor-private-1",
+    "address_person": "",
+    "address_phone": "",
+    "address_address": ""
+  }
+}

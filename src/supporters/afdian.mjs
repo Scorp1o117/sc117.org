@@ -8,7 +8,7 @@
 import { afdianApiSign, AFDIAN_PLATFORM_PUBLIC_KEY, verifyAfdianWebhookSign } from "./afdian-sign.mjs";
 import { UnavailableError } from "./errors.mjs";
 import { json, methodNotAllowed, readJson } from "./http.mjs";
-import { insertPending, requireDb } from "./store.mjs";
+import { fillMissingName, insertPending, requireDb } from "./store.mjs";
 import { cleanText, MESSAGE_MAX, NAME_MAX } from "./text.mjs";
 
 const API_BASE = "https://afdian.com";
@@ -47,17 +47,30 @@ export async function afdianOrder(env, outTradeNo, fetchImpl = fetch) {
   return (data.list || []).find((order) => order.out_trade_no === outTradeNo) || null;
 }
 
-/** Sponsor id -> display name, from the sponsor list (the order itself carries no name). */
+/** Sponsor id -> display name, from the sponsor list. An order names its sponsor by
+ *  user_private_id, so the map answers to that id as well as to the sponsor's own user_id. */
 export async function afdianSponsorNames(env, { maxPages = 10, fetchImpl = fetch } = {}) {
   const names = new Map();
   for (let page = 1; page <= maxPages; page += 1) {
     const data = await afdianQuery(env, "/api/open/query-sponsor", { page }, fetchImpl);
     for (const item of data.list || []) {
-      if (item?.user?.user_id && typeof item.user.name === "string") names.set(item.user.user_id, item.user.name);
+      const user = item?.user;
+      if (!user || typeof user.name !== "string" || !user.name) continue;
+      for (const id of [user.user_id, user.user_private_id]) {
+        if (typeof id === "string" && id && !names.has(id)) names.set(id, user.name);
+      }
     }
     if (page >= Number(data.total_page || page)) break;
   }
   return names;
+}
+
+/** The name to show for an order: the one the order itself carries, then the sponsor list by the
+ *  sponsor's private id, then by the sponsor's user id. */
+export function afdianName(order, sponsorNames = new Map()) {
+  if (typeof order.user_name === "string" && order.user_name.trim() !== "") return order.user_name;
+  const fromList = (id) => (typeof id === "string" && id ? sponsorNames.get(id) : "") || "";
+  return fromList(order.user_private_id) || fromList(order.user_id);
 }
 
 /** The row an Afdian order becomes, or null when nothing was actually paid (a redeem code). */
@@ -96,7 +109,7 @@ export async function handleAfdianWebhook(request, env) {
 
     const hasApi = Boolean(env.AFDIAN_USER_ID && env.AFDIAN_TOKEN);
     let full = order;
-    let name = "";
+    let names = new Map();
     if (hasApi) {
       let found = null;
       try {
@@ -108,16 +121,16 @@ export async function handleAfdianWebhook(request, env) {
       if (!found && !signed) return reply(400, "order not found");
       if (found) full = { ...order, ...found };
       try {
-        name = (await afdianSponsorNames(env, { maxPages: 5 })).get(full.user_private_id) || "";
+        names = await afdianSponsorNames(env, { maxPages: 5 });
       } catch {
-        // the push is already proven; the entry goes in with no name and the owner reviews it
+        // the push is already proven; the order's own name is used and the owner reviews the entry
       }
     } else if (!signed) {
       return reply(400, "unsigned push and no API credentials to check it");
     }
 
     if (Number(order.status) !== 2) return reply(200);
-    const entry = afdianEntry(full, name);
+    const entry = afdianEntry(full, afdianName(full, names));
     if (!entry) return reply(200);
     await insertPending(requireDb(env), entry);
     return reply(200);
@@ -127,11 +140,12 @@ export async function handleAfdianWebhook(request, env) {
 }
 
 /** Pulls orders Afdian already has (a missed push, or everything from before the webhook) and
- *  files the ones that were paid as pending entries. Orders already in the list are skipped. */
+ *  files the ones that were paid as pending entries. Orders already in the list are skipped, but
+ *  an entry that went in without a name gets its name from here, whatever its status. */
 export async function backfillAfdian(env, { maxPages = 20, fetchImpl = fetch } = {}) {
   const db = requireDb(env);
   const names = await afdianSponsorNames(env, { maxPages: 10, fetchImpl });
-  const result = { pages: 0, seen: 0, inserted: 0 };
+  const result = { pages: 0, seen: 0, inserted: 0, named: 0 };
   for (let page = 1; page <= maxPages; page += 1) {
     const data = await afdianQuery(env, "/api/open/query-order", { page }, fetchImpl);
     const list = data.list || [];
@@ -139,9 +153,10 @@ export async function backfillAfdian(env, { maxPages = 20, fetchImpl = fetch } =
     if (!list.length) break;
     for (const order of list) {
       result.seen += 1;
-      if (Number(order.status) !== 2) continue;
-      const entry = afdianEntry(order, names.get(order.user_private_id));
+      const entry = afdianEntry(order, afdianName(order, names));
       if (!entry) continue;
+      if (entry.name && (await fillMissingName(db, entry.dedupeKey, entry.name))) result.named += 1;
+      if (Number(order.status) !== 2) continue;
       const { inserted } = await insertPending(db, entry);
       if (inserted) result.inserted += 1;
     }

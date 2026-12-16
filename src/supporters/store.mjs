@@ -39,6 +39,16 @@ export async function insertPending(db, entry) {
   return { inserted: (result.meta?.changes ?? 0) > 0 };
 }
 
+/** Fills in the name of an entry that was filed without one, whatever its status. True when a row
+ *  was changed; an entry that already has a name is left alone. */
+export async function fillMissingName(db, dedupeKey, name) {
+  const result = await db
+    .prepare("UPDATE supporters SET display_name = ? WHERE dedupe_key = ? AND display_name = ''")
+    .bind(name, dedupeKey)
+    .run();
+  return (result.meta?.changes ?? 0) > 0;
+}
+
 /** True when this transaction was claimed before: a row for it in the list (however it got
  *  there) or its key in the claim ledger. */
 export async function isTransactionTaken(db, claimKey) {
