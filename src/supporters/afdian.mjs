@@ -100,7 +100,8 @@ export async function handleAfdianWebhook(request, env) {
       return reply(400, "no order in the push");
     }
     if (order.out_trade_no === TEST_ORDER) return reply(200);
-    if (env.AFDIAN_USER_ID && order.user_id !== env.AFDIAN_USER_ID) return reply(400, "not our order");
+    // order.user_id is the sponsor's id, not the creator's, so it is never compared with
+    // AFDIAN_USER_ID: the push is proven by its signature or by the order being ours on the API
 
     const signed = typeof order.sign === "string" && order.sign !== "";
     if (signed && !(await verifyAfdianWebhookSign(order, env.AFDIAN_WEBHOOK_PUBLIC_KEY || AFDIAN_PLATFORM_PUBLIC_KEY))) {

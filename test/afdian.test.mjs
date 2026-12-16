@@ -139,15 +139,41 @@ test("a push whose signature does not verify is refused and nothing is stored", 
   assert.equal((await db.prepare("SELECT * FROM supporters").all()).results.length, 0);
 });
 
-test("an order for somebody else's page is refused", async () => {
+test("a push whose user_id is the sponsor's, not the creator's, is filed when the API finds the order", async () => {
   const key = await keyPair();
   const db = memoryD1();
-  const env = { AFDIAN_USER_ID: "creator-1", AFDIAN_WEBHOOK_PUBLIC_KEY: key.pem, DB: db };
-  const response = await handleAfdianWebhook(
-    pushRequest(await signedOrder({ user_id: "someone-else" }, key)),
-    env
-  );
-  assert.equal(response.status, 400);
+  const env = { AFDIAN_USER_ID: "creator-1", AFDIAN_TOKEN: "secret", AFDIAN_WEBHOOK_PUBLIC_KEY: key.pem, DB: db };
+  assert.notEqual(live.order.user_id, env.AFDIAN_USER_ID);
+  const pages = {
+    [`/api/open/query-order:${live.order.out_trade_no}`]: { list: [live.order] },
+    "/api/open/query-sponsor:1": { list: live.sponsors, total_page: 1 }
+  };
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = afdianFetch(pages);
+  try {
+    const response = await handleAfdianWebhook(pushRequest(await signedOrder({ ...live.order }, key)), env);
+    assert.equal(response.status, 200);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+  const stored = (await db.prepare("SELECT * FROM supporters").all()).results;
+  assert.equal(stored.length, 1);
+  assert.equal(stored[0].display_name, "Ada");
+  assert.equal(stored[0].status, "pending");
+});
+
+test("an unsigned push for an order the API does not have is refused and nothing is stored", async () => {
+  const db = memoryD1();
+  const env = { AFDIAN_USER_ID: "creator-1", AFDIAN_TOKEN: "secret", DB: db };
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = afdianFetch({ [`/api/open/query-order:${live.order.out_trade_no}`]: { list: [] } });
+  try {
+    const response = await handleAfdianWebhook(pushRequest({ ...live.order }), env);
+    assert.equal(response.status, 400);
+    assert.deepEqual(await response.json(), { ec: 400, em: "order not found" });
+  } finally {
+    globalThis.fetch = realFetch;
+  }
   assert.equal((await db.prepare("SELECT * FROM supporters").all()).results.length, 0);
 });
 
