@@ -11,29 +11,37 @@ request is not a redirect.
 
 | File | What |
 |---|---|
-| `public/support/index.html` | the page: bilingual markup, inline pre-paint script, the sky layer, the mascot layer, Ko-fi iframe, Afdian deep link |
+| `public/support/index.html` | the page: bilingual markup, inline pre-paint script, the sky layer, Ko-fi iframe, Afdian deep link, the crypto card |
 | `public/assets/support.css` | all styles for `/support` only (the home pages keep `tokens.css` / `site.css`) |
-| `public/assets/support.js` | manual controls: language, swap, amount, Ko-fi ready state, iframe focus ring, sky parallax |
-| `public/assets/support/fonts/ResourceHanRounded-{Regular,Medium,Bold}.woff2` | the page's typeface, subset to the 260 characters it paints (32.2 / 32.2 / 32.7 KB) |
+| `public/assets/support.js` | manual controls: language, swap, amount, crypto tabs and copy button, Ko-fi ready state, iframe focus ring, sky parallax |
+| `public/assets/support-crypto.js` | the three crypto addresses — the only place in the source where they are written |
+| `public/assets/support-qr.js` | the QR encoder the crypto card draws its codes with: qrcode-generator 2.0.4 by Kazuhiko Arase (MIT), vendored and minified, so nothing leaves the site for a QR code |
+| `scripts/test-crypto-addresses.js` | checks the three addresses against the values the owner gave, their formats, and that each is written exactly once under `public/` |
+| `public/assets/support/fonts/ResourceHanRounded-{Regular,Medium,Bold}.woff2` | the page's typeface, subset to the characters it paints (36.8 / 36.8 / 37.3 KB) |
 | `public/assets/support/fonts/OFL.txt` | the SIL OFL 1.1 licence the font is distributed under |
 | `scripts/subset-font.py` | regenerates the three subsets and prints the fallback metrics (see **Typeface**) |
 | `scripts/build-backdrop.js` | regenerates the sky and the mascot pictures from the source art (see **Art**) |
 | `public/support/zh/index.html` | Chinese share link: carries the Chinese Open Graph card, then sends the visitor to `/support/?lang=zh&region=cn` |
 | `public/assets/support/sky-wide-{640,960,1280,1600,1920,2172}.{avif,webp}`, `sky-wide-1600.jpg` | the sky behind the whole page on desktop and tablet, one picture in six sizes (AVIF 7–34 KB, WebP 9–51 KB, one JPEG fallback) |
 | `public/assets/support/sky-tall-{480,720,941}.{avif,webp}`, `sky-tall-941.jpg` | the same sky in portrait, for phones (AVIF 13–29 KB, WebP 19–47 KB, one JPEG fallback) |
-| `public/assets/support/mascot-{a,b,c}-{240,480,640,760,900,1100}.{avif,webp}`, `mascot-{a,b,c}-640.png` | the three full-body mascots, one per visit (AVIF 17–142 KB, WebP 24–400 KB, one PNG fallback each) |
-| `public/assets/support/sticker-{kofi,afdian}.webp` | transparent chibi stickers for the two cards (15 and 18 KB) |
+| `public/assets/support/mascot-{a,b,c}-{240,480,640,760,900,1100}.{avif,webp}`, `mascot-{a,b,c}-640.png` | the three full-body mascots; no longer on the page since the layout was centred (see **Layout and screen size**) |
+| `public/assets/support/sticker-{kofi,afdian}.webp` | transparent chibi stickers for the two payment cards (15 and 18 KB) |
 | `public/assets/support/og-banner.jpg`, `og-banner-zh.jpg`, `og.jpg`, `og-zh.jpg`, `og.html` | finished 3:1 banners and their 1200×630 Open Graph letterboxes; `og.html` is the source |
 | `src/hf-banner.js` | the only server code on the site: `/support/hf-banner` (see below) |
 | `public/support/banners/<style>-<lang>.{webp,jpg}` | the six Hugging Face banners (cafe, night, watercolor × en, zh) at 1600×533, 147–339 KB WebP and 186–237 KB JPEG |
 | `public/sitemap.xml` | one added `<url>` for `/support/` with zh / en / x-default alternates |
 | `docs/support-page/` | evidence: screenshots, `evidence.json`, interaction checks, viewport matrix, layout and contrast checks, rendered audits |
+| `docs/support-page/screenshots-crypto/` | the crypto card: desktop and phone, Chinese and English, including the copied state |
+| `docs/support-page/screenshots-layout/` | the centred three-card layout: 1440×900, 1920×1080 and 2560×1440 first screens in Chinese, 1440×900 in English, 390×844 in Chinese |
 
-No analytics, no third-party script, no CDN. The only third-party request the page makes is the
-Ko-fi iframe; inside that frame Ko-fi loads its own things (PayPal, Google Tag Manager, Cloudflare
-Insights, Google Fonts), which the page does not control. The page's own typeface is served from
-this repo (`public/assets/support/fonts/`), so nothing about it needs a network the visitor may not
-have.
+The page itself adds no analytics and no third-party script, and no CDN; the only one is the
+cookieless Web Analytics Cloudflare injects at the edge (`static.cloudflareinsights.com`), which
+the owner keeps on. It is not in this repo and not in the HTML this Worker serves — Cloudflare adds
+it to every page of the zone, the home pages included. The only third-party request the page itself
+makes is the Ko-fi iframe; inside that frame Ko-fi loads its own things (PayPal, Google Tag Manager,
+Cloudflare Insights, Google Fonts), which the page does not control. The page's own typeface is
+served from this repo (`public/assets/support/fonts/`), so nothing about it needs a network the
+visitor may not have.
 
 ## How the page decides what to show
 
@@ -60,27 +68,30 @@ Singapore, fr-FR + Paris): all ten produced the expected language and order.
 
 ### Layout and screen size
 
-Two layers sit behind the content. The **sky** is one picture fixed to the viewport that covers it
-at every size, so there is no second image to join to and no seam; what falls outside the frame is
-cropped sky. The **mascot** is a layer of her own: one of three full-body poses, picked at random
-per visit by the inline script before the first paint and shown by CSS alone, so the art is the
-same for the whole visit and nothing moves when it arrives.
+One layer sits behind the content: the **sky**, one picture fixed to the viewport that covers it at
+every size, so there is no second image to join to and no seam; what falls outside the frame is
+cropped sky. The full-body **mascot** that stood on the left was taken off the page when the layout
+was centred; her pictures are still in `public/assets/support/` and `scripts/build-backdrop.js`
+still regenerates them, but the page no longer loads them. The small stickers on the two payment
+cards stay.
 
-- **Desktop (≥ 900 px).** The left 44.5 % of the page is the mascot's; the title block and the
-  cards sit in the right column over the open sky. She is anchored to the card group's left edge,
-  so on an ultrawide screen she travels with the content instead of sticking to the far edge, and
-  she is never wider than the column the cards leave free (78 % of the first screen's height, less
-  where the column is narrower: 70 % at 1024×768). She is never taller than that column either, so
-  her feet stay above the footer on a very wide window, where the cards end well above the fold
-  (61 % at 3440×1440). From 1180 px the two cards are side by side (324 px each at 1280, 369 px at
-  1440); from 900 to 1179 px they stack in the right column, where they have room. The order
-  control sits in the title block's top-right corner.
-- **Phones and tablets (< 900 px).** One column. The mascot stands beside the title, in the open
-  band between the header and the title block and in front of the title panel's empty right side,
-  and she ends above the first card. The order control moves into the header row, left of the
-  language switch. With Ko-fi first below 840 px of height the title block is hidden, and the
-  mascot goes with it: there is no room above the first card, and the pay control has to stay in
-  the first screen.
+The title block and the cards share one column that is centred in the page — at most 1560 px wide,
+with the same margin on both sides — over the open sky.
+
+- **Wide screens (≥ 1200 px).** The three cards stand in one row: equal width, the same 22 px gap
+  between them, tops and heights aligned (439 px each at 1440 px, 479 px at 1920 px and above). The
+  first screen holds all three titles and the main controls — the Afdian pay button, the whole
+  Ko-fi panel, and the crypto card's tabs, address and QR code (measured at 1440×900, 1920×1080
+  and 2560×1440).
+- **Medium widths (900–1199 px).** The two cards that can come first share the first row and the
+  crypto card runs under both.
+- **Phones and tablets (< 900 px).** One column: the title, then the cards in order. The order
+  control moves into the header row, left of the language switch. With Ko-fi first below 840 px of
+  height the title block is hidden: there is no room above the first card, and the pay control has
+  to stay in the first screen.
+
+The region still decides which of Ko-fi and Afdian comes first, and the first one keeps the badge
+and the selected edge; the crypto card is always third and never carries either.
 
 The Ko-fi panel is 560 px tall and its pay button ends 498 px into it, so what sits above the panel
 decides whether paying needs a scroll. The page removes the least important thing first:
@@ -91,8 +102,8 @@ decides whether paying needs a scroll. The page removes the least important thin
 | desktop, < 840 px high | no eyebrow, no reassurance line (it moves under the cards); tighter title block |
 | desktop, < 740 px high | with Ko-fi first the title block is hidden (the panel carries its own "Support SC117" line); with 爱发电 first it stays |
 | desktop, < 660 px high | the order control moves into the header row |
-| phones, ≥ 840 px high | headline and tagline under the header, with the mascot beside them |
-| phones, < 840 px high | with Ko-fi first the title block and the mascot are hidden; with 爱发电 first both stay |
+| phones, ≥ 840 px high | headline and tagline under the header |
+| phones, < 840 px high | with Ko-fi first the title block is hidden; with 爱发电 first it stays |
 | any, < 765 px high | tighter cards; the sticker ends above the second line of the lede |
 | any, ≤ 340 px wide | the lede drops to 13 px and the sticker to 72 px, so the lede stays on one line |
 
@@ -146,6 +157,28 @@ The pay button never moves within a tier, and the order control is always visibl
   the always-visible link exist. The screenshots in `docs/support-page/screenshots/` were taken
   with a normal Chrome/Edge user agent; the script retries a shot until the panel is up (1–3
   attempts) and records the attempt count in `evidence.json`.
+
+### Crypto
+
+- **Three networks, one address each**, behind three tabs: EVM (Ethereum, Base, Arbitrum and BNB
+  Chain — USDC, USDT, ETH), Solana (USDC, SOL) and Bitcoin mainnet (BTC). Every tab states what is
+  accepted, repeats the warning that coins sent on the wrong network cannot be recovered and that
+  nothing may be sent from other networks such as Tron, shows the whole address in the page's
+  monospace face (wrapping inside the card, selectable by hand), a copy button with a
+  「已复制 / Copied」 state, and a QR code of the address.
+- **The addresses are written once**, in `public/assets/support-crypto.js`. The text on the card,
+  what the copy button puts on the clipboard and what the QR code encodes are all rendered from
+  that constant by `support.js`, so the three cannot drift apart.
+- **The QR code is drawn in the page** by the vendored local encoder in
+  `public/assets/support-qr.js` (qrcode-generator 2.0.4, MIT): no third-party QR service and no
+  external script is called. It holds the plain address, without a `bitcoin:` or `ethereum:`
+  prefix, and is 168 px wide.
+- **Checked.** `node scripts/test-crypto-addresses.js` asserts the three addresses against the
+  values the owner gave, their formats (0x followed by 40 lowercase hex digits; base58 decoding to
+  32 bytes; a valid bech32 checksum on a witness v0 20-byte program) and that each is written
+  exactly once under `public/`. In a real browser, for every tab and in both languages, the
+  address on the page, the clipboard after pressing the copy button and the decoded QR pixels are
+  compared with the constant; all three matched, locally and on the live site.
 
 ### Render checks (real Edge through playwright-core, local static server)
 
@@ -228,10 +261,10 @@ language, format and headers; 30 requests spread over all three styles; `/`, `/z
 ## Design
 
 Direction: the banner, made usable, with the approved sky artwork as the whole page, dressed in the
-furniture of the Plinth desktop app ("Basalt Period"). The sky is fixed behind everything and the
-mascot is a layer of her own beside the card group; the title block, the two cards and the line
-under the cards are frosted glass (a white tint over a blur, with a 95 % white fallback where
-`backdrop-filter` is missing, as in old WeChat or QQ webviews).
+furniture of the Plinth desktop app ("Basalt Period"). The sky is fixed behind everything; the
+title block, the three cards and the line under the cards are frosted glass (a white tint over a
+blur, with a 95 % white fallback where `backdrop-filter` is missing, as in old WeChat or QQ
+webviews).
 Ice-blue ground, saturated blue gradient, the heavy italic display line and the sparkles come from
 the Hugging Face banner the visitor just clicked; the payment controls are still the plainest, most
 solid things on the page (one dark button, one white panel, nothing decorative near them).
@@ -382,9 +415,8 @@ subsets) and the stylesheet are unchanged.
    letterbox. A 5:4 card would be a separate asset.
 3. **Short phones with Ko-fi first.** Below 840 px of viewport height (for example an iPhone SE in
    Safari with both toolbars showing) the title block is hidden so the Tip button stays in the
-   first screen, and the mascot, which stands beside the title, goes with it: there is no room
-   above the first card, and the pay control may not move. With 爱发电 first both stay at every
-   height tested.
+   first screen: there is no room above the first card, and the pay control may not move. With
+   爱发电 first it stays at every height tested.
 4. **Ko-fi panel language.** The panel is English only; the Chinese card says "面板为英文界面".
 5. **Dark mode** is not implemented (light only), as the brief allowed.
 6. **The check scripts** (server, screenshot, matrix, layout, contrast, interaction and audit
