@@ -1257,10 +1257,6 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
 /* without the script there is no address to show, so the card is not shown at all */
 .no-js .card--crypto { display: none; }
 
-/* no sticker in this card's corner, so nothing has to be kept clear of one */
-.card--crypto .card-head { padding-right: 0; }
-.card--crypto .card-lede::before { display: none; }
-
 /* the app's segmented control again: one capsule track, and a single surface that glides to the
    chosen tab instead of a background appearing under it */
 .tabs {
