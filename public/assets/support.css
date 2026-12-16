@@ -259,6 +259,10 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  /* the page is a column: the header, the content and the footer, so the content takes the
+     space that is left and the footer sits at the bottom of the viewport */
+  display: flex;
+  flex-direction: column;
   background: linear-gradient(180deg, #F4F9FF 0%, #EAF3FF 44%, #F4F9FF 100%);
   color: var(--color-text);
   font-family: var(--font-text);
@@ -304,7 +308,9 @@ svg.icon.filled { fill: currentColor; stroke: none; }
 a, button, input, .card { scroll-margin-top: 76px; }
 
 .shell {
-  max-width: 1180px;
+  /* the same width and the same side margins as the content column, so the header and the
+     footer line up with the cards below them */
+  max-width: 1560px;
   margin-inline: auto;
   padding-inline: var(--sp-gutter);
 }
@@ -510,12 +516,19 @@ html[data-lang="en"] .lang-link[data-set-lang="en"] {
 
 .page {
   position: relative;
+  /* takes the height the header and the footer leave, and the column inside it is centred in
+     that space when it is shorter than the viewport (auto margins collapse to zero once the
+     content is taller, so nothing is pushed out of reach at the top) */
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
 }
 
 .page-col {
   position: relative;
   min-width: 0;
   max-width: 1560px;
+  margin-block: auto;
   margin-inline: auto;
   padding-inline: var(--sp-gutter);
 }
@@ -1435,8 +1448,10 @@ html[data-region="intl"] .card--kofi .badge { display: inline-flex; }
   transition-timing-function: var(--motion-ease-exit);
 }
 
-/* the quiet zone is the white box: the encoder writes the address and nothing else */
+/* the quiet zone is the white box: the encoder writes the address and nothing else. It sits in the
+   middle of the card, under the address box it belongs to, instead of hanging on the left edge */
 .crypto-qr {
+  justify-self: center;
   width: 168px;
   height: 168px;
   padding: 8px;
