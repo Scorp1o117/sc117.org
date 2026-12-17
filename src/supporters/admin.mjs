@@ -119,18 +119,24 @@ const PAGE = `<!DOCTYPE html>
       }
       var actions = document.createElement('div');
       actions.className = 'actions';
+      // a pending entry can be approved or rejected; an approved one hidden, a rejected one shown again.
+      // Hiding is the way to take a Ko-fi or Afdian entry down: a deleted one comes back with the
+      // next push or the nightly backfill, a rejected one stays rejected
+      var button = function (label, action, primary) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        if (primary) b.className = 'primary';
+        b.textContent = label;
+        b.addEventListener('click', function () { act(entry.id, action, 'POST'); });
+        actions.appendChild(b);
+      };
       if (entry.status === 'pending') {
-        var approve = document.createElement('button');
-        approve.type = 'button';
-        approve.className = 'primary';
-        approve.textContent = '通过';
-        approve.addEventListener('click', function () { act(entry.id, 'approve', 'POST'); });
-        actions.appendChild(approve);
-        var reject = document.createElement('button');
-        reject.type = 'button';
-        reject.textContent = '拒绝';
-        reject.addEventListener('click', function () { act(entry.id, 'reject', 'POST'); });
-        actions.appendChild(reject);
+        button('通过', 'approve', true);
+        button('拒绝', 'reject', false);
+      } else if (entry.status === 'approved') {
+        button('隐藏', 'reject', false);
+      } else if (entry.status === 'rejected') {
+        button('恢复公开', 'approve', false);
       }
       var remove = document.createElement('button');
       remove.type = 'button';
