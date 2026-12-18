@@ -4,10 +4,34 @@
 
 import { backfillAfdian } from "./afdian.mjs";
 import { verifyAccess } from "./access.mjs";
+import { normalizeTxHash } from "./chains.mjs";
 import { errorResponse, json, methodNotAllowed } from "./http.mjs";
 import { listForReview, remove, requireDb, setStatus } from "./store.mjs";
 
 const STATUSES = new Set(["pending", "approved", "rejected"]);
+const EXPLORERS = new Map([
+  ["ethereum", "https://etherscan.io/tx/"],
+  ["base", "https://basescan.org/tx/"],
+  ["arbitrum", "https://arbiscan.io/tx/"],
+  ["bnb", "https://bscscan.com/tx/"],
+  ["solana", "https://solscan.io/tx/"],
+  ["bitcoin", "https://mempool.space/tx/"]
+]);
+
+export function parseCryptoTransaction(dedupeKey) {
+  if (typeof dedupeKey !== "string") return null;
+  const parts = /^crypto:([a-z]+):([^:]+):([A-Z0-9]+)$/.exec(dedupeKey);
+  if (!parts) return null;
+  const [, network, hash] = parts;
+  const explorer = EXPLORERS.get(network);
+  if (!explorer) return null;
+  try {
+    const txHash = normalizeTxHash(network, hash);
+    return { network, txHash, explorerUrl: explorer + txHash };
+  } catch {
+    return null;
+  }
+}
 
 const PAGE = `<!DOCTYPE html>
 <html lang="zh-CN">
@@ -36,6 +60,12 @@ const PAGE = `<!DOCTYPE html>
   .name { font-weight: 600; color: #161718; }
   .amount { font-variant-numeric: tabular-nums; }
   .meta { color: #5A5D5F; font-size: 13.5px; }
+  .transaction { margin-top: 6px; align-items: center; gap: 6px 10px; }
+  .tx-hash { font: 13px/1.6 ui-monospace, monospace; }
+  .transaction button { min-height: 32px; padding: 3px 10px; font-size: inherit; }
+  .transaction a { color: inherit; text-underline-offset: 3px; }
+  .transaction a:focus-visible { outline: 2px solid #161718; outline-offset: 2px; }
+  .verified { padding: 1px 8px; border-radius: 9999px; background: #F4F9FF; color: #3A3C3E; font-size: 12px; }
   .message { margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
   .actions { display: flex; gap: 8px; margin-top: 10px; }
   .empty { color: #5A5D5F; }
@@ -111,6 +141,40 @@ const PAGE = `<!DOCTYPE html>
       row.appendChild(cell('amount', formatAmount(entry)));
       row.appendChild(cell('meta', entry.channel + ' · ' + formatDate(entry.occurred_at)));
       item.appendChild(row);
+      if (entry.source === 'crypto') {
+        var transaction = document.createElement('div');
+        transaction.className = 'row meta transaction';
+        if (entry.txHash) {
+          var hash = document.createElement('code');
+          hash.className = 'tx-hash';
+          hash.textContent = entry.txHash.slice(0, 6) + '…' + entry.txHash.slice(-4);
+          hash.setAttribute('title', entry.txHash);
+          transaction.appendChild(hash);
+          var copy = document.createElement('button');
+          copy.type = 'button';
+          copy.textContent = '复制';
+          copy.setAttribute('aria-label', '复制交易哈希');
+          copy.addEventListener('click', async function () {
+            try {
+              await navigator.clipboard.writeText(entry.txHash);
+              say('已复制');
+            } catch {
+              say('复制失败，请手动复制交易哈希');
+            }
+          });
+          transaction.appendChild(copy);
+        }
+        if (entry.explorerUrl) {
+          var explorer = document.createElement('a');
+          explorer.textContent = '在区块浏览器查看';
+          explorer.setAttribute('href', entry.explorerUrl);
+          explorer.setAttribute('target', '_blank');
+          explorer.setAttribute('rel', 'noopener noreferrer');
+          transaction.appendChild(explorer);
+        }
+        transaction.appendChild(cell('verified', '链上已核对'));
+        item.appendChild(transaction);
+      }
       if (entry.message) {
         var message = document.createElement('p');
         message.className = 'message';
@@ -221,7 +285,11 @@ export async function handleAdminApi(request, env) {
         limit,
         offset
       });
-      return json({ ok: true, total, entries }, 200, { "cache-control": "no-store" });
+      const reviewed = entries.map((entry) => {
+        const transaction = entry.source === "crypto" ? parseCryptoTransaction(entry.dedupe_key) : null;
+        return transaction ? { ...entry, txHash: transaction.txHash, explorerUrl: transaction.explorerUrl } : entry;
+      });
+      return json({ ok: true, total, entries: reviewed }, 200, { "cache-control": "no-store" });
     }
 
     if (path === "/afdian-backfill") {

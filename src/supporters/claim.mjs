@@ -2,13 +2,13 @@
 //
 // The page never shows the sender's wallet address, only what they typed here. What the chain
 // says decides the amount, the coin and the network; what the visitor types is only a name and
-// a message, and the entry waits for the owner either way.
+// a message; a verified claim is public at once.
 
 import { ADDRESSES } from "./addresses.mjs";
 import { normalizeTxHash, verifyTransfer } from "./chains.mjs";
 import { ClaimError } from "./errors.mjs";
 import { errorResponse, ipHash, json, methodNotAllowed, readJson } from "./http.mjs";
-import { claimTransaction, hitRateLimit, insertPending, isTransactionTaken, releaseTransaction, requireDb } from "./store.mjs";
+import { claimTransaction, hitRateLimit, insertApproved, isTransactionTaken, releaseTransaction, requireDb } from "./store.mjs";
 import { cleanText, MESSAGE_MAX, NAME_MAX } from "./text.mjs";
 
 const CLAIM_LIMIT = 5;
@@ -54,7 +54,7 @@ export async function handleClaim(request, env) {
     const filed = [];
     try {
       for (const payment of payments) {
-        const { inserted } = await insertPending(db, {
+        const { inserted } = await insertApproved(db, {
           source: "crypto",
           dedupeKey: `${claimKey}:${payment.asset}`,
           claimKey,

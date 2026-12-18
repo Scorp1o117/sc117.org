@@ -19,9 +19,7 @@ export async function insertPending(db, entry) {
   return insertEntry(db, entry, "pending");
 }
 
-/** Inserts an entry that is public at once: a payment the platform itself pushed or listed
- *  (Ko-fi, Afdian), which the owner chose not to review. Crypto claims stay pending, since the
- *  claimant types the name. Returns inserted: false when the dedupe key is already there. */
+/** Inserts a public entry; returns inserted: false when its dedupe key is already there. */
 export async function insertApproved(db, entry) {
   return insertEntry(db, entry, "approved");
 }

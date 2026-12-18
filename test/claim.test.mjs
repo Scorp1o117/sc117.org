@@ -49,7 +49,7 @@ async function withFetch(fetchImpl, run) {
   }
 }
 
-test("a verified claim is filed as pending with the amount the chain reports", async () => {
+test("a verified claim is public at once with the amount the chain reports", async () => {
   const db = memoryD1();
   const env = { DB: db };
   const response = await withFetch(replayFetch({ evm: ethToUs }), () =>
@@ -70,7 +70,8 @@ test("a verified claim is filed as pending with the amount the chain reports", a
   assert.equal(stored[0].amount, "0.10199");
   assert.equal(stored[0].currency, "ETH");
   assert.equal(stored[0].channel, "Ethereum");
-  assert.equal(stored[0].status, "pending");
+  assert.equal(stored[0].status, "approved");
+  assert.ok(stored[0].reviewed_at > 0);
 });
 
 test("the same transaction cannot be claimed twice", async () => {
@@ -303,20 +304,12 @@ test("claims from one address are rate limited", async () => {
   assert.equal(other.status, 400);
 });
 
-test("the public list only carries entries the owner approved", async () => {
+test("a verified claim appears in the public list without manual approval", async () => {
   const db = memoryD1();
   const env = { DB: db };
   await withFetch(replayFetch({ evm: ethToUs }), () =>
     handleClaim(claim({ network: "ethereum", txHash: native.txHash, name: "Ada", message: "thanks!" }), env)
   );
-
-  const before = await handlePublicList(new Request("https://sc117.org/support/api/supporters"), env);
-  const beforeBody = await before.json();
-  assert.equal(beforeBody.total, 0);
-  assert.deepEqual(beforeBody.entries, []);
-
-  const id = (await db.prepare("SELECT id FROM supporters").all()).results[0].id;
-  assert.equal(await setStatus(db, id, "approved"), true);
 
   const after = await handlePublicList(new Request("https://sc117.org/support/api/supporters"), env);
   const afterBody = await after.json();
@@ -332,6 +325,35 @@ test("the public list only carries entries the owner approved", async () => {
     }
   ]);
   assert.ok(after.headers.get("cache-control").includes("max-age"));
+});
+
+test("an automatically public claim can be hidden and restored by the owner", async () => {
+  const db = memoryD1();
+  const env = { DB: db };
+  const body = { network: "ethereum", txHash: native.txHash, name: "Ada" };
+  await withFetch(replayFetch({ evm: ethToUs }), () => handleClaim(claim(body), env));
+  const id = (await db.prepare("SELECT id FROM supporters").all()).results[0].id;
+
+  assert.equal(await setStatus(db, id, "rejected"), true);
+  const hidden = await handlePublicList(new Request("https://sc117.org/support/api/supporters"), env);
+  assert.deepEqual((await hidden.json()).entries, []);
+  const again = await handleClaim(claim(body), env);
+  assert.equal(again.status, 409);
+
+  assert.equal(await setStatus(db, id, "approved"), true);
+  const restored = await handlePublicList(new Request("https://sc117.org/support/api/supporters"), env);
+  assert.equal((await restored.json()).total, 1);
+});
+
+test("older pending claims remain hidden until approved", async () => {
+  const db = memoryD1();
+  await db.prepare(
+    `INSERT INTO supporters (source, dedupe_key, display_name, message, amount, currency, channel, occurred_at, status, created_at)
+     VALUES ('crypto', ?, 'Ada', '', '1', 'ETH', 'Ethereum', 1, 'pending', 1)`
+  ).bind(`crypto:ethereum:${native.txHash}:ETH`).run();
+  const pending = await handlePublicList(new Request("https://sc117.org/support/api/supporters"), { DB: db });
+  assert.equal((await pending.json()).total, 0);
+  assert.equal((await db.prepare("SELECT status FROM supporters").first()).status, "pending");
 });
 
 test("the public list is paged", async () => {

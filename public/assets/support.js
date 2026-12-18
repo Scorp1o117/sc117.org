@@ -28,7 +28,7 @@
       copied: 'Address copied',
       anonymous: 'Anonymous',
       listFailed: 'The list could not be loaded right now.',
-      claimOk: 'Checked on chain. It will appear here once the owner approves it.',
+      claimOk: 'Checked on chain. Your name is now public. Refresh the page to see it; the list is cached for up to 30 seconds.',
       claimFailed: 'Could not check this right now. Nothing was saved — please try again later.',
       claimErrors: {
         bad_request: 'Something in the form could not be read. Please try again.',
@@ -55,7 +55,7 @@
       copied: '地址已复制',
       anonymous: '匿名',
       listFailed: '名单暂时读取不出来',
-      claimOk: '链上核对通过，等主人审核后显示',
+      claimOk: '链上核对通过，名字已自动公开，名单最多缓存 30 秒，请稍后刷新查看',
       claimFailed: '现在没法核对，没有保存任何东西，请稍后再试',
       claimErrors: {
         bad_request: '表单里的内容读不出来，请再试一次',
@@ -398,7 +398,7 @@
   }
 
   /* ---------- supporters list ----------
-     Reads /support/api/supporters, which only ever returns entries the owner approved, and
+     Reads /support/api/supporters, which only ever returns public entries, and
      paints every field with textContent: nothing a supporter typed can become markup. */
 
   var SUPPORTERS_URL = '/support/api/supporters';

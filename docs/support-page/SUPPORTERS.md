@@ -2,10 +2,13 @@
 
 The block under the three payment cards. Every entry shows a name, an optional message, the
 amount in the currency it was paid in (never converted), the channel and the date. Ko-fi and
-爱发电 entries come from the platforms themselves and are public at once (the owner's choice,
-2026-12-17); a crypto claim names itself, so it stays hidden until the owner approves it on
-`/support/admin`, where any entry can also be rejected or deleted later. A private Ko-fi
-donation is listed by name and amount without its message.
+爱发电 entries come from the platforms themselves and are public at once. Crypto claims are
+also public automatically once the on-chain check passes (the owner's choice, 2026-12-18).
+On `/support/admin`, any entry can be hidden, rejected or deleted later; existing pending
+entries still need review. A private Ko-fi donation is listed by name and amount without its message.
+Crypto entries on the review page show a shortened transaction hash with the full hash in its
+title, a copy button, a network-specific block explorer link, and a 链上已核对 badge. Unknown
+networks or malformed dedupe keys do not produce links.
 
 ## Endpoints
 
@@ -108,7 +111,7 @@ untouched.
 ## Tests
 
 ```sh
-node --test test/*.test.mjs      # 54 checks: webhooks, signatures, chain parsing, claims
+node --test test/*.test.mjs      # webhooks, signatures, chain parsing, claims, review metadata
 node scripts/test-crypto-addresses.js
 ```
 
@@ -117,7 +120,7 @@ the network; `node scripts/record-chain-fixtures.mjs` records new ones.
 
 ## Known limits
 
-- The public list is cached for 30 s, so an approval shows up within half a minute.
+- The public list is cached for 30 s, so a new verified claim or an approval shows up within half a minute.
 - The page text changed, so the font subset was regenerated with `scripts/subset-font.py` from
   the Plinth app's copy of Resource Han Rounded CN 0.990; the fallback metrics it prints moved
   by under 1 % and the hand-tuned values in `support.css` were left as they are.
