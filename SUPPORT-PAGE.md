@@ -248,6 +248,6 @@ The redesign of the page (2026-12) did not touch the endpoint or its pictures.
 
 ## Old pictures
 
-Not used by any page since 2026-12-25, kept until the owner decides: `public/assets/support/`
-`sky-*`, `mascot-*`, `sticker-*`, `og-banner.jpg`, `og-banner-zh.jpg`, `og.html`, and
-`scripts/build-backdrop.js`, which made them.
+The backdrop, mascot and sticker pictures of the earlier page, its two share banners and `og.html`
+were removed from `public/assets/support/` on 2026-12-25 (last in commit `727b724`).
+`scripts/build-backdrop.js`, which made the backdrop and mascots, is kept; no page needs it.
