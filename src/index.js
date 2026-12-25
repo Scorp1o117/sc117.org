@@ -3,6 +3,7 @@
 // (Ko-fi push, Afdian push, a crypto claim) and the owner's review page.
 
 import { hfBanner } from "./hf-banner.mjs";
+import { withNotFoundPage } from "./not-found.mjs";
 import { backfillAfdian, handleAfdianWebhook } from "./supporters/afdian.mjs";
 import { handleAdminApi, handleAdminPage } from "./supporters/admin.mjs";
 import { handleClaim } from "./supporters/claim.mjs";
@@ -22,7 +23,7 @@ export default {
     if (path === "/support/admin" || path === "/support/admin/") return handleAdminPage(request, env);
     if (path.startsWith("/support/api/admin/")) return handleAdminApi(request, env);
 
-    return env.ASSETS.fetch(request);
+    return withNotFoundPage(request, env);
   },
 
   // the Afdian backfill, on the cron trigger in wrangler.jsonc: it picks up any order a missed

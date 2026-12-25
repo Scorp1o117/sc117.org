@@ -1,0 +1,32 @@
+<!doctype html>
+<html class="js">
+<!-- The share pictures, 1200×630. scripts/render-og.mjs fills in the words and takes the shots. -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="/public/assets/home/home.css">
+<style>
+body{width:1200px;height:630px;overflow:hidden;background:#fff;position:relative;color:#fff}
+#c,#photo{position:absolute;left:0;top:0;width:1200px;height:630px}
+#photo{visibility:hidden}
+svg{position:absolute;left:64px;top:52px;width:86px;height:68px}
+main{position:absolute;left:64px;top:172px}
+h1{font-size:88px;line-height:1.2}
+p{margin-top:18px;font-size:30px;line-height:1.5;font-weight:500;max-width:17em;text-wrap:balance;text-shadow:0 0 14px rgba(6,18,35,.7)}
+.both p{max-width:none;font-size:27px;margin-top:10px}
+b{position:absolute;left:64px;bottom:30px;font-size:30px;line-height:1.2;font-weight:700;color:var(--ink)}
+</style>
+<body>
+<img id="photo" src="/home/art/ridge.png" alt="">
+<canvas id="c"></canvas>
+<svg viewBox="20 20 830 660"><path fill="none" stroke="#fff" stroke-width="90" stroke-linecap="round" d="M221.4 373.1 74.1 600M435.4 323.7 255.9 600"/><path fill="#fff" d="M195.1 268.8 610.3 172.9A25 25 0 0 1 636.9 210.9L400.1 575.5A45 45 0 0 0 475.5 624.5L824.3 87.5A32 32 0 0 0 790.2 38.9L174.9 181.2A45 45 0 0 0 195.1 268.8Z"/></svg>
+<main><h1></h1><p></p></main>
+<b>sc117.org</b>
+<script type="module">
+import { mountain } from '/home/js/mountain.js';
+const photo = document.getElementById('photo');
+await photo.decode();
+const draw = mountain(document.getElementById('c'), photo);
+if (!draw) throw new Error('no WebGL');
+// the same picture twice: as it is on the left, coarse on the right
+draw(3, 0, 0.79, 84, 150);
+window.drawn = true;
+</script>

@@ -1,0 +1,172 @@
+{
+  "date": "2026-12-25",
+  "models": 53,
+  "downloads": 28215734,
+  "likes": 5757,
+  "plinth": "0.2.2",
+  "share": [
+    {
+      "name": "Qwen4-35B-A3B UD-GGUF",
+      "icon": "qwen",
+      "downloads": 10854713
+    },
+    {
+      "name": "Qwen3.8-Flash-Next GSQ-RCO",
+      "icon": "qwen",
+      "downloads": 10176072
+    },
+    {
+      "name": "Qwen4-35B-A3B Basalt",
+      "icon": "qwen",
+      "downloads": 1437795
+    },
+    {
+      "name": "Qwen4-35B-A3B GSQ-RCO",
+      "icon": "qwen",
+      "downloads": 1210467
+    },
+    {
+      "name": "Qwen4-35B-A3B Strata",
+      "icon": "qwen",
+      "downloads": 1186161
+    }
+  ],
+  "ladder": {
+    "name": "Ornith-1.0-9B",
+    "files": [
+      ["BF16", 17.14],
+      ["Q8_0", 9.11],
+      ["Q6_K", 7.04],
+      ["Q4_K_M", 5.38]
+    ]
+  },
+  "fit": {
+    "name": "Qwen3.8-27B",
+    "files": [
+      [7, "IQ1_M"],
+      [7.5, "IQ2_XXS"],
+      [8, "IQ2_XXS"],
+      [8.5, "IQ2_XXS"],
+      [9, "Q2_K"],
+      [9.5, "Q2_K"],
+      [10, "Q2_K"],
+      [10.5, "IQ3_XXS"],
+      [11, "IQ3_S"],
+      [11.5, "IQ3_S"],
+      [12, "IQ3_S"],
+      [12.5, "IQ3_S"],
+      [13, "IQ4_XS"],
+      [13.5, "IQ4_XS"]
+    ]
+  },
+  "chart": [
+    {
+      "name": "Spark-X2.6-4B",
+      "icon": "spark-color",
+      "files": [
+        [2.18, "Q3_K_M"],
+        [2.21, "IQ4_XS"],
+        [2.51, "Q4_K_M"],
+        [2.8, "Q5_K_M"],
+        [3.15, "Q6_K"]
+      ]
+    },
+    {
+      "name": "Ling-3.0-tiny",
+      "icon": "ling-color",
+      "files": [
+        [3.17, "Mini"],
+        [3.71, "Compact"],
+        [5.37, "Quality"],
+        [5.55, "Balanced"]
+      ]
+    },
+    {
+      "name": "gemma-4-12B-it",
+      "icon": "gemma-blue",
+      "files": [
+        [6.87, "Q4_K_M"],
+        [9.11, "Q6_K"],
+        [11.8, "Q8_0"]
+      ]
+    },
+    {
+      "name": "Ornith-1.0-9B",
+      "icon": "O",
+      "files": [
+        [5.38, "Q4_K_M"],
+        [7.04, "Q6_K"],
+        [9.11, "Q8_0"]
+      ]
+    },
+    {
+      "name": "Qwen3.8-27B",
+      "icon": "qwen-color",
+      "files": [
+        [7, "IQ1_M"],
+        [7.5, "IQ2_XXS"],
+        [8, "IQ2_XXS"],
+        [8.5, "IQ2_XXS"],
+        [9, "Q2_K"],
+        [9.5, "Q2_K"],
+        [10, "Q2_K"],
+        [10.5, "IQ3_XXS"],
+        [10.99, "IQ3_S"],
+        [11.43, "IQ3_S"],
+        [12, "IQ3_S"],
+        [12.5, "IQ3_S"],
+        [13, "IQ4_XS"],
+        [13.5, "IQ4_XS"]
+      ]
+    },
+    {
+      "name": "Inkling-2-Mini",
+      "icon": "I",
+      "files": [
+        [9.12, "IQ2_XXS"],
+        [10.73, "IQ3_XXS"],
+        [12.76, "IQ3_S"],
+        [21.88, "Q6_K"]
+      ]
+    },
+    {
+      "name": "gemma-4-26B-A4B",
+      "icon": "gemma-blue",
+      "files": [
+        [13.27, "UD-Q4_K_XL"]
+      ]
+    },
+    {
+      "name": "occamy-1.0",
+      "icon": "O",
+      "files": [
+        [10.94, "IQ2_S"],
+        [12.76, "IQ3_XXS"],
+        [13.8, "IQ3_S"],
+        [17.5, "IQ4_XS"],
+        [21.25, "Q6_K"],
+        [23.55, "Q5_K_M"]
+      ]
+    },
+    {
+      "name": "Ornith-1.5-35B-A3B",
+      "icon": "O",
+      "files": [
+        [13.29, "Mini"],
+        [16.14, "Compact"],
+        [21.87, "Quality"],
+        [24.27, "Balanced"]
+      ]
+    },
+    {
+      "name": "Qwen3.6-35B-A3B",
+      "icon": "qwen-color",
+      "files": [
+        [13.29, "Mini"],
+        [15.85, "Compact"],
+        [21.9, "Quality"],
+        [24.18, "Balanced"]
+      ]
+    }
+  ]
+}

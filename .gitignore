@@ -10,3 +10,6 @@ hearturchin/
 sauger/
 betta/
 phase4-infra-report.md
+
+# local tools for scripts/build-home.mjs and scripts/render-og.mjs
+node_modules/

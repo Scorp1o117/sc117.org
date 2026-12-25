@@ -79,8 +79,11 @@ required=(
   "$PUBLIC_DIR/index.html"
   "$PUBLIC_DIR/zh/index.html"
   "$PUBLIC_DIR/en/index.html"
-  "$PUBLIC_DIR/assets/tokens.css"
-  "$PUBLIC_DIR/assets/site.css"
+  "$PUBLIC_DIR/404.html"
+  "$PUBLIC_DIR/assets/home/home.css"
+  "$PUBLIC_DIR/assets/home/home.js"
+  "$PUBLIC_DIR/assets/home/ridge.webp"
+  "$PUBLIC_DIR/support/index.html"
   "$PUBLIC_DIR/robots.txt"
   "$PUBLIC_DIR/sitemap.xml"
 )

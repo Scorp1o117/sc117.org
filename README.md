@@ -1,10 +1,10 @@
 # sc117.org
 
-Static brand site for SC117. No build step, no framework, no third-party requests — the
-files in `public/` are the deployable artifact.
+Static brand site for SC117. The files in `public/` are the deployable artifact: no framework, no
+build on deploy, no third-party requests.
 
-A push to `main` deploys: Cloudflare Workers Builds deploys the static-assets Worker
-`sc117-org` from `wrangler.jsonc` (see `INFRASTRUCTURE.md` §3 for the connection status).
+A push to `main` deploys: Cloudflare Workers Builds deploys the Worker `sc117-org` from
+`wrangler.jsonc` (see `INFRASTRUCTURE.md` §3).
 
 ## Preview
 
@@ -12,39 +12,69 @@ A push to `main` deploys: Cloudflare Workers Builds deploys the static-assets Wo
 npx -y serve public        # then open http://localhost:3000/zh/
 ```
 
-Any static file server works (`/` redirects by browser language, `/zh/` and `/en/` are the real pages).
+Any static file server works. `npx -y wrangler@4 dev` also runs the Worker, which serves the 404
+page and `/support/hf-banner`.
 
 ## Structure
 
 ```
-public/
-  index.html          language router (inline JS, <noscript> meta refresh fallback)
-  zh/index.html       Chinese home (primary)
-  en/index.html       English home
-  assets/tokens.css   design tokens — the only place colour is defined
-  assets/site.css     layout and components
-  assets/brand/       117 brand pack copy — do not edit these files
-  assets/og.html      source for assets/og.png (1200×630)
-  robots.txt
-  sitemap.xml
+public/                 what is deployed
+  index.html            language router
+  zh/, en/index.html    home pages, GENERATED from home/
+  404.html              answered by src/not-found.mjs
+  _headers              caching of assets/home/
+  assets/home/          CSS, JS, pictures, icons and fonts of the home pages, GENERATED from home/
+  assets/og.png         share picture of /, GENERATED
+  assets/brand/         117 brand pack copy, do not edit
+  support/, games/, assets/support*, assets/email/    not part of the home pages (SUPPORT-PAGE.md)
+home/                   sources of the home pages
+  page.html             the template both languages share
+  i18n/zh.json, en.json the copy
+  stats.json            every number on the page, written by scripts/refresh-stats.mjs
+  home.css, js/         styles and scripts, one file per scene
+  art/, icons/          the mountain and the logos
+  og.html               the share picture
+src/                    the Worker
+scripts/                see below
+test/                   node --test "test/*.test.mjs"
 ```
 
-`assets/og.png` is not in the repo: rasterise `assets/og.html` at 1200×630 (scale 1) and save
-the result to `public/assets/og.png` before the first deploy. All OG/Twitter tags already point
-at `https://sc117.org/assets/og.png`.
+## Changing the home pages
+
+Never edit `public/zh/index.html`, `public/en/index.html` or `public/assets/home/` by hand. Change
+the source, run the script, commit both.
+
+| What changed | Run |
+| --- | --- |
+| Numbers (models, downloads, likes, file sizes, Plinth version) | `node scripts/refresh-stats.mjs` (`--dry-run` only shows the difference) |
+| Copy or template | `node scripts/render-home.mjs`; with new characters, the font too |
+| New characters in the copy or in `404.html` | `python scripts/subset-home-font.py <dir with ResourceHanRoundedCN-*.ttf>`, then `node scripts/build-home.mjs` |
+| CSS, JS or icons | `node scripts/build-home.mjs` |
+| The mountain | `node scripts/build-home.mjs --pictures` |
+| Headline, mountain or logo in the share pictures | `node scripts/render-og.mjs` |
+
+Then run `node --test "test/*.test.mjs"`. It fails when a generated page is out of date, when a
+character is missing from the font, or when something is loaded from another site.
+
+`refresh-stats.mjs` and `render-home.mjs` need nothing but Node. The others need a few tools once:
+
+```sh
+npm install --no-save esbuild sharp playwright-core    # build-home.mjs, render-og.mjs
+pip install fonttools brotli                            # subset-home-font.py
+```
+
+The full font (14 MB per weight) is not in the repo; get it from
+https://github.com/CyanoHao/Resource-Han-Rounded.
+
+`refresh-stats.mjs` reads public endpoints of Hugging Face and GitHub and needs no token. Visitors
+never request them: the numbers are written into the page, with their date.
 
 ## Conventions
 
-- **Colour:** Basalt only — paper `#E8E8E5`, ink `#131414`, slabs `#0B0C0C`–`#2A2C2C`, a single
-  oxide accent `#B5482A`. Put new colours in `tokens.css` or not at all.
-- **Brand mark:** `117-primary.svg` at 26px in the nav, `117-white.svg` at 20px in the footer,
-  never stretched, never recoloured. The mark is the only place brand blue/mint may appear.
-- **Paths:** always relative (`../assets/…`). Nothing may be loaded from a CDN.
-- **Copy:** lives in `zh/index.html` and `en/index.html`; keep both in sync and change wording
-  only with a spec update in `SPEC.md`.
-
-`SPEC.md` is the design contract (structure, copy, tokens, acceptance checks). When this README
-and the contract disagree, the contract wins.
+- `SPEC.md` is the design contract. When this README and the contract disagree, the contract wins.
+- Both languages come from one template, and both copy files have the same keys.
+- Paths are relative (`../assets/…`), except in `404.html`. Nothing is loaded from a CDN.
+- CSS, JS and fonts are cached for good, so their addresses carry a hash of their content.
 
 ## Infrastructure
 
@@ -57,4 +87,5 @@ unavailable.
 
 ## Licence
 
-Site code MIT. Models released under Apache-2.0.
+Site code MIT. Models released under Apache-2.0. The font and the icons have their own licences, see
+`THIRD-PARTY-NOTICES.md`.

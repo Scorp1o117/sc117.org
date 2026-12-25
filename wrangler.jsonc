@@ -1,5 +1,5 @@
 {
-  // SC117 brand site: static assets, no build step. The repo's public/ directory
+  // SC117 brand site: static assets, no build on deploy. The repo's public/ directory
   // is uploaded as static assets and served first, so every existing URL answers
   // exactly as before. src/index.js only runs for requests no asset matches:
   // /support/hf-banner, the supporters list and the three ways an entry arrives,

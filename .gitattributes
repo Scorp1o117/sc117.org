@@ -4,3 +4,11 @@
 *.mjs   text eol=lf
 *.json  text eol=lf
 *.md    text eol=lf
+
+# The generated home pages carry hashes of these files, so they must be the same bytes everywhere.
+/home/** text=auto eol=lf
+/public/zh/** text=auto eol=lf
+/public/en/** text=auto eol=lf
+/public/assets/home/** text=auto eol=lf
+*.woff2 binary
+*.avif binary

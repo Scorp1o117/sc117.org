@@ -57,7 +57,7 @@ Expected serving behaviour, verified with `curl -I` on 2026-12-08:
 | `https://sc117.org/` | `200` (`CF-Cache-Status: HIT`, `Server: cloudflare`) |
 | `https://sc117.org/zh/`, `https://sc117.org/en/` | `200` |
 | `https://sc117.org/assets/og.png` | `200` (`Content-Type: image/png`) |
-| `https://sc117.org/nope-test` | `404` (Worker assets `not_found_handling: none`) |
+| `https://sc117.org/nope-test` | `404` with `public/404.html` as the body for browsers, empty otherwise (`src/not-found.mjs`) |
 | `http://sc117.org/` | `301 → https://sc117.org/` (Always Use HTTPS) |
 | `https://www.sc117.org/zh/?a=1&b=2` | `301 → https://sc117.org/zh/?a=1&b=2` (path + query preserved) |
 | `workers.dev` hostname of the Worker | `404` — the `workers.dev` subdomain is disabled; the site is only on the custom domain |
@@ -71,8 +71,12 @@ The site is a static-assets Worker: no build step and almost no server code. `pu
 uploaded as static assets and Cloudflare serves them directly. `src/index.js` only sees the
 requests no asset matches: `/support/hf-banner` (the image Hugging Face model cards embed) and
 the supporters endpoints, which answer 503 until the D1 binding is filled in
-(`docs/support-page/SUPPORTERS.md`); every other request goes back to the assets, so all other
-URLs behave exactly as before.
+(`docs/support-page/SUPPORTERS.md`); every other request goes back to the assets, and when they
+have no answer either, a browser gets `public/404.html` with status 404 (`src/not-found.mjs`).
+
+Do not set `not_found_handling: 404-page` for this: at this compatibility date browser
+navigations would then get the 404 page before the Worker runs, which breaks `/support/admin` and
+`/support/hf-banner`. `public/_headers` sets the caching of `/assets/home/` and nothing else.
 
 | Field | Value |
 |---|---|
@@ -402,33 +406,18 @@ What would start costing money:
 
 ### Hugging Face numbers on the page
 
-The slab on `/zh/` and `/en/` shows **51** public models, **6.10M** downloads,
-**3,156** likes and the date **2026-12**. Those numbers are typed into
-`public/zh/index.html` and `public/en/index.html` (`slab-num` spans and the meta
-descriptions); nothing fetches them at runtime — the site has zero third-party requests by
-design (SPEC.md §0). Refresh them by hand or with a script, then deploy.
-
-Exact query (public models only, all of the author's repos):
+Models, downloads, likes, the download shares, the file sizes and the Plinth version are all in
+`home/stats.json`; the pages show the date they were read. Nothing fetches them at runtime.
+Refresh them with
 
 ```sh
-curl -s "https://huggingface.co/api/models?author=SC117&limit=1000"
+node scripts/refresh-stats.mjs --dry-run    # only shows the difference
+node scripts/refresh-stats.mjs              # writes home/stats.json and both pages
+node --test "test/*.test.mjs"
 ```
 
-Aggregate it as: model count = array length, downloads = `sum(.downloads)`, likes =
-`sum(.likes)`:
-
-```sh
-curl -s "https://huggingface.co/api/models?author=SC117&limit=1000" \
-  | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const m=JSON.parse(s);console.log(m.length, m.reduce((a,x)=>a+(x.downloads||0),0), m.reduce((a,x)=>a+(x.likes||0),0))})'
-```
-
-Measured with that query on **2026-12-08**: 51 models, 6,097,711 downloads, 3,159 likes.
-The page's `51` and `6.10M` still hold; `3,156` is three likes behind, so the like count is
-the only stale figure. Update both language files together and change the `2026-12` stamp
-whenever the numbers move (SPEC.md §4 requires both files to stay in sync).
-
-Everything else on the page (4 engine targets, 14 FIT-GGUF tiers, 0 third-party requests,
-the four-row model table) is static copy — change it only with a SPEC.md update.
+then commit and deploy. It needs no token and no packages. It reads the public model list and file
+listings of Hugging Face, and the address GitHub's `releases/latest` of Plinth redirects to.
 
 ### Other routine jobs
 
@@ -444,8 +433,8 @@ the four-row model table) is static copy — change it only with a SPEC.md updat
   -z sc117.org` reports the state; nothing else needs touching.
 * Keep the Pages project `sc117-site` around while it is the rollback copy (§7); delete it
   only once a Worker-level rollback has been exercised and is trusted.
-* `public/assets/og.png` is rasterised by hand from `public/assets/og.html`; nothing
-  regenerates it, so a copy change can silently desync the OG image.
+* The share pictures (`public/assets/og.png`, `public/assets/home/og-*.jpg`) come from
+  `node scripts/render-og.mjs`; run it when the headline changes.
 
 ## Verifying this document
 
@@ -489,22 +478,21 @@ Recorded honestly so the next person does not have to rediscover them:
 * **TLS is hardened, not default.** Zone `ssl` is `strict` and `min_tls_version` is `1.2`
   (both set 2026-12-08). The DNS-only `plinth` / `bench` hostnames never go through
   Cloudflare TLS, so those settings do not describe them.
-* **The like count on the page is stale** by 3 (3,156 shown vs 3,159 measured).
-* **`public/assets/og.png` is generated by hand** from `public/assets/og.html`; there is no
-  build step that regenerates it, so a copy change can silently desync the OG image.
+* **The numbers on the home pages age.** Nothing refreshes `home/stats.json` on a schedule; the
+  pages show its date (§9).
 
 ## Email (sc117.org)
 
 **Receiving — Cloudflare Email Routing (free, unlimited).** The apex MX records are
 `route1/2/3.mx.cloudflare.net` (priorities 77/69/67), created by Email Routing. There is one
 verified destination, the owner's Gmail, and a few literal forwarding rules. Two of the
-addresses are public (listed here and on the site footer); the private ones (personal use and
+addresses are public (listed here; `contact@` is also on the site footer); the private ones (personal use and
 aliases) are deliberately **not** written down in this public repository:
 
 | Address | Rule |
 |---|---|
 | `contact@sc117.org` | forward to the owner's Gmail — the public/official contact, also on the site footer |
-| `dev@sc117.org` | forward — the publicly listed developer address (site footer) |
+| `dev@sc117.org` | forward — a public developer address (no longer on the site) |
 
 Catch-all is **disabled** on purpose: only the configured addresses accept mail.
 

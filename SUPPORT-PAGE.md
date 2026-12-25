@@ -12,7 +12,7 @@ request is not a redirect.
 | File | What |
 |---|---|
 | `public/support/index.html` | the page: bilingual markup, inline pre-paint script, the sky layer, Ko-fi iframe, Afdian deep link, the crypto card |
-| `public/assets/support.css` | all styles for `/support` only (the home pages keep `tokens.css` / `site.css`) |
+| `public/assets/support.css` | all styles for `/support` only (the home pages have their own in `assets/home/`) |
 | `public/assets/support.js` | manual controls: language, swap, amount, crypto tabs and copy button, Ko-fi ready state, iframe focus ring, sky parallax |
 | `public/assets/support-crypto.js` | the three crypto addresses — the only place in the source where they are written |
 | `public/assets/support-qr.js` | the QR encoder the crypto card draws its codes with: qrcode-generator 2.0.4 by Kazuhiko Arase (MIT), vendored and minified, so nothing leaves the site for a QR code |
