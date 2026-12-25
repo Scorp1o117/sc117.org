@@ -11,15 +11,18 @@ One page for both languages at `/support/`, in the look of the home pages. Link 
 | `support/i18n/zh.json`, `en.json` | all copy, including what the scripts write |
 | `support/support.css` | what the page adds to `home.css` |
 | `support/js/` | `main` language switch, `page` shared strings and tabs, `pay` the panel, `card` the graphics card, `why` the three scenes, `board` the supporters, `claim` the form, `format` amounts, dates and links (also used by the tests) |
+| `support/js/buddy.js` | 117-chan, the pixel companion, built into a file of its own (see **117-chan**) |
 | `support/fonts.json` | the characters the page adds to the home fonts, written by `scripts/subset-support-font.py` |
 | `support/og.html` | the share pictures |
-| `public/support/index.html`, `public/assets/support/support.{css,js}`, `fonts/rhr-*`, `og.jpg`, `og-zh.jpg` | GENERATED from the above |
+| `public/support/index.html`, `public/assets/support/support.{css,js}`, `buddy.js`, `fonts/rhr-*`, `og.jpg`, `og-zh.jpg` | GENERATED from the above |
 | `public/support/zh/index.html` | written by hand: the Chinese share link. It carries the Chinese share card, then sends the visitor to `/support/?lang=zh&region=cn` |
+| `public/assets/support/117-sprite.png` | the pictures of 117-chan: 8 × 5 cells of 72×88 px, feet on row 86. Drawn for this page; never resample it |
 | `public/assets/support-crypto.js` | the three crypto addresses, the only place where they are written |
 | `public/assets/support-qr.js` | qrcode-generator 2.0.4 by Kazuhiko Arase (MIT), vendored and minified |
 | `src/hf-banner.mjs`, `public/support/banners/` | `/support/hf-banner` (see below) |
 | `src/supporters/` | the list, the webhooks, the claim check and the review page (`docs/support-page/SUPPORTERS.md`) |
 | `test/support.test.mjs` | the page: up to date, same strings in both languages, amounts, links, fonts, no address in the HTML, no third party |
+| `test/buddy.test.mjs` | 117-chan: the reactions, their order of priority, where she may stand, walking and the bubbles |
 | `docs/support-page/` | evidence for the pages before 2026-12-25; the facts it proves about Afdian, Ko-fi and the addresses still hold, its screenshots and layout numbers do not |
 
 The page uses `public/assets/home/home.css`, the home fonts, `home/js/lib.js` and the menu,
@@ -57,6 +60,36 @@ same as for the home pages (`README.md`).
 - **Claiming a transfer.** The same form and answers as before, see `SUPPORTERS.md`.
 - **Without JavaScript** all three ways are shown below each other: preset links for 爱发电, a link to
   Ko-fi, and a link to the file with the addresses.
+
+## 117-chan (117酱)
+
+A pixel figure, named by the owner, who stands on the bottom edge of the window, follows the visitor and reacts to what
+they do. The owner asked for her on this page only (2026-12-25), as an exception to "no anime
+pictures on the site": do not put her on the home pages or anywhere else.
+
+- **Apart from paying.** The page only calls `tell(what)` (`support/js/page.js`), which sends an
+  `sc117` event on `document`. `main.js` fetches `buddy.js` and the sprite after `load`, when the
+  browser is idle. If either is missing or fails, she stays away and nothing else changes.
+- **`buddy.js` has two halves.** Pure functions first: `next(state, event)` decides the reaction,
+  `pose(state, now)` the picture, `place`, `sinkAt` and `follow` where she stands. `start()` below
+  them does the drawing. Priority: dragged, poked, paying, anything else, idle.
+- **Never in the way.** She keeps clear of links, buttons, fields, labels, the QR code, the address,
+  the claim form and the Ko-fi frame: she walks to the nearest free place, and where there is none
+  she sinks behind the bottom edge or half off the side. Only her own pixels take the pointer, and
+  not where something clickable lies under them. On touch devices she hides while a field has the
+  focus.
+- **Phones.** A sideways drag picks her up, an upward one scrolls the page as usual, and holding her
+  shows the button that puts her away.
+- **Putting her away.** The button above her head, or the text button in the footer. Remembered in
+  `localStorage` `sc117.buddy` (`on` / `off`).
+- **Sharp pixels.** She is laid out at 72×88 and enlarged by a transform to a whole number of device
+  pixels per sprite pixel, on whole device pixels. Layout sizes are rounded to 1/64 px and blur.
+- **At rest** she runs on timers, without animation frames, and in a hidden tab not at all.
+- **Reduced motion:** she stays in the corner and only changes pose.
+- **What she says** is `js.buddy` in `support/i18n/`. At most 14 Chinese characters, never the same
+  line twice in a row, never sad about a small amount or about somebody leaving. The characters are
+  in a font file of their own (`rhr-500-said.woff2`), fetched with the first bubble that needs it.
+- She and her bubbles are hidden from screen readers; the footer button is not.
 
 ## Layout
 
@@ -159,7 +192,12 @@ lowest of the three):
   share link, no JavaScript, reduced motion.
 - No animation frame is requested while no canvas is moving on screen.
 - Layout shift 0 at four sizes in both languages, with fonts held back 900 ms and the list 700 ms.
-- First screen without the Ko-fi frame: 265 KB in Chinese, 78 KB in English (compressed).
+- First screen without the Ko-fi frame: about 267 KB in Chinese, 80 KB in English
+  (compressed). 117-chan adds 44 KB after that, and 12 KB with the first Chinese bubble.
+- 117-chan: 732 checks of her position (four sizes, two languages, three ways, several scroll positions)
+  without overlap and with the pay button under its own centre; every reaction triggered once; every
+  pixel compared for click-through; exact pixels at nine sizes with scales from 1 to 3; no animation
+  frame in 8 s at rest, asleep or in a hidden tab.
 - axe-core: no violation. Text on the board, which it cannot judge, is at least 7:1.
 - CPU slowed down four times: 150 fps or more on a 170 Hz screen in every animation; longest single
   frame 129 ms, when 24 chips land on the board.
@@ -175,11 +213,11 @@ of the page is the Ko-fi frame, which loads its own things (PayPal, Google Tag M
 
 ## The garbled message of 2026-12-07
 
-One entry (allenhsy) reads `passed鈥攖hough`. It is stored that way: the UTF-8 bytes of `—t` were read
-as GBK when Ko-fi's CSV export was imported by hand on 2026-12-17. The webhook reads UTF-8 and was
-never affected. The same message ends after 200 characters because `cleanText()` cut every message
-there; the limit for Ko-fi and Afdian is now 1000 and a cut text ends in "…". The stored row has to
-be corrected by the owner, with the original text from Ko-fi.
+One entry (allenhsy) read `passed鈥攖hough`: the UTF-8 bytes of `—t` were read as GBK when Ko-fi's
+CSV export was imported by hand on 2026-12-17. The stored row was corrected on 2026-12-25. The webhook
+reads UTF-8 and was never affected. The same message still ends after 200 characters, because
+`cleanText()` cut every message there; the limit for Ko-fi and Afdian is now 1000 and a cut text ends
+in "…". The missing end can only be copied from Ko-fi.
 
 ## Hugging Face banner endpoint
 

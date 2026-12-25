@@ -11,6 +11,9 @@ const changes = [];
 export const onLang = (fn) => changes.push(fn);
 export const changed = () => changes.forEach((fn) => fn());
 
+// 117-chan at the bottom edge answers to these (buddy.js). Nobody has to be listening.
+export const tell = (what, detail) => document.dispatchEvent(new CustomEvent('sc117', { detail: { what, ...detail } }));
+
 const STORE = 'sc117.support';
 export function remember() {
   try {

@@ -60,6 +60,9 @@
   "claim_message": "Message, optional",
   "claim_send": "Check and send",
 
+  "buddy_show": "Show 117-chan",
+  "buddy_hide": "Hide 117-chan",
+
   "aria": {
     "card": "A graphics card. The higher the amount, the more memory chips land on it. Illustration only",
     "frame": "Ko-fi donation panel",
@@ -97,6 +100,33 @@
       "already_claimed": "This transaction has already been claimed.",
       "rate_limited": "Too many attempts from here. Please try again later.",
       "too_large": "That is longer than this page accepts."
+    },
+    "buddy": {
+      "hide": ["Hide"],
+      "hello": ["Hi, I'm 117-chan. Come along", "Oh, hello! Have a look around"],
+      "again": ["I'm back!", "Here I am"],
+      "lang": ["English it is!", "Sure, English works too"],
+      "back": ["Welcome back", "Oh, there you are"],
+      "chip": ["Got it!", "Up it goes!", "Ooh, shiny", "I've got this one", "One chip, coming up"],
+      "range": ["Anything from 1 to 30000", "I can't count that far"],
+      "point": ["It's this button", "This one opens Afdian"],
+      "pay": ["Thank you!", "Thanks! Safe travels"],
+      "afdian": ["WeChat and Alipay live here", "This one's Afdian"],
+      "kofi": ["Ko-fi is over here", "PayPal works here"],
+      "crypto": ["Check the network first", "Take your time with this one"],
+      "kofiFailed": ["It didn't load. Try the link", "Panel got lost. Use the link"],
+      "copied": ["Copied!", "Tucked in your pocket"],
+      "copyFailed": ["It's selected, copy by hand", "No luck. Copy it by hand"],
+      "thanks": ["We're so glad they came by", "A friend sent this one", "Thank you, friend"],
+      "write": ["I'll take notes", "No rush, take your time"],
+      "sent": ["Your name's up!", "Got it, all done"],
+      "sendFailed": ["Hm, let's check that again", "Hm, something's off"],
+      "poke": ["Hehe", "Yes, yes, I'm here", "Hello!", "What's up?"],
+      "cross": ["Hey, mind the hair!", "Stop, that tickles!"],
+      "away": ["Hmph. Not talking to you", "Hmph. Counting to three"],
+      "grab": ["Whoa, I'm flying!", "My feet! Where's the floor?"],
+      "land": ["So dizzy...", "Ooh, stars"],
+      "wake": ["I wasn't asleep. Really", "Mm, good morning"]
     }
   }
 }

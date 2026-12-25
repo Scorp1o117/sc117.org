@@ -13,6 +13,8 @@
 @font-face{font-family:RHR;font-weight:700;font-display:swap;src:url(fonts/rhr-700-more.woff2) format("woff2");unicode-range:MORE_RANGE}
 /* Names and messages can hold any character, so only their Latin is Resource Han Rounded. All of
    their Chinese comes from the system font: one missing glyph would mix two fonts inside a name. */
+/* the characters only 117 says, in the one weight it speaks in */
+@font-face{font-family:RHR;font-weight:500;font-display:swap;src:url(fonts/rhr-500-said.woff2) format("woff2");unicode-range:SAID_RANGE}
 @font-face{font-family:Given;font-weight:400;font-display:swap;src:url(../home/fonts/rhr-400-en.woff2) format("woff2");unicode-range:U+20-7E}
 @font-face{font-family:Given;font-weight:500;font-display:swap;src:url(../home/fonts/rhr-500-en.woff2) format("woff2");unicode-range:U+20-7E}
 @font-face{font-family:Given;font-weight:700;font-display:swap;src:url(../home/fonts/rhr-700-en.woff2) format("woff2");unicode-range:U+20-7E}
@@ -34,6 +36,8 @@ header nav [aria-current]{background:#fff}
 .first .copy{padding:clamp(6px,4svh,46px) 0 0}
 .first .copy h1{font-size:clamp(36px,5.35vw,104px);line-height:1.2;white-space:nowrap}
 :lang(en) .first .copy h1{font-size:clamp(34px,4.5vw,88px)}
+/* it breaks even where white-space forbids it: one line has to stay one line in the fallback font too */
+.first h1 wbr{display:none}
 .first .copy p{margin-top:10px;max-width:none;color:var(--text);text-shadow:none;font-weight:400}
 .gpu{display:flex;flex-direction:column;min-height:0;padding-top:clamp(12px,3svh,34px)}
 .gpu canvas{width:100%;height:clamp(260px,33vw,min(56svh,620px));touch-action:pan-y}
@@ -220,10 +224,37 @@ code span:nth-child(-n+2),code span:nth-last-child(-n+2){color:var(--blue);font-
 #claim-result[data-state=ok]{color:#0b6b52}
 #claim-result[data-state=bad]{color:#b3261e}
 
+/* ---------- 117 ----------
+   support/js/buddy.js draws it and sets --u, the size of one of its pixels */
+#buddy{position:fixed;inset:0;z-index:8;overflow:hidden;pointer-events:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#buddy .me{position:absolute;left:0;bottom:0;width:72px;height:88px;transform-origin:0 100%;will-change:transform}
+#buddy canvas{position:absolute;left:0;top:0;image-rendering:pixelated}
+#buddy i{position:absolute;inset:0;pointer-events:auto;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+#buddy i:active{cursor:grabbing}
+/* corners cut by one pixel, as in an old game */
+#buddy :is(.say,.away){position:absolute;left:0;top:0;margin:0;border:0;border-radius:0;background:#fff;color:var(--ink);font-family:inherit;font-weight:500;white-space:nowrap;visibility:hidden;box-shadow:0 calc(var(--u)*-1) 0 var(--ink),0 var(--u) 0 var(--ink),calc(var(--u)*-1) 0 0 var(--ink),var(--u) 0 0 var(--ink)}
+#buddy .on{visibility:visible}
+#buddy .say{padding:5px 12px;font-size:15px;line-height:24px}
+/* the tail: a small stair, dark outside and white inside */
+#buddy .say::before{content:"";position:absolute}
+#buddy .say[data-side=up]::before{left:calc(var(--tip) - var(--u)*3.5);top:100%;width:calc(var(--u)*7);height:calc(var(--u)*4);background:linear-gradient(#fff 0 0) calc(var(--u)*1) calc(var(--u)*0)/calc(var(--u)*5) calc(var(--u)*1) no-repeat,linear-gradient(#fff 0 0) calc(var(--u)*2) calc(var(--u)*1)/calc(var(--u)*3) calc(var(--u)*1) no-repeat,linear-gradient(#fff 0 0) calc(var(--u)*3) calc(var(--u)*2)/calc(var(--u)*1) calc(var(--u)*1) no-repeat,linear-gradient(var(--ink) 0 0) calc(var(--u)*0) calc(var(--u)*0)/calc(var(--u)*7) calc(var(--u)*1) no-repeat,linear-gradient(var(--ink) 0 0) calc(var(--u)*1) calc(var(--u)*1)/calc(var(--u)*5) calc(var(--u)*1) no-repeat,linear-gradient(var(--ink) 0 0) calc(var(--u)*2) calc(var(--u)*2)/calc(var(--u)*3) calc(var(--u)*1) no-repeat,linear-gradient(var(--ink) 0 0) calc(var(--u)*3) calc(var(--u)*3)/calc(var(--u)*1) calc(var(--u)*1) no-repeat}
+#buddy .say:is([data-side=left],[data-side=right])::before{top:calc(50% - var(--u)*3.5);width:calc(var(--u)*4);height:calc(var(--u)*7)}
+#buddy .say[data-side=left]::before{left:100%;background:linear-gradient(#fff 0 0) calc(var(--u)*0) calc(var(--u)*1)/calc(var(--u)*1) calc(var(--u)*5) no-repeat,linear-gradient(#fff 0 0) calc(var(--u)*1) calc(var(--u)*2)/calc(var(--u)*1) calc(var(--u)*3) no-repeat,linear-gradient(#fff 0 0) calc(var(--u)*2) calc(var(--u)*3)/calc(var(--u)*1) calc(var(--u)*1) no-repeat,linear-gradient(var(--ink) 0 0) calc(var(--u)*0) calc(var(--u)*0)/calc(var(--u)*1) calc(var(--u)*7) no-repeat,linear-gradient(var(--ink) 0 0) calc(var(--u)*1) calc(var(--u)*1)/calc(var(--u)*1) calc(var(--u)*5) no-repeat,linear-gradient(var(--ink) 0 0) calc(var(--u)*2) calc(var(--u)*2)/calc(var(--u)*1) calc(var(--u)*3) no-repeat,linear-gradient(var(--ink) 0 0) calc(var(--u)*3) calc(var(--u)*3)/calc(var(--u)*1) calc(var(--u)*1) no-repeat}
+#buddy .say[data-side=right]::before{right:100%;background:linear-gradient(#fff 0 0) calc(var(--u)*3) calc(var(--u)*1)/calc(var(--u)*1) calc(var(--u)*5) no-repeat,linear-gradient(#fff 0 0) calc(var(--u)*2) calc(var(--u)*2)/calc(var(--u)*1) calc(var(--u)*3) no-repeat,linear-gradient(#fff 0 0) calc(var(--u)*1) calc(var(--u)*3)/calc(var(--u)*1) calc(var(--u)*1) no-repeat,linear-gradient(var(--ink) 0 0) calc(var(--u)*3) calc(var(--u)*0)/calc(var(--u)*1) calc(var(--u)*7) no-repeat,linear-gradient(var(--ink) 0 0) calc(var(--u)*2) calc(var(--u)*1)/calc(var(--u)*1) calc(var(--u)*5) no-repeat,linear-gradient(var(--ink) 0 0) calc(var(--u)*1) calc(var(--u)*2)/calc(var(--u)*1) calc(var(--u)*3) no-repeat,linear-gradient(var(--ink) 0 0) calc(var(--u)*0) calc(var(--u)*3)/calc(var(--u)*1) calc(var(--u)*1) no-repeat}
+#buddy .away{padding:0 10px;height:26px;font-size:13px;line-height:26px;color:var(--soft);cursor:pointer}
+#buddy .away.on{pointer-events:auto}
+#buddy .away:hover{color:var(--blue)}
+@media(hover:none){#buddy .away{height:36px;padding:0 14px;font-size:14px;line-height:36px}}
+@media print{#buddy{display:none}}
+#buddy-toggle{padding:9px 0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+#buddy-toggle:hover{color:var(--mint)}
+#buddy-toggle[data-on=true] .show,#buddy-toggle[data-on=false] .hide{display:none}
+
 /* ---------- smaller screens ---------- */
 @media(max-width:1100px){
   .first{gap:0 28px;grid-template-columns:minmax(0,1fr) 392px}
   .first .copy h1{white-space:normal}
+  .first h1 wbr{display:inline}
   .first .copy h1,:lang(en) .first .copy h1{font-size:clamp(36px,5.2vw,58px)}
   .board{grid-template-columns:260px minmax(0,1fr)}
   .names{grid-template-columns:minmax(0,1fr)}
@@ -256,6 +287,7 @@ code span:nth-child(-n+2),code span:nth-last-child(-n+2){color:var(--blue);font-
 }
 @media(max-width:760px){
   .first .copy h1{font-size:clamp(28px,8.2vw,40px);line-height:1.25;white-space:nowrap}
+  .first h1 wbr{display:none}
   :lang(en) .first .copy h1{font-size:clamp(26px,7.6vw,40px)}
   .first .copy p,:lang(en) .first .copy p{margin-top:2px;font-size:14px;line-height:1.55;text-wrap:wrap}
   .pay{padding:10px;border-radius:22px;box-shadow:5px 9px 0 rgba(8,20,40,.1)}
@@ -279,6 +311,7 @@ code span:nth-child(-n+2),code span:nth-last-child(-n+2){color:var(--blue);font-
   #list time{grid-row:2}
   .names{padding-top:84px}
 }
+@media(max-width:359px){.first h1 wbr{display:inline}}
 /* a phone held low: whoever starts with Ko-fi gets its button first and the card on the way down */
 @media(max-width:760px) and (max-height:800px){
   html[data-start=kofi] .gpu canvas{order:3;margin:26px 0 0}

@@ -2,7 +2,7 @@
 import { $, still } from '../../home/js/lib.js';
 import { flash, put } from './card.js';
 import { allowed, chipsFor, orderUrl, yuan } from './format.js';
-import { cleanUrl, onLang, remember, root, say, t, tabs } from './page.js';
+import { cleanUrl, onLang, remember, root, say, t, tabs, tell } from './page.js';
 
 const panel = $('pay'), amounts = $('amounts'), own = $('own'), note = $('own-note'), go = $('afdian-go');
 const REGION = { afdian: 'cn', kofi: 'intl' };
@@ -27,11 +27,17 @@ function setAmount() {
   } else go.setAttribute('aria-disabled', 'true');
   for (const el of document.querySelectorAll('[data-amt]')) el.textContent = ok ? yuan(value) : '¥';
 }
+const news = (wait) => (go.getAttribute('aria-disabled') === 'true' ? tell('range', { wait }) : tell('amount', { value: amount, wait }));
 amounts.addEventListener('change', (event) => {
+  if (event.target === own) return;
   setAmount();
+  news();
   if (event.target.value === 'custom' && !usingKeys) own.select();
 });
-own.addEventListener('input', setAmount);
+own.addEventListener('input', () => {
+  setAmount();
+  news(500); // not at every digit
+});
 // the whole tile chooses it, not only its caption
 own.closest('.own').addEventListener('click', (event) => {
   if (event.target.closest('label, input')) return; // these do it themselves
@@ -43,11 +49,15 @@ own.addEventListener('focus', () => {
 });
 own.addEventListener('keydown', (event) => event.key === 'Enter' && go.click());
 go.addEventListener('click', (event) => {
-  if (go.getAttribute('aria-disabled') !== 'true') return;
+  if (go.getAttribute('aria-disabled') !== 'true') return tell('pay');
   event.preventDefault();
   own.focus();
 });
-for (const event of ['pointerenter', 'focus']) go.addEventListener(event, flash);
+for (const event of ['pointerenter', 'focus']) go.addEventListener(event, () => {
+  flash();
+  tell('point', { el: go, say: 'point' });
+});
+for (const event of ['pointerleave', 'blur']) go.addEventListener(event, () => tell('unpoint'));
 
 // ---------- Ko-fi ----------
 // The panel posts a message to its parent once it is up. A blocked or challenged frame never does,
@@ -68,6 +78,7 @@ function openKofi() {
     if (up) return;
     embed.dataset.state = 'slow';
     failed.hidden = false;
+    tell('kofiFailed');
   }, 9000);
 }
 
@@ -115,11 +126,13 @@ function openCrypto() {
         await copy(text);
       } catch {
         // no clipboard: leave it selected, ready to be copied by hand
-        return getSelection().selectAllChildren(code);
+        getSelection().selectAllChildren(code);
+        return tell('copyFailed');
       }
       done(button, true);
       say('');
       say(t('copied'));
+      tell('copied');
       clearTimeout(timer);
       timer = setTimeout(() => done(button, false), 2000);
     });
@@ -173,6 +186,7 @@ const markWay = tabs($('ways'), 'way', (way) => {
   if (way === root.dataset.way) return;
   const before = panel.offsetHeight;
   setWay(way);
+  tell('way', { way, el: panel });
   // the slab grows or shrinks to its new content
   if (!still) {
     panel.animate([{ height: `${before}px`, overflow: 'clip' }, { height: `${panel.offsetHeight}px`, overflow: 'clip' }], { duration: 420, easing: 'cubic-bezier(.2,.9,.25,1)' });

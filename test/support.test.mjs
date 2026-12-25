@@ -120,7 +120,7 @@ test("the fonts have every character of the page", async () => {
   const parse = (s) => s.split(",").map((r) => r.slice(2).split("-").map((h) => parseInt(h, 16)));
   const home = await json("home/fonts.json"), own = await json("support/fonts.json");
   const has = (list, c) => list.some(([a, b = a]) => c >= a && c <= b);
-  const latin = [...parse(home.en), ...parse(own.sign)], all = [...latin, ...parse(home.zh), ...parse(own.more)];
+  const latin = [...parse(home.en), ...parse(own.sign)], all = [...latin, ...parse(home.zh), ...parse(own.more), ...parse(own.said)];
   const missing = (text, list) => [...new Set(text)].filter((c) => c > " " && !has(list, c.codePointAt(0)));
   const body = html.replace(/<head>[\s\S]*?<\/head>|<!--[\s\S]*?-->/g, "");
   assert.deepEqual(missing(body, all), [], "run scripts/subset-support-font.py, then scripts/build-support.mjs");

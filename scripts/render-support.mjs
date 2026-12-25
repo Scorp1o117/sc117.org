@@ -66,6 +66,8 @@ export async function renderSupport() {
     home_css_v: await version("public/assets/home/home.css"),
     css_v: await version("public/assets/support/support.css"),
     js_v: await version("public/assets/support/support.js"),
+    buddy_v: await version("public/assets/support/buddy.js"),
+    sprite_v: await version("public/assets/support/117-sprite.png"),
     data: JSON.stringify({ t: Object.fromEntries(LANGS.map((lang) => [lang, { title: copy[lang].title, ...copy[lang].js, aria: copy[lang].aria }])) }).replace(/</g, "\\u003c"),
   };
   const get = (from, key) => key.split(".").reduce((o, k) => o?.[k], from);

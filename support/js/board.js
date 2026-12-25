@@ -4,7 +4,7 @@
 // typed, so they are only ever written with textContent.
 import { $, still } from '../../home/js/lib.js';
 import { day, paid } from './format.js';
-import { lang, onLang, t } from './page.js';
+import { lang, onLang, t, tell } from './page.js';
 
 const URL_ = '/support/api/supporters', PAGE = 24;
 const field = $('field'), chips = $('chips'), wires = $('wires'), read = $('read'), list = $('list'), count = $('count'), retry = $('retry');
@@ -48,6 +48,7 @@ function choose(i, move) {
     if (j === i && move) b.focus();
   });
   [...list.children].forEach((row, j) => row.classList.toggle('on', j === i));
+  tell('thanks', { wait: move ? 0 : 450 }); // passing over is not a visit
   if (!changed) return;
   show();
   wire(true);

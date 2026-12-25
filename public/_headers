@@ -15,5 +15,9 @@
   Cache-Control: public, max-age=31536000, immutable
 /assets/support/support.js
   Cache-Control: public, max-age=31536000, immutable
+/assets/support/buddy.js
+  Cache-Control: public, max-age=31536000, immutable
+/assets/support/117-sprite.png
+  Cache-Control: public, max-age=31536000, immutable
 /assets/support/fonts/*
   Cache-Control: public, max-age=31536000, immutable

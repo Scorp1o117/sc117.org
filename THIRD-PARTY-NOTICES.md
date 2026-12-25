@@ -21,6 +21,8 @@ Sources are in `home/icons/`. Some are recoloured for the page and written to
 | GitHub, Bilibili, X, TikTok, Xiaohongshu, Ko-fi | [`simple-icons`](https://github.com/simple-icons/simple-icons) 16.41.0 | CC0-1.0 |
 | Plinth (`plinth-*`), FIT-GGUF (`fit-gguf-*`), BenchLocal-Results (`bench.png`) | SC117's own projects | own work |
 
+`public/assets/support/117-sprite.png`, 117-chan, the pixel figure of the support page, is SC117's own artwork.
+
 The names and logos of other companies and models are trademarks of their owners. They are used here
 only to say which model or service is meant, and do not imply any endorsement.
 

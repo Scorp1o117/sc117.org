@@ -1,4 +1,5 @@
-import { cleanUrl, changed, onLang, remember, root, t, words } from './page.js';
+import { $, still } from '../../home/js/lib.js';
+import { cleanUrl, changed, onLang, remember, root, t, tell, words } from './page.js';
 import { start as pay } from './pay.js';
 import { start as board } from './board.js';
 import { start as claim } from './claim.js';
@@ -25,6 +26,7 @@ for (const link of document.querySelectorAll('[data-set-lang]')) {
     changed();
     remember();
     cleanUrl();
+    tell('lang');
     // the link just pressed is hidden now; the one that leads back takes its place
     if (focused) document.querySelector(`nav[data-t=${next}] .lang`).focus();
   });
@@ -45,4 +47,54 @@ for (const button of document.querySelectorAll('.soc button')) {
     clearTimeout(timer);
     timer = setTimeout(() => (label.textContent = before), 2600);
   });
+}
+
+// 117-chan, the figure that walks along the bottom edge (buddy.js). Its code and its drawings are asked for
+// once the page is complete and quiet, or by the button in the footer, which also remembers the choice.
+const button = $('buddy-toggle'), CHOICE = 'sc117.buddy';
+let buddy = null;
+const mark = (on) => (button.dataset.on = on);
+function choose(value) {
+  try {
+    localStorage.setItem(CHOICE, value);
+  } catch {}
+}
+async function call(hello) {
+  mark(true);
+  try {
+    buddy ??= import(new URL(button.dataset.js, document.baseURI).href).then(({ start }) => start({
+      sprite: new URL(button.dataset.sprite, document.baseURI).href,
+      words: () => words().buddy,
+      still,
+      // put away with its own button, or stopped by a fault of its own
+      gone: (error) => {
+        mark(false);
+        error ? console.warn('117', error) : choose('off');
+      },
+    }));
+    const { show } = await buddy;
+    if (button.dataset.on === 'true') show(hello);
+  } catch (error) {
+    console.warn('117', error);
+    buddy = null;
+    mark(false);
+  }
+}
+button.addEventListener('click', async () => {
+  if (button.dataset.on !== 'true') {
+    choose('on');
+    return call('again');
+  }
+  choose('off');
+  mark(false);
+  (await buddy)?.hide();
+});
+let choice = null;
+try {
+  choice = localStorage.getItem(CHOICE);
+} catch {}
+if (choice !== 'off') {
+  const later = () => (window.requestIdleCallback ?? setTimeout)(() => button.dataset.on === 'true' || call('hello'));
+  const loaded = () => setTimeout(later, 700);
+  document.readyState === 'complete' ? loaded() : window.addEventListener('load', loaded);
 }
