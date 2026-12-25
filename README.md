@@ -22,11 +22,12 @@ public/                 what is deployed
   index.html            language router: zh* goes to /zh/, everything else and no JavaScript to /en/
   zh/, en/index.html    home pages, GENERATED from home/
   404.html              answered by src/not-found.mjs
-  _headers              caching of assets/home/
+  _headers              caching of assets/home/ and of the support page's files
   assets/home/          CSS, JS, pictures, icons and fonts of the home pages, GENERATED from home/
   assets/og.png         share picture of /, GENERATED
   assets/brand/         117 brand pack copy, do not edit
   support/, games/, assets/support*, assets/email/    not part of the home pages (SUPPORT-PAGE.md)
+support/                sources of the support page (SUPPORT-PAGE.md)
 home/                   sources of the home pages
   page.html             the template both languages share
   i18n/zh.json, en.json the copy

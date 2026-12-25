@@ -7,10 +7,12 @@ const TAG = /<[^>]*>/g;
 const INVISIBLE = /[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u2028\u2029\uFEFF]/g;
 
 export const NAME_MAX = 40;
-export const MESSAGE_MAX = 200;
+// Ko-fi and Afdian messages are kept whole; the claim form on the page allows CLAIM_MESSAGE_MAX
+export const MESSAGE_MAX = 1000;
+export const CLAIM_MESSAGE_MAX = 200;
 
 /** Strips HTML tags and invisible characters, collapses whitespace and cuts to maxLength
- *  code points (so an emoji is never cut in half). */
+ *  code points (so an emoji is never cut in half). Text that was cut ends in "…". */
 export function cleanText(value, maxLength) {
   if (typeof value !== "string") return "";
   const text = value
@@ -20,5 +22,5 @@ export function cleanText(value, maxLength) {
     .replace(/\s+/g, " ")
     .trim();
   const points = Array.from(text);
-  return points.length > maxLength ? points.slice(0, maxLength).join("").trim() : text;
+  return points.length > maxLength ? `${points.slice(0, maxLength - 1).join("").trim()}…` : text;
 }

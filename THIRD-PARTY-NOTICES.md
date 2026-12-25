@@ -6,7 +6,8 @@ What this repository ships that was not made for it. The site's own code is MIT 
 
 **Resource Han Rounded CN 0.990**, https://github.com/CyanoHao/Resource-Han-Rounded, SIL Open Font
 License 1.1. `public/assets/home/fonts/*.woff2` are modified versions: cut down to the characters
-the home pages use, hinting removed, converted to WOFF2. The full licence and the copyright notices
+the home pages use, hinting removed, converted to WOFF2. `public/assets/support/fonts/rhr-*.woff2`
+add the characters of the support page in the same way. The full licence and the copyright notices
 are next to them in `public/assets/home/fonts/OFL.txt`.
 
 ## Icons

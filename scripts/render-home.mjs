@@ -21,7 +21,7 @@ export const CHART_MAX = 32; // GB, the right end of the chart
 export const FILL = 0.85; // a file may take this much of the VRAM; the rest is for context
 export const START_GB = 24;
 
-const escape = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+export const escape = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const thousands = (n) => n.toLocaleString("en-US");
 const percent = (g) => `${+((g / CHART_MAX) * 100).toFixed(3)}%`;
 const icon = (name, attrs = "") => `<img src="../assets/home/icons/${name}" alt=""${attrs}>`;
@@ -58,7 +58,7 @@ const ORDER = {
   en: ["x", "huggingface", "github", "bilibili", "douyin", "xiaohongshu"],
 };
 
-function social(copy, lang) {
+export function social(copy, lang) {
   return ORDER[lang].map((key) => {
     const account = ACCOUNTS[key];
     const label = copy[`soc_${key}`];
@@ -127,7 +127,7 @@ function fill(template, values) {
   return out;
 }
 
-const symbols = async (names) =>
+export const symbols = async (names) =>
   (await Promise.all(names.map(async (name) => {
     const svg = await text(`home/icons/${name}.svg`);
     const box = svg.match(/viewBox="([^"]+)"/)[1];

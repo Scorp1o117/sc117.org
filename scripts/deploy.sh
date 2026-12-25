@@ -84,6 +84,9 @@ required=(
   "$PUBLIC_DIR/assets/home/home.js"
   "$PUBLIC_DIR/assets/home/ridge.webp"
   "$PUBLIC_DIR/support/index.html"
+  "$PUBLIC_DIR/assets/support/support.css"
+  "$PUBLIC_DIR/assets/support/support.js"
+  "$PUBLIC_DIR/assets/support-crypto.js"
   "$PUBLIC_DIR/robots.txt"
   "$PUBLIC_DIR/sitemap.xml"
 )

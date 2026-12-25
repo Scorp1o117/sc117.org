@@ -9,7 +9,7 @@ import { normalizeTxHash, verifyTransfer } from "./chains.mjs";
 import { ClaimError } from "./errors.mjs";
 import { errorResponse, ipHash, json, methodNotAllowed, readJson } from "./http.mjs";
 import { claimTransaction, hitRateLimit, insertApproved, isTransactionTaken, releaseTransaction, requireDb } from "./store.mjs";
-import { cleanText, MESSAGE_MAX, NAME_MAX } from "./text.mjs";
+import { CLAIM_MESSAGE_MAX, cleanText, NAME_MAX } from "./text.mjs";
 
 const CLAIM_LIMIT = 5;
 const CLAIM_WINDOW_MS = 60 * 60 * 1000;
@@ -35,7 +35,7 @@ export async function handleClaim(request, env) {
     const network = String(body.network || "").trim().toLowerCase();
     const txHash = normalizeTxHash(network, body.txHash);
     const name = cleanText(body.name, NAME_MAX);
-    const message = cleanText(body.message, MESSAGE_MAX);
+    const message = cleanText(body.message, CLAIM_MESSAGE_MAX);
     if (!name) throw new ClaimError("bad_name", "A display name is required");
 
     const claimKey = `crypto:${network}:${txHash}`;

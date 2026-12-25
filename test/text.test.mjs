@@ -21,9 +21,10 @@ test("whitespace is collapsed, control and zero-width characters are dropped", (
 });
 
 test("length is capped by code points, so an emoji is never cut in half", () => {
-  assert.equal(cleanText("😀😀😀", 2), "😀😀");
+  assert.equal(cleanText("😀😀😀", 3), "😀😀😀");
+  assert.equal(cleanText("😀😀😀😀", 3), "😀😀…");
   assert.equal(cleanText("x".repeat(500), NAME_MAX).length, NAME_MAX);
-  assert.equal(cleanText("y".repeat(500), MESSAGE_MAX).length, MESSAGE_MAX);
+  assert.equal(cleanText("y".repeat(5000), MESSAGE_MAX).length, MESSAGE_MAX);
   assert.equal(Array.from(cleanText("汉".repeat(100), 40)).length, 40);
 });
 
@@ -31,4 +32,11 @@ test("anything that is not a string becomes an empty string", () => {
   for (const value of [undefined, null, 42, {}, [], true]) {
     assert.equal(cleanText(value, NAME_MAX), "");
   }
+});
+
+test("a long message is kept, and one that has to be cut shows it", () => {
+  // the message that was stored cut off at 200 and with its dash garbled (SUPPORT-PAGE.md)
+  const long = `I hope this is passed—though ${"it goes on ".repeat(40)}end`;
+  assert.equal(cleanText(long, MESSAGE_MAX), long);
+  assert.ok(cleanText("word ".repeat(400), MESSAGE_MAX).endsWith("word…"));
 });

@@ -1,581 +1,206 @@
-<!DOCTYPE html>
-<html lang="en" data-lang="en" data-region="intl" class="no-js">
+<!doctype html>
+<html lang="en" data-lang="en" data-way="kofi" data-start="kofi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#8DB9F2">
-  <title>Support SC117 — More VRAM · More Models</title>
-  <meta name="description" content="Support SC117: more VRAM, more models. Pay on Ko-fi with PayPal or a card, no account needed, or on Afdian with WeChat Pay or Alipay. Everything stays free; support is optional.">
-  <link rel="canonical" href="https://sc117.org/support/">
-  <link rel="alternate" hreflang="zh-CN" href="https://sc117.org/support/?lang=zh">
-  <link rel="alternate" hreflang="en" href="https://sc117.org/support/?lang=en">
-  <link rel="alternate" hreflang="x-default" href="https://sc117.org/support/">
-  <link rel="icon" type="image/svg+xml" href="../assets/brand/117-avatar-light.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/117-avatar-light-32.png">
-  <link rel="icon" type="image/png" sizes="64x64" href="../assets/brand/117-avatar-light-64.png">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="SC117">
-  <meta property="og:title" content="Support SC117 — More VRAM · More Models">
-  <meta property="og:description" content="Two ways to support SC117: Ko-fi (PayPal or card, no account needed) and Afdian (WeChat Pay or Alipay). Everything stays free; support is optional.">
-  <meta property="og:url" content="https://sc117.org/support/">
-  <meta property="og:image" content="https://sc117.org/assets/support/og.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@Scorp1o_117">
-  <meta name="twitter:image" content="https://sc117.org/assets/support/og.jpg">
-  <link rel="preconnect" href="https://ko-fi.com" crossorigin>
-  <!-- The sky is the page's backdrop, so it is fetched first: it is preloaded here (the AVIF set
-       the first viewport will pick — browsers without AVIF skip this and take the WebP source
-       from the <picture> below). The sky layer is fixed, so it never shifts the layout. -->
-  <link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(max-width: 599px)"
-        imagesrcset="../assets/support/sky-tall-480.avif 480w, ../assets/support/sky-tall-720.avif 720w, ../assets/support/sky-tall-941.avif 941w"
-        imagesizes="(max-aspect-ratio: 941/1672) 56.25vh, 100vw">
-  <link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width: 600px)"
-        imagesrcset="../assets/support/sky-wide-640.avif 640w, ../assets/support/sky-wide-960.avif 960w, ../assets/support/sky-wide-1280.avif 1280w, ../assets/support/sky-wide-1600.avif 1600w, ../assets/support/sky-wide-1920.avif 1920w, ../assets/support/sky-wide-2172.avif 2172w"
-        imagesizes="(max-aspect-ratio: 3/1) 300vh, 100vw">
-
-  <!-- Decide language and platform order before the first paint, so nothing moves afterwards.
-       Priority: URL (?lang= / ?region=) > a choice the visitor made before > detection. -->
-  <script>
-  (function () {
-    var root = document.documentElement;
-    var CN_TZ = /^(Asia\/(Shanghai|Chongqing|Urumqi|Harbin|Hong_Kong|Macau|Taipei))$/i;
-    var lang = '', tz = '';
-    try { lang = String(navigator.language || navigator.userLanguage || '').toLowerCase(); } catch (e) {}
-    try { tz = String(Intl.DateTimeFormat().resolvedOptions().timeZone || ''); } catch (e) {}
-    var zh = /^zh\b/.test(lang) || CN_TZ.test(tz);
-    var region = zh ? 'cn' : 'intl';
-    var ui = zh ? 'zh' : 'en';
-    var saved = null;
-    try { saved = JSON.parse(window.localStorage.getItem('sc117.support') || 'null'); } catch (e) {}
-    if (saved) {
-      if (saved.region === 'cn' || saved.region === 'intl') region = saved.region;
-      if (saved.lang === 'zh' || saved.lang === 'en') ui = saved.lang;
-    }
-    var qs = window.location.search, m;
-    if ((m = /(?:^|[?&])lang=(zh|en)(?:&|$)/.exec(qs))) ui = m[1];
-    if ((m = /(?:^|[?&])region=(cn|intl)(?:&|$)/.exec(qs))) region = m[1];
-    root.setAttribute('data-lang', ui);
-    root.setAttribute('data-region', region);
-    root.setAttribute('lang', ui === 'zh' ? 'zh-CN' : 'en');
-    root.className = 'js';
-    try { document.title = ui === 'zh' ? '支持 SC117 — 更多显存 · 更多模型' : 'Support SC117 — More VRAM · More Models'; } catch (e) {}
-  })();
-  </script>
-  <!-- The page's own typeface, self-hosted: no CDN, so it loads in China without a VPN. Only the
-       bold subset is preloaded — the weight of the headline, the card titles and the badge that
-       fill the first screen. Regular and Medium arrive with the stylesheet and swap in behind
-       fallbacks that carry the same metrics, so the layout never moves. -->
-  <link rel="preload" as="font" type="font/woff2" crossorigin
-        href="../assets/support/fonts/ResourceHanRounded-Bold.woff2">
-  <link rel="stylesheet" href="../assets/support.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Generated by scripts/render-support.mjs from support/. Edit the sources there, not this file. -->
+<title>Support SC117: more VRAM, more models</title>
+<meta name="description" content="Support SC117 on Ko-fi with PayPal or a card, on Afdian with WeChat Pay or Alipay, or with crypto. Everything published here stays free, and sponsoring is entirely up to you.">
+<link rel="canonical" href="https://sc117.org/support/">
+<link rel="alternate" hreflang="zh-CN" href="https://sc117.org/support/?lang=zh">
+<link rel="alternate" hreflang="en" href="https://sc117.org/support/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://sc117.org/support/">
+<meta name="theme-color" content="#edf2fc">
+<link rel="icon" type="image/svg+xml" href="../assets/brand/117-avatar-light.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/117-avatar-light-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/brand/117-avatar-light-64.png">
+<link rel="apple-touch-icon" href="../assets/brand/117-avatar-light-256.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SC117">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:title" content="Support SC117: more VRAM, more models">
+<meta property="og:description" content="Everything here stays free. Sponsoring is entirely up to you.">
+<meta property="og:url" content="https://sc117.org/support/">
+<meta property="og:image" content="https://sc117.org/assets/support/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Scorp1o_117">
+<meta name="twitter:title" content="Support SC117: more VRAM, more models">
+<meta name="twitter:description" content="Everything here stays free. Sponsoring is entirely up to you.">
+<meta name="twitter:image" content="https://sc117.org/assets/support/og.jpg">
+<!-- Language and payment way are settled before the first paint, so nothing moves afterwards.
+     URL (?lang= / ?region=), then a choice made before, then detection. -->
+<script>
+(function () {
+  var root = document.documentElement, lang = '', tz = '', saved = null, m;
+  try { lang = String(navigator.language || navigator.userLanguage || '').toLowerCase(); } catch (e) {}
+  try { tz = String(Intl.DateTimeFormat().resolvedOptions().timeZone || ''); } catch (e) {}
+  var zh = /^zh\b/.test(lang) || /^Asia\/(Shanghai|Chongqing|Urumqi|Harbin|Hong_Kong|Macau|Taipei)$/i.test(tz);
+  var region = zh ? 'cn' : 'intl', ui = zh ? 'zh' : 'en';
+  try { saved = JSON.parse(window.localStorage.getItem('sc117.support') || 'null'); } catch (e) {}
+  if (saved) {
+    if (saved.region === 'cn' || saved.region === 'intl') region = saved.region;
+    if (saved.lang === 'zh' || saved.lang === 'en') ui = saved.lang;
+  }
+  var query = window.location.search;
+  if ((m = /(?:^|[?&])lang=(zh|en)(?:&|$)/.exec(query))) ui = m[1];
+  if ((m = /(?:^|[?&])region=(cn|intl)(?:&|$)/.exec(query))) region = m[1];
+  root.className = 'js';
+  root.lang = ui === 'zh' ? 'zh-CN' : 'en';
+  root.setAttribute('data-lang', ui);
+  root.setAttribute('data-region', region);
+  root.setAttribute('data-way', region === 'cn' ? 'afdian' : 'kofi');
+  root.setAttribute('data-start', region === 'cn' ? 'afdian' : 'kofi');
+  if (ui === 'zh') document.title = "支持 SC117：更多显存，更多模型";
+  function hint(rel, href, as) {
+    var link = document.createElement('link');
+    link.rel = rel; link.href = href; link.crossOrigin = '';
+    if (as) { link.as = as; link.type = 'font/woff2'; }
+    document.head.appendChild(link);
+  }
+  ({'en':['../assets/home/fonts/rhr-500-en.woff2?v=5fda704b'],'zh':['../assets/home/fonts/rhr-500-zh.woff2?v=1c5763d2','../assets/support/fonts/rhr-500-more.woff2?v=1eee5032']})[ui].forEach(function (href) { hint('preload', href, 'font'); });
+  if (region === 'intl') hint('preconnect', 'https://ko-fi.com');
+})();
+</script>
+<link rel="stylesheet" href="../assets/home/home.css?v=2af94440">
+<link rel="stylesheet" href="../assets/support/support.css?v=fc791bac">
+<script src="../assets/support-crypto.js" defer></script>
+<script type="module" src="../assets/support/support.js?v=48f10ff4"></script>
 </head>
 <body>
-  <!-- the icons are drawn by support.css: Plinth's thin line, 1.5px, round ends -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z"/></symbol>
-      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-      <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8.5h14l-4-4M20 15.5H6l4 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.6 4.6L19 7.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-      <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-      <symbol id="i-gem" viewBox="0 0 24 24"><path d="M12 3l7 9-7 9-7-9z"/></symbol>
-      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15.5V6.5A2.5 2.5 0 0 1 7.5 4H15"/></symbol>
-      <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4.5l8.5 15h-17z"/><path d="M12 10.5v4"/><path d="M12 17.4v.2"/></symbol>
-    </defs>
-  </svg>
+<svg class="defs" aria-hidden="true"><symbol id="i-huggingface" viewBox="0 0 24 24" fill-rule="evenodd"><path d="M16.781 3.277c2.997 1.704 4.844 4.851 4.844 8.258 0 .995-.155 1.955-.443 2.857a1.332 1.332 0 011.125.4 1.41 1.41 0 01.2 1.723c.204.165.352.385.428.632l.017.062c.06.222.12.69-.2 1.166.244.37.279.836.093 1.236-.255.57-.893 1.018-2.128 1.5l-.202.078-.131.048c-.478.173-.89.295-1.061.345l-.086.024c-.89.243-1.808.375-2.732.394-1.32 0-2.3-.36-2.923-1.067a9.852 9.852 0 01-3.18.018C9.778 21.647 8.802 22 7.494 22a11.249 11.249 0 01-2.541-.343l-.221-.06-.273-.08a16.574 16.574 0 01-1.175-.405c-1.237-.483-1.875-.93-2.13-1.501-.186-.4-.151-.867.093-1.236a1.42 1.42 0 01-.2-1.166c.069-.273.226-.516.447-.694a1.41 1.41 0 01.2-1.722c.233-.248.557-.391.917-.407l.078-.001a9.385 9.385 0 01-.44-2.85c0-3.407 1.847-6.554 4.844-8.258a9.822 9.822 0 019.687 0zM4.188 14.758c.125.687 2.357 2.35 2.14 2.707-.19.315-.796-.239-.948-.386l-.041-.04-.168-.147c-.561-.479-2.304-1.9-2.74-1.432-.43.46.119.859 1.055 1.42l.784.467.136.083c1.045.643 1.12.84.95 1.113-.188.295-3.07-2.1-3.34-1.083-.27 1.011 2.942 1.304 2.744 2.006-.2.7-2.265-1.324-2.685-.537-.425.79 2.913 1.718 2.94 1.725l.16.04.175.042c1.227.284 3.565.65 4.435-.604.673-.973.64-1.709-.248-2.61l-.057-.057c-.945-.928-1.495-2.288-1.495-2.288l-.017-.058-.025-.072c-.082-.22-.284-.639-.63-.584-.46.073-.798 1.21.12 1.933l.05.038c.977.721-.195 1.21-.573.534l-.058-.104-.143-.25c-.463-.799-1.282-2.111-1.739-2.397-.532-.332-.907-.148-.782.541zm14.842-.541c-.533.335-1.563 2.074-1.94 2.751a.613.613 0 01-.687.302.436.436 0 01-.176-.098.303.303 0 01-.049-.06l-.014-.028-.008-.02-.007-.019-.003-.013-.003-.017a.289.289 0 01-.004-.048c0-.12.071-.266.25-.427.026-.024.054-.047.084-.07l.047-.036c.022-.016.043-.032.063-.049.883-.71.573-1.81.131-1.917l-.031-.006-.056-.004a.368.368 0 00-.062.006l-.028.005-.042.014-.039.017-.028.015-.028.019-.036.027-.023.02c-.173.158-.273.428-.31.542l-.016.054s-.53 1.309-1.439 2.234l-.054.054c-.365.358-.596.69-.702 1.018-.143.437-.066.868.21 1.353.055.097.117.195.187.296.882 1.275 3.282.876 4.494.59l.286-.07.25-.074c.276-.084.736-.233 1.2-.42l.188-.077.065-.028.064-.028.124-.056.081-.038c.529-.252.964-.543.994-.827l.001-.036a.299.299 0 00-.037-.139c-.094-.176-.271-.212-.491-.168l-.045.01c-.044.01-.09.024-.136.04l-.097.035-.054.022c-.559.23-1.238.705-1.607.745h.006a.452.452 0 01-.05.003h-.024l-.024-.003-.023-.005c-.068-.016-.116-.06-.14-.142a.22.22 0 01-.005-.1c.062-.345.958-.595 1.713-.91l.066-.028c.528-.224.97-.483.985-.832v-.04a.47.47 0 00-.016-.098c-.048-.18-.175-.251-.36-.251-.785 0-2.55 1.36-2.92 1.36-.025 0-.048-.007-.058-.024a.6.6 0 01-.046-.088c-.1-.238.068-.462 1.06-1.066l.209-.126c.538-.32 1.01-.588 1.341-.831.29-.212.475-.406.503-.6l.003-.028c.008-.113-.038-.227-.147-.344a.266.266 0 00-.07-.054l-.034-.015-.013-.005a.403.403 0 00-.13-.02c-.162 0-.369.07-.595.18-.637.313-1.431.952-1.826 1.285l-.249.215-.033.033c-.08.078-.288.27-.493.386l-.071.037-.041.019a.535.535 0 01-.122.036h.005a.346.346 0 01-.031.003l.01-.001-.013.001c-.079.005-.145-.021-.19-.095a.113.113 0 01-.014-.065c.027-.465 2.034-1.991 2.152-2.642l.009-.048c.1-.65-.271-.817-.791-.493zM11.938 2.984c-4.798 0-8.688 3.829-8.688 8.55 0 .692.083 1.364.24 2.008l.008-.009c.252-.298.612-.46 1.017-.46.355.008.699.117.993.312.22.14.465.384.715.694.261-.372.69-.598 1.15-.605.852 0 1.367.728 1.562 1.383l.047.105.06.127c.192.396.595 1.139 1.143 1.68 1.06 1.04 1.324 2.115.8 3.266a8.865 8.865 0 002.024-.014c-.505-1.12-.26-2.17.74-3.186l.066-.066c.695-.684 1.157-1.69 1.252-1.912.195-.655.708-1.383 1.56-1.383.46.007.889.233 1.15.605.25-.31.495-.553.718-.694a1.87 1.87 0 01.99-.312c.357 0 .682.126.925.36.14-.61.215-1.245.215-1.898 0-4.722-3.89-8.55-8.687-8.55zm1.857 8.926l.439-.212c.553-.264.89-.383.89.152 0 1.093-.771 3.208-3.155 3.262h-.184c-2.325-.052-3.116-2.06-3.156-3.175l-.001-.087c0-1.107 1.452.586 3.25.586.716 0 1.379-.272 1.917-.526zm4.017-3.143c.45 0 .813.358.813.8 0 .441-.364.8-.813.8a.806.806 0 01-.812-.8c0-.442.364-.8.812-.8zm-11.624 0c.448 0 .812.358.812.8 0 .441-.364.8-.812.8a.806.806 0 01-.813-.8c0-.442.364-.8.813-.8zm7.79-.841c.32-.384.846-.54 1.33-.394.483.146.83.564.878 1.06.048.495-.212.97-.659 1.203-.322.168-.447-.477-.767-.585l.002-.003c-.287-.098-.772.362-.925.079a1.215 1.215 0 01.14-1.36zm-4.323 0c.322.384.377.92.14 1.36-.152.283-.64-.177-.925-.079l.003.003c-.108.036-.194.134-.273.24l-.118.165c-.11.15-.22.262-.377.18a1.226 1.226 0 01-.658-1.204c.048-.495.395-.913.878-1.059a1.262 1.262 0 011.33.394z"></path></symbol><symbol id="i-github" viewBox="0 0 24 24" fill-rule="evenodd"><path d="M12 0c6.63 0 12 5.276 12 11.79-.001 5.067-3.29 9.567-8.175 11.187-.6.118-.825-.25-.825-.56 0-.398.015-1.665.015-3.242 0-1.105-.375-1.813-.81-2.181 2.67-.295 5.475-1.297 5.475-5.822 0-1.297-.465-2.344-1.23-3.169.12-.295.54-1.503-.12-3.125 0 0-1.005-.324-3.3 1.209a11.32 11.32 0 00-3-.398c-1.02 0-2.04.133-3 .398-2.295-1.518-3.3-1.209-3.3-1.209-.66 1.622-.24 2.83-.12 3.125-.765.825-1.23 1.887-1.23 3.169 0 4.51 2.79 5.527 5.46 5.822-.345.294-.66.81-.765 1.577-.69.31-2.415.81-3.495-.973-.225-.354-.9-1.223-1.845-1.209-1.005.015-.405.56.015.781.51.28 1.095 1.327 1.23 1.666.24.663 1.02 1.93 4.035 1.385 0 .988.015 1.916.015 2.196 0 .31-.225.664-.825.56C3.303 21.374-.003 16.867 0 11.791 0 5.276 5.37 0 12 0z"></path></symbol><symbol id="i-bilibili" viewBox="0 0 24 24"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></symbol><symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol><symbol id="i-xiaohongshu" viewBox="0 7.4 24 9.2"><path d="M22.405 9.879c.002.016.01.02.07.019h.725a.797.797 0 0 0 .78-.972.794.794 0 0 0-.884-.618.795.795 0 0 0-.692.794c0 .101-.002.666.001.777zm-11.509 4.808c-.203.001-1.353.004-1.685.003a2.528 2.528 0 0 1-.766-.126.025.025 0 0 0-.03.014L7.7 16.127a.025.025 0 0 0 .01.032c.111.06.336.124.495.124.66.01 1.32.002 1.981 0 .01 0 .02-.006.023-.015l.712-1.545a.025.025 0 0 0-.024-.036zM.477 9.91c-.071 0-.076.002-.076.01a.834.834 0 0 0-.01.08c-.027.397-.038.495-.234 3.06-.012.24-.034.389-.135.607-.026.057-.033.042.003.112.046.092.681 1.523.787 1.74.008.015.011.02.017.02.008 0 .033-.026.047-.044.147-.187.268-.391.371-.606.306-.635.44-1.325.486-1.706.014-.11.021-.22.03-.33l.204-2.616.022-.293c.003-.029 0-.033-.03-.034zm7.203 3.757a1.427 1.427 0 0 1-.135-.607c-.004-.084-.031-.39-.235-3.06a.443.443 0 0 0-.01-.082c-.004-.011-.052-.008-.076-.008h-1.48c-.03.001-.034.005-.03.034l.021.293c.076.982.153 1.964.233 2.946.05.4.186 1.085.487 1.706.103.215.223.419.37.606.015.018.037.051.048.049.02-.003.742-1.642.804-1.765.036-.07.03-.055.003-.112zm3.861-.913h-.872a.126.126 0 0 1-.116-.178l1.178-2.625a.025.025 0 0 0-.023-.035l-1.318-.003a.148.148 0 0 1-.135-.21l.876-1.954a.025.025 0 0 0-.023-.035h-1.56c-.01 0-.02.006-.024.015l-.926 2.068c-.085.169-.314.634-.399.938a.534.534 0 0 0-.02.191.46.46 0 0 0 .23.378.981.981 0 0 0 .46.119h.59c.041 0-.688 1.482-.834 1.972a.53.53 0 0 0-.023.172.465.465 0 0 0 .23.398c.15.092.342.12.475.12l1.66-.001c.01 0 .02-.006.023-.015l.575-1.28a.025.025 0 0 0-.024-.035zm-6.93-4.937H3.1a.032.032 0 0 0-.034.033c0 1.048-.01 2.795-.01 6.829 0 .288-.269.262-.28.262h-.74c-.04.001-.044.004-.04.047.001.037.465 1.064.555 1.263.01.02.03.033.051.033.157.003.767.009.938-.014.153-.02.3-.06.438-.132.3-.156.49-.419.595-.765.052-.172.075-.353.075-.533.002-2.33 0-4.66-.007-6.991a.032.032 0 0 0-.032-.032zm11.784 6.896c0-.014-.01-.021-.024-.022h-1.465c-.048-.001-.049-.002-.05-.049v-4.66c0-.072-.005-.07.07-.07h.863c.08 0 .075.004.075-.074V8.393c0-.082.006-.076-.08-.076h-3.5c-.064 0-.075-.006-.075.073v1.445c0 .083-.006.077.08.077h.854c.075 0 .07-.004.07.07v4.624c0 .095.008.084-.085.084-.37 0-1.11-.002-1.304 0-.048.001-.06.03-.06.03l-.697 1.519s-.014.025-.008.036c.006.01.013.008.058.008 1.748.003 3.495.002 5.243.002.03-.001.034-.006.035-.033v-1.539zm4.177-3.43c0 .013-.007.023-.02.024-.346.006-.692.004-1.037.004-.014-.002-.022-.01-.022-.024-.005-.434-.007-.869-.01-1.303 0-.072-.006-.071.07-.07l.733-.003c.041 0 .081.002.12.015.093.025.16.107.165.204.006.431.002 1.153.001 1.153zm2.67.244a1.953 1.953 0 0 0-.883-.222h-.18c-.04-.001-.04-.003-.042-.04V10.21c0-.132-.007-.263-.025-.394a1.823 1.823 0 0 0-.153-.53 1.533 1.533 0 0 0-.677-.71 2.167 2.167 0 0 0-1-.258c-.153-.003-.567 0-.72 0-.07 0-.068.004-.068-.065V7.76c0-.031-.01-.041-.046-.039H17.93s-.016 0-.023.007c-.006.006-.008.012-.008.023v.546c-.008.036-.057.015-.082.022h-.95c-.022.002-.028.008-.03.032v1.481c0 .09-.004.082.082.082h.913c.082 0 .072.128.072.128V11.19s.003.117-.06.117h-1.482c-.068 0-.06.082-.06.082v1.445s-.01.068.064.068h1.457c.082 0 .076-.006.076.079v3.225c0 .088-.007.081.082.081h1.43c.09 0 .082.007.082-.08v-3.27c0-.029.006-.035.033-.035l2.323-.003c.098 0 .191.02.28.061a.46.46 0 0 1 .274.407c.008.395.003.79.003 1.185 0 .259-.107.367-.33.367h-1.218c-.023.002-.029.008-.028.033.184.437.374.871.57 1.303a.045.045 0 0 0 .04.026c.17.005.34.002.51.003.15-.002.517.004.666-.01a2.03 2.03 0 0 0 .408-.075c.59-.18.975-.698.976-1.313v-1.981c0-.128-.01-.254-.034-.38 0 .078-.029-.641-.724-.998z"/></symbol><symbol id="i-kofi" viewBox="0 0 24 24"><path d="M11.351 2.715c-2.7 0-4.986.025-6.83.26C2.078 3.285 0 5.154 0 8.61c0 3.506.182 6.13 1.585 8.493 1.584 2.701 4.233 4.182 7.662 4.182h.83c4.209 0 6.494-2.234 7.637-4a9.5 9.5 0 0 0 1.091-2.338C21.792 14.688 24 12.22 24 9.208v-.415c0-3.247-2.13-5.507-5.792-5.87-1.558-.156-2.65-.208-6.857-.208m0 1.947c4.208 0 5.09.052 6.571.182 2.624.311 4.13 1.584 4.13 4v.39c0 2.156-1.792 3.844-3.87 3.844h-.935l-.156.649c-.208 1.013-.597 1.818-1.039 2.546-.909 1.428-2.545 3.064-5.922 3.064h-.805c-2.571 0-4.831-.883-6.078-3.195-1.09-2-1.298-4.155-1.298-7.506 0-2.181.857-3.402 3.012-3.714 1.533-.233 3.559-.26 6.39-.26m6.547 2.287c-.416 0-.65.234-.65.546v2.935c0 .311.234.545.65.545 1.324 0 2.051-.754 2.051-2s-.727-2.026-2.052-2.026m-10.39.182c-1.818 0-3.013 1.48-3.013 3.142 0 1.533.858 2.857 1.949 3.897.727.701 1.87 1.429 2.649 1.896a1.47 1.47 0 0 0 1.507 0c.78-.467 1.922-1.195 2.623-1.896 1.117-1.039 1.974-2.364 1.974-3.897 0-1.662-1.247-3.142-3.039-3.142-1.065 0-1.792.545-2.338 1.298-.493-.753-1.246-1.298-2.312-1.298"/></symbol><symbol id="i-117" viewBox="20 20 830 660"><path fill="none" stroke="currentColor" stroke-width="90" stroke-linecap="round" d="M221.4 373.1 74.1 600M435.4 323.7 255.9 600"/><path d="M195.1 268.8 610.3 172.9A25 25 0 0 1 636.9 210.9L400.1 575.5A45 45 0 0 0 475.5 624.5L824.3 87.5A32 32 0 0 0 790.2 38.9L174.9 181.2A45 45 0 0 0 195.1 268.8Z"/></symbol><symbol id="i-go" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.6 4.6L19 7.6"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15.5v-9A2.5 2.5 0 0 1 7.5 4H15"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path d="m12 4 9 16H3zM12 10v4.5M12 17.2v.3"/></symbol></svg>
+<a class="skip" href="#pay"><span data-t="en">Skip to payment</span><span data-t="zh" lang="zh-CN">跳到支付</span></a>
 
-  <a class="skip" href="#main">
-    <span data-t="en">Skip to payment</span>
-    <span data-t="zh" lang="zh-CN">跳到支付</span>
-  </a>
+<header>
+<a class="logo" data-t="en" href="../en/"><svg aria-hidden="true"><use href="#i-117"/></svg>SC117</a><a class="logo" data-t="zh" href="../zh/"><svg aria-hidden="true"><use href="#i-117"/></svg>SC117</a>
+<nav data-t="en" aria-label="Main"><a href="../en/#rule">Find a model</a><a href="../en/#proj">Tools</a><a href="#pay" aria-current="page">Support</a><a href="https://huggingface.co/SC117"><svg class="i" aria-hidden="true"><use href="#i-huggingface"/></svg>Hugging Face</a><a class="gh" href="https://github.com/Scorp1o117"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a><a class="lang" href="?lang=zh" data-set-lang="zh" lang="zh-CN" hreflang="zh-CN">中文</a></nav><nav data-t="zh" lang="zh-CN" aria-label="主导航"><a href="../zh/#rule">挑模型</a><a href="../zh/#proj">工具</a><a href="#pay" aria-current="page">支持</a><a href="https://huggingface.co/SC117"><svg class="i" aria-hidden="true"><use href="#i-huggingface"/></svg>Hugging Face</a><a class="gh" href="https://github.com/Scorp1o117"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a><a class="lang" href="?lang=en" data-set-lang="en" lang="en" hreflang="en" aria-label="EN, English">EN</a></nav>
+</header>
 
-  <!-- ============ full-bleed sky ============
-       One picture behind everything, fixed to the viewport and covering it at every size, so
-       there is no second image to join to and no seam anywhere. The wide art is made for this
-       page: the 117 arrow in the left third, calm open sky in the middle for the cards, a level
-       horizon, plain sky at both ends. Phones get the tall version of the same sky. support.js
-       adds a slight eased parallax. -->
-  <div class="sky" aria-hidden="true">
-    <div class="sky-layer" id="sky-layer">
-      <picture class="sky-photo">
-        <source media="(max-width: 599px)" type="image/avif"
-                srcset="../assets/support/sky-tall-480.avif 480w, ../assets/support/sky-tall-720.avif 720w, ../assets/support/sky-tall-941.avif 941w"
-                sizes="(max-aspect-ratio: 941/1672) 56.25vh, 100vw">
-        <source media="(max-width: 599px)" type="image/webp"
-                srcset="../assets/support/sky-tall-480.webp 480w, ../assets/support/sky-tall-720.webp 720w, ../assets/support/sky-tall-941.webp 941w"
-                sizes="(max-aspect-ratio: 941/1672) 56.25vh, 100vw">
-        <source media="(max-width: 599px)"
-                srcset="../assets/support/sky-tall-941.jpg"
-                sizes="(max-aspect-ratio: 941/1672) 56.25vh, 100vw">
-        <source type="image/avif"
-                srcset="../assets/support/sky-wide-640.avif 640w, ../assets/support/sky-wide-960.avif 960w, ../assets/support/sky-wide-1280.avif 1280w, ../assets/support/sky-wide-1600.avif 1600w, ../assets/support/sky-wide-1920.avif 1920w, ../assets/support/sky-wide-2172.avif 2172w"
-                sizes="(max-aspect-ratio: 3/1) 300vh, 100vw">
-        <source type="image/webp"
-                srcset="../assets/support/sky-wide-640.webp 640w, ../assets/support/sky-wide-960.webp 960w, ../assets/support/sky-wide-1280.webp 1280w, ../assets/support/sky-wide-1600.webp 1600w, ../assets/support/sky-wide-1920.webp 1920w, ../assets/support/sky-wide-2172.webp 2172w"
-                sizes="(max-aspect-ratio: 3/1) 300vh, 100vw">
-        <img class="sky-photo-img" src="../assets/support/sky-wide-1600.jpg" alt="" width="2172" height="724"
-             fetchpriority="high" decoding="async">
-      </picture>
-    </div>
-  </div>
+<main>
+<!-- The card and the payment panel. support/js/card.js, support/js/pay.js -->
+<section class="first" aria-labelledby="h1">
+<div class="copy">
+<h1 id="h1"><span data-t="en">More VRAM, <wbr>more models</span><span data-t="zh" lang="zh-CN">更多显存，<wbr>更多模型</span></h1>
+<p><span data-t="en">Everything published here will stay free, and sponsoring is entirely up to you.</span><span data-t="zh" lang="zh-CN">这里发布的一切都会一直免费，赞助全凭自愿</span></p>
+</div>
+<div class="gpu"><canvas id="card" role="img" aria-label="A graphics card. The higher the amount, the more memory chips land on it. Illustration only" data-label="card"></canvas><p class="cap" id="cap"></p></div>
 
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="brand" href="../">
-        <img class="brand-mark" src="../assets/brand/117-primary.svg" alt="" width="32" height="26">
-        <span class="brand-name">SC117</span>
-      </a>
-      <nav class="lang" aria-label="Language · 语言">
-        <a class="lang-link" href="?lang=zh" data-set-lang="zh" lang="zh-CN" hreflang="zh-CN">中</a>
-        <a class="lang-link" href="?lang=en" data-set-lang="en" lang="en" hreflang="en">EN</a>
-      </nav>
-    </div>
-  </header>
+<section class="pay" id="pay" aria-labelledby="pay-t">
+<h2 class="sr" id="pay-t"><span data-t="en">Ways to support</span><span data-t="zh" lang="zh-CN">赞助方式</span></h2>
+<div class="seg" id="ways" role="tablist" aria-labelledby="pay-t"><i aria-hidden="true"></i><button type="button" role="tab" id="t-afdian" data-way="afdian" aria-controls="w-afdian" aria-selected="false" tabindex="-1"><span data-t="en">Afdian</span><span data-t="zh" lang="zh-CN">爱发电</span></button><button type="button" role="tab" id="t-kofi" data-way="kofi" aria-controls="w-kofi" aria-selected="true">Ko-fi</button><button type="button" role="tab" id="t-crypto" data-way="crypto" aria-controls="w-crypto" aria-selected="false" tabindex="-1"><span data-t="en">Crypto</span><span data-t="zh" lang="zh-CN">加密货币</span></button></div>
 
-  <main id="main" class="page">
-    <div class="page-col">
+<!-- Afdian: one plain link into the checkout with the amount filled in (verified, see SUPPORT-PAGE.md) -->
+<div class="way" id="w-afdian" role="tabpanel" aria-labelledby="t-afdian">
+<h3 class="nojs"><span data-t="en">Afdian</span><span data-t="zh" lang="zh-CN">爱发电</span></h3>
+<p class="lede"><span data-t="en">WeChat Pay or Alipay. The amount is filled in for you.</span><span data-t="zh" lang="zh-CN">微信或支付宝付款，金额会自动填好</span></p>
+<fieldset class="amounts" id="amounts">
+<legend class="sr"><span data-t="en">Choose an amount</span><span data-t="zh" lang="zh-CN">选择金额</span></legend>
+<label><input type="radio" name="amount" value="5" checked><span class="num"><small>¥</small>5</span></label>
+<label><input type="radio" name="amount" value="20"><span class="num"><small>¥</small>20</span></label>
+<label><input type="radio" name="amount" value="50"><span class="num"><small>¥</small>50</span></label>
+<div class="own"><label><input type="radio" name="amount" value="custom"><span><span data-t="en">Custom</span><span data-t="zh" lang="zh-CN">自定义</span></span></label><div class="num"><small aria-hidden="true">¥</small><input id="own" type="number" inputmode="decimal" min="1" max="30000" step="1" value="88" autocomplete="off" aria-describedby="own-note" aria-label="Custom amount in yuan" data-label="amount_input"></div></div>
+</fieldset>
+<p class="bad" id="own-note" role="status"></p>
+<p class="nojs"><span lang="zh-CN">没有启用 JavaScript，默认显示英文。直接选金额：</span> <a href="https://ifdian.net/order/create?user_id=20d18af0f2c511f1be5a525400c8052f&amp;custom_price=5.00">¥5</a> <a href="https://ifdian.net/order/create?user_id=20d18af0f2c511f1be5a525400c8052f&amp;custom_price=20.00">¥20</a> <a href="https://ifdian.net/order/create?user_id=20d18af0f2c511f1be5a525400c8052f&amp;custom_price=50.00">¥50</a></p>
+<a class="buy" id="afdian-go" href="https://ifdian.net/order/create?user_id=20d18af0f2c511f1be5a525400c8052f&amp;custom_price=5.00"><span><span data-t="en">Pay <span class="amt" data-amt>¥5</span> on Afdian</span><span data-t="zh" lang="zh-CN">去爱发电支付 <span class="amt" data-amt>¥5</span></span></span><svg class="l" aria-hidden="true"><use href="#i-go"/></svg></a>
+<ul class="facts"><li><svg class="l" aria-hidden="true"><use href="#i-check"/></svg><span data-t="en">Afdian account needed</span><span data-t="zh" lang="zh-CN">需要登录爱发电账号</span></li><li><svg class="l" aria-hidden="true"><use href="#i-check"/></svg><span data-t="en">You can still change the amount there</span><span data-t="zh" lang="zh-CN">到爱发电后还能改金额</span></li></ul>
+<a class="quiet" href="https://ifdian.net/a/SC117"><span data-t="en">See my Afdian page first</span><span data-t="zh" lang="zh-CN">先看看我的爱发电主页</span><svg class="l" aria-hidden="true"><use href="#i-out"/></svg></a>
+</div>
 
-      <!-- ============ title, on the sky ============ -->
-      <section class="title glass" aria-labelledby="hero-title">
-        <p class="eyebrow">
-          <span data-t="en">OPEN-SOURCE LLMs · QUANTIZATION · FIT-GGUF</span>
-          <span data-t="zh" lang="zh-CN">开源大模型 · 量化 · FIT-GGUF</span>
-        </p>
-        <h1 id="hero-title" class="hero-title">
-          <span class="grad" data-t="en">Support SC117</span>
-          <span class="grad" data-t="zh" lang="zh-CN">支持 <i class="latin">SC117</i></span>
-        </h1>
-        <p class="tagline">
-          <span data-t="en">More VRAM · More Models</span>
-          <span data-t="zh" lang="zh-CN">更多显存 · 更多模型</span>
-        </p>
-        <p class="reassure">
-          <svg class="reassure-icon icon filled" aria-hidden="true" focusable="false"><use href="#i-gem"/></svg>
-          <span data-t="en">Everything I release will remain freely available. Support is optional, never required.</span>
-          <span data-t="zh" lang="zh-CN"><span class="nb">我发布的一切都会保持免费，</span><span class="nb">赞助全凭自愿</span></span>
-        </p>
-        <svg class="spark spark--a icon filled" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
-        <svg class="spark spark--b icon filled" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
-        <svg class="spark spark--c icon filled" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
-      </section>
+<!-- Ko-fi: its own panel, so the visitor pays without leaving. support.js gives the frame its address -->
+<div class="way" id="w-kofi" role="tabpanel" aria-labelledby="t-kofi">
+<h3 class="nojs">Ko-fi</h3>
+<ul class="facts"><li><svg class="l" aria-hidden="true"><use href="#i-check"/></svg><span data-t="en">PayPal or card</span><span data-t="zh" lang="zh-CN">PayPal 或银行卡</span></li><li><svg class="l" aria-hidden="true"><use href="#i-check"/></svg><span data-t="en">No account needed</span><span data-t="zh" lang="zh-CN">不用注册</span></li></ul>
+<div class="embed" id="embed" data-state="idle">
+<div class="wait" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<iframe id="kofi" title="Ko-fi donation panel" data-src="https://ko-fi.com/sc117/?hidefeed=true&amp;widget=true&amp;embed=true&amp;preview=true" width="420" height="560" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<p class="failed" id="kofi-failed" role="status" hidden><span><span data-t="en">The payment panel did not load. You can still pay on Ko-fi itself.</span><span data-t="zh" lang="zh-CN">支付面板没有加载出来，可以直接去 Ko-fi 付款</span></span> <a class="buy" href="https://ko-fi.com/sc117"><svg class="i" aria-hidden="true"><use href="#i-kofi"/></svg>ko-fi.com/sc117</a></p>
+</div>
+<div class="below"><a class="quiet" href="https://ko-fi.com/sc117"><span data-t="en">Open on Ko-fi</span><span data-t="zh" lang="zh-CN">在 Ko-fi 上打开</span><svg class="l" aria-hidden="true"><use href="#i-out"/></svg></a><span><span data-t="en">Once or monthly</span><span data-t="zh" lang="zh-CN">面板是英文的</span></span></div>
+</div>
 
-      <!-- the order control sits in the title block's top-right corner on desktop and in the
-           header row on phones; the hint stays next to it (visually hidden when there is no room) -->
-      <div class="deck-head">
-        <p class="deck-hint" id="deck-hint">
-          <span data-t="en">Showing first: <b data-region-name="en">Ko-fi</b></span>
-          <span data-t="zh" lang="zh-CN">优先显示：<b data-region-name="zh">Ko-fi</b></span>
-        </p>
-        <button class="swap" type="button" id="swap" aria-describedby="deck-hint">
-          <svg class="swap-icon icon" aria-hidden="true" focusable="false"><use href="#i-swap"/></svg>
-          <span data-t="en">Swap</span>
-          <span data-t="zh" lang="zh-CN">换一下</span>
-        </button>
-      </div>
+<!-- Crypto: the addresses are only in ../assets/support-crypto.js; text, copy button and QR code all come from there -->
+<div class="way" id="w-crypto" role="tabpanel" aria-labelledby="t-crypto">
+<h3 class="nojs"><span data-t="en">Crypto</span><span data-t="zh" lang="zh-CN">加密货币</span></h3>
+<div class="seg small" id="chains" role="tablist" aria-label="Choose a network" data-label="chains"><i aria-hidden="true"></i><button type="button" role="tab" id="c-evm" data-chain="evm" aria-controls="p-evm" aria-selected="true">EVM</button><button type="button" role="tab" id="c-solana" data-chain="solana" aria-controls="p-solana" aria-selected="false" tabindex="-1">Solana</button><button type="button" role="tab" id="c-bitcoin" data-chain="bitcoin" aria-controls="p-bitcoin" aria-selected="false" tabindex="-1">Bitcoin</button></div>
+<div class="chain" id="p-evm" role="tabpanel" aria-labelledby="c-evm" data-chain="evm">
+<p class="net"><span data-t="en">Only USDC, USDT and ETH on <b>Ethereum, Base, Arbitrum and BNB Chain</b></span><span data-t="zh" lang="zh-CN">只收 <b>Ethereum、Base、Arbitrum、BNB Chain</b> 上的 USDC、USDT、ETH</span></p>
+<p class="warn"><svg class="l" aria-hidden="true"><use href="#i-warn"/></svg><span><span data-t="en"><b>Check the network before you send.</b> Coins sent on the wrong network cannot be recovered. Do not send from other networks such as Tron.</span><span data-t="zh" lang="zh-CN"><b>转账前先核对网络。</b>转错网络的币找不回来，也不要从 Tron 等其他网络转入</span></span></p>
+<div class="to jsonly"><div class="qr" data-qr role="img" aria-label="QR code of this address" data-label="qr"></div><code data-addr></code></div>
+<button type="button" class="buy jsonly" data-copy><span class="idle"><svg class="l" aria-hidden="true"><use href="#i-copy"/></svg><span data-t="en">Copy address</span><span data-t="zh" lang="zh-CN">复制地址</span></span><span class="done" aria-hidden="true"><svg class="l" aria-hidden="true"><use href="#i-check"/></svg><span data-t="en">Copied</span><span data-t="zh" lang="zh-CN">已复制</span></span></button>
+</div>
+<div class="chain" id="p-solana" role="tabpanel" aria-labelledby="c-solana" data-chain="solana">
+<p class="net"><span data-t="en">Only USDC and SOL on <b>Solana</b></span><span data-t="zh" lang="zh-CN">只收 <b>Solana</b> 上的 USDC、SOL</span></p>
+<p class="warn"><svg class="l" aria-hidden="true"><use href="#i-warn"/></svg><span><span data-t="en"><b>Check the network before you send.</b> Coins sent on the wrong network cannot be recovered. Do not send from other networks such as Tron.</span><span data-t="zh" lang="zh-CN"><b>转账前先核对网络。</b>转错网络的币找不回来，也不要从 Tron 等其他网络转入</span></span></p>
+<div class="to jsonly"><div class="qr" data-qr role="img" aria-label="QR code of this address" data-label="qr"></div><code data-addr></code></div>
+<button type="button" class="buy jsonly" data-copy><span class="idle"><svg class="l" aria-hidden="true"><use href="#i-copy"/></svg><span data-t="en">Copy address</span><span data-t="zh" lang="zh-CN">复制地址</span></span><span class="done" aria-hidden="true"><svg class="l" aria-hidden="true"><use href="#i-check"/></svg><span data-t="en">Copied</span><span data-t="zh" lang="zh-CN">已复制</span></span></button>
+</div>
+<div class="chain" id="p-bitcoin" role="tabpanel" aria-labelledby="c-bitcoin" data-chain="bitcoin">
+<p class="net"><span data-t="en">Only BTC on the <b>Bitcoin mainnet</b></span><span data-t="zh" lang="zh-CN">只收<b>比特币主网</b>的 BTC</span></p>
+<p class="warn"><svg class="l" aria-hidden="true"><use href="#i-warn"/></svg><span><span data-t="en"><b>Check the network before you send.</b> Coins sent on the wrong network cannot be recovered. Do not send from other networks such as Tron.</span><span data-t="zh" lang="zh-CN"><b>转账前先核对网络。</b>转错网络的币找不回来，也不要从 Tron 等其他网络转入</span></span></p>
+<div class="to jsonly"><div class="qr" data-qr role="img" aria-label="QR code of this address" data-label="qr"></div><code data-addr></code></div>
+<button type="button" class="buy jsonly" data-copy><span class="idle"><svg class="l" aria-hidden="true"><use href="#i-copy"/></svg><span data-t="en">Copy address</span><span data-t="zh" lang="zh-CN">复制地址</span></span><span class="done" aria-hidden="true"><svg class="l" aria-hidden="true"><use href="#i-check"/></svg><span data-t="en">Copied</span><span data-t="zh" lang="zh-CN">已复制</span></span></button>
+</div>
+<p class="nojs"><span data-t="en">JavaScript is off. The three addresses are written in this file</span><span data-t="zh" lang="zh-CN">没有启用 JavaScript，三个地址写在这个文件里</span> <a href="../assets/support-crypto.js">support-crypto.js</a></p>
+<a class="quiet jsonly" id="claim-ask" href="#claim"><span data-t="en">Sent it? Add your name</span><span data-t="zh" lang="zh-CN">转完账，留个名字</span><svg class="l" aria-hidden="true"><use href="#i-go"/></svg></a>
+</div>
+<p class="sr" id="say" role="status"></p>
+</section>
+</section>
 
-      <!-- ============ payment deck ============ -->
-      <section class="deck" aria-labelledby="deck-title">
-        <h2 id="deck-title" class="sr-only">
-          <span data-t="en">Ways to support</span>
-          <span data-t="zh" lang="zh-CN">赞助方式</span>
-        </h2>
+<!-- Three short scenes. support/js/why.js -->
+<section class="why" aria-labelledby="why-t">
+<h2 id="why-t"><span data-t="en">What support turns into</span><span data-t="zh" lang="zh-CN">支持会变成什么</span></h2>
+<ul>
+<li><canvas id="why1" aria-hidden="true"></canvas><h3><span data-t="en">More VRAM</span><span data-t="zh" lang="zh-CN">更多显存</span></h3><p><span data-t="en">Bigger models tested on real hardware, in more sizes</span><span data-t="zh" lang="zh-CN">能在真机上测更大的模型，做出更多体积档位</span></p></li>
+<li><canvas id="why2" aria-hidden="true"></canvas><h3><span data-t="en">More models</span><span data-t="zh" lang="zh-CN">更多模型</span></h3><p><span data-t="en">New quantized releases, benchmarks and tools</span><span data-t="zh" lang="zh-CN">新的量化版本、评测和工具</span></p></li>
+<li><canvas id="why3" aria-hidden="true"></canvas><h3><span data-t="en">Still free</span><span data-t="zh" lang="zh-CN">保持免费</span></h3><p><span data-t="en">Models and tools stay public under their own licences, whether or not you sponsor</span><span data-t="zh" lang="zh-CN">模型和工具继续按各自的许可证公开，赞助不是门槛</span></p></li>
+</ul>
+</section>
 
-        <div class="deck-grid" id="deck-grid">
+<!-- The supporters: a board with one chip each, then the same list as text. support/js/board.js
+     reads /support/api/supporters and paints every field with textContent. -->
+<section class="board jsonly" id="supporters" aria-labelledby="sup-t">
+<div class="side">
+<h2 id="sup-t"><span data-t="en">Supporters</span><span data-t="zh" lang="zh-CN">赞助名单</span></h2>
+<p><span data-t="en">Each chip is someone who chipped in, newest first. Point at one or tap it to read the message.</span><span data-t="zh" lang="zh-CN">每颗显存是一位赞助过的朋友，新的在前。指上去或点一下，看看留言</span></p>
+<div class="read" id="read"><p class="name"></p><p class="num amount"></p><p class="words"></p><p class="meta"></p><button type="button" class="again" id="retry" hidden><span data-t="en">Try again</span><span data-t="zh" lang="zh-CN">再试一次</span></button></div>
+</div>
+<div class="field" id="field"><svg id="wires" aria-hidden="true"><path/><path/><path/></svg><div class="chips" id="chips" role="group" aria-label="The supporters as chips on a board. Use the arrow keys to go through them. The list below has the same content" data-label="chips"></div><button type="button" class="more" data-more hidden><span data-t="en">Show more</span><span data-t="zh" lang="zh-CN">显示更多</span></button></div>
+</section>
 
-          <!-- Ko-fi: embedded panel, so the visitor pays without leaving the page -->
-          <article class="card card--kofi glass" id="card-kofi" aria-labelledby="kofi-title">
-            <header class="card-head">
-              <img class="sticker" src="../assets/support/sticker-kofi.webp" alt="" width="137" height="228" decoding="async">
-              <h3 id="kofi-title" class="card-title">Ko-fi</h3>
-              <span class="badge">
-                <svg class="icon filled" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
-                <span data-t="en">Recommended</span>
-                <span data-t="zh" lang="zh-CN">推荐</span>
-              </span>
-              <a class="quiet-link card-head-link" href="https://ko-fi.com/sc117">
-                <span data-t="en">Open on Ko-fi</span>
-                <span data-t="zh" lang="zh-CN">在 Ko-fi 上打开</span>
-                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-out"/></svg>
-              </a>
-            </header>
+<section class="names">
+<div class="lines">
+<h2 id="list-t"><span data-t="en">Line by line</span><span data-t="zh" lang="zh-CN">文字版名单</span></h2>
+<p class="sub"><span data-t="en">The same list as the board above. Names and messages appear as they were given.</span><span data-t="zh" lang="zh-CN">和上面的电路板是同一份名单，名字和留言按对方填写的显示</span></p>
+<p class="nojs"><span data-t="en">The list needs JavaScript</span><span data-t="zh" lang="zh-CN">名单需要启用 JavaScript 才能显示</span></p>
+<ol id="list" aria-labelledby="list-t"></ol>
+<div class="end"><button type="button" class="more" data-more hidden><span data-t="en">Show more</span><span data-t="zh" lang="zh-CN">显示更多</span></button><p id="count" role="status"></p></div>
+</div>
 
-            <div class="embed" id="kofi-embed" data-state="loading">
-              <div class="skeleton" aria-hidden="true">
-                <span class="sk-banner"></span>
-                <span class="sk-avatar"></span>
-                <span class="sk-title"></span>
-                <span class="sk-tabs"></span>
-                <span class="sk-field"></span>
-                <span class="sk-field"></span>
-                <span class="sk-field sk-field--tall"></span>
-                <span class="sk-btn"></span>
-                <span class="sk-foot"></span>
-              </div>
-              <iframe class="embed-frame" id="kofi-frame" title="Ko-fi donation panel"
-                      src="https://ko-fi.com/sc117/?hidefeed=true&amp;widget=true&amp;embed=true&amp;preview=true"
-                      width="420" height="560" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-              <p class="embed-fallback" id="kofi-fallback" role="status" hidden>
-                <span data-t="en">The payment panel didn’t load. You can still pay directly on Ko-fi.</span>
-                <span data-t="zh" lang="zh-CN">支付面板没有加载出来，可以直接在 Ko-fi 上完成支付</span>
-                <a href="https://ko-fi.com/sc117">ko-fi.com/sc117</a>
-              </p>
-            </div>
+<!-- Claiming a crypto transfer. Only the name typed here is ever shown, never the wallet. support/js/claim.js -->
+<div class="claim jsonly" id="claim">
+<h2><span data-t="en">Sent crypto?</span><span data-t="zh" lang="zh-CN">用加密货币赞助过？</span></h2>
+<p class="sub"><span data-t="en">A transfer carries no name. Send first, then enter the transaction hash here. Once it checks out on chain, your name and message go public automatically.</span><span data-t="zh" lang="zh-CN">转账不会带上名字。先转账，再来这里填交易哈希，链上核对通过后，名字和留言会自动公开</span></p>
+<button type="button" class="open" id="claim-open" aria-expanded="false" aria-controls="claim-form"><span data-t="en">Add your name</span><span data-t="zh" lang="zh-CN">留个名字</span></button>
+<form id="claim-form" hidden novalidate>
+<label><span data-t="en">Network</span><span data-t="zh" lang="zh-CN">网络</span><select id="claim-network" name="network"><option value="ethereum">Ethereum</option><option value="base">Base</option><option value="arbitrum">Arbitrum</option><option value="bnb">BNB Chain</option><option value="solana">Solana</option><option value="bitcoin">Bitcoin</option></select></label>
+<label><span data-t="en">Transaction hash</span><span data-t="zh" lang="zh-CN">交易哈希</span><input id="claim-hash" name="txHash" type="text" maxlength="90" autocomplete="off" spellcheck="false" autocapitalize="off"></label>
+<label><span data-t="en">Name to show</span><span data-t="zh" lang="zh-CN">要显示的名字</span><input id="claim-name" name="name" type="text" maxlength="40" autocomplete="off"></label>
+<label><span data-t="en">Message, optional</span><span data-t="zh" lang="zh-CN">留言，可不填</span><textarea id="claim-message" name="message" rows="3" maxlength="200"></textarea></label>
+<button type="submit" class="buy" id="claim-send"><span data-t="en">Check and send</span><span data-t="zh" lang="zh-CN">核对并提交</span></button>
+<p id="claim-result" role="status"></p>
+</form>
+</div>
+</section>
+</main>
 
-            <ul class="trust">
-              <li>
-                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
-                <span data-t="en">PayPal or card</span>
-                <span data-t="zh" lang="zh-CN">PayPal 或银行卡</span>
-              </li>
-              <li>
-                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
-                <span data-t="en">No account needed</span>
-                <span data-t="zh" lang="zh-CN">无需注册账号</span>
-              </li>
-              <li>
-                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
-                <span data-t="en">One-time or monthly</span>
-                <span data-t="zh" lang="zh-CN">面板为英文界面</span>
-              </li>
-            </ul>
-          </article>
-
-          <!-- Afdian: one plain link straight into checkout with the amount pre-filled.
-               /order/create?user_id=…&custom_price=… was verified to open the checkout for
-               SC117's custom-amount plan; the page is a SPA that cannot be deep-linked further. -->
-          <article class="card card--afdian glass" id="card-afdian" aria-labelledby="afdian-title">
-            <header class="card-head">
-              <img class="sticker" src="../assets/support/sticker-afdian.webp" alt="" width="155" height="228" decoding="async">
-              <h3 id="afdian-title" class="card-title">
-                <span data-t="en">Afdian</span>
-                <span data-t="zh" lang="zh-CN">爱发电</span>
-              </h3>
-              <span class="badge">
-                <svg class="icon filled" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
-                <span data-t="en">Recommended</span>
-                <span data-t="zh" lang="zh-CN">推荐</span>
-              </span>
-            </header>
-
-            <p class="card-lede">
-              <span data-t="en">The easiest way to support from mainland China. Your amount is pre-filled on the next step.</span>
-              <span data-t="zh" lang="zh-CN">国内最顺手的赞助方式，金额自动填好</span>
-            </p>
-
-            <fieldset class="amounts" id="amounts">
-              <legend class="sr-only">
-                <span data-t="en">Choose an amount</span>
-                <span data-t="zh" lang="zh-CN">选择金额</span>
-              </legend>
-              <span class="amount-pill" aria-hidden="true"></span>
-              <label class="chip is-on"><input type="radio" name="amount" value="5" checked><span class="chip-text">¥5</span></label>
-              <label class="chip"><input type="radio" name="amount" value="20"><span class="chip-text">¥20</span></label>
-              <label class="chip"><input type="radio" name="amount" value="50"><span class="chip-text">¥50</span></label>
-              <label class="chip"><input type="radio" name="amount" value="custom" id="amount-custom"><span class="chip-text"><span data-t="en">Custom</span><span data-t="zh" lang="zh-CN">自定义</span></span></label>
-            </fieldset>
-
-            <div class="custom" id="custom">
-              <label class="custom-label" for="custom-amount">
-                <span data-t="en">Custom amount</span>
-                <span data-t="zh" lang="zh-CN">自定义金额</span>
-              </label>
-              <div class="custom-field">
-                <span aria-hidden="true">¥</span>
-                <input id="custom-amount" type="number" inputmode="decimal" min="1" max="30000" step="1" value="88" autocomplete="off" aria-describedby="custom-note">
-              </div>
-              <p class="custom-note" id="custom-note" role="status"></p>
-            </div>
-
-            <a class="btn btn-primary" id="afdian-go"
-               href="https://ifdian.net/order/create?user_id=20d18af0f2c511f1be5a525400c8052f&amp;custom_price=5.00">
-              <span class="btn-label">
-                <span data-t="en">Pay <span class="amt" data-amt>¥5</span> on Afdian</span>
-                <span data-t="zh" lang="zh-CN">去爱发电支付 <span class="amt" data-amt>¥5</span></span>
-              </span>
-              <svg class="btn-arrow icon" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
-            </a>
-
-            <ul class="trust">
-              <li>
-                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
-                <span data-t="en">WeChat Pay or Alipay</span>
-                <span data-t="zh" lang="zh-CN">微信支付或支付宝</span>
-              </li>
-              <li>
-                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
-                <span data-t="en">Afdian account needed</span>
-                <span data-t="zh" lang="zh-CN">需要登录爱发电账号</span>
-              </li>
-              <li>
-                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
-                <span data-t="en">Change the amount any time</span>
-                <span data-t="zh" lang="zh-CN">金额到页面后还能改</span>
-              </li>
-            </ul>
-
-            <div class="why">
-              <p class="why-title">
-                <span data-t="en">Your support becomes</span>
-                <span data-t="zh" lang="zh-CN">你的支持会变成</span>
-              </p>
-              <ul>
-                <li>
-                  <svg class="icon filled" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
-                  <span><b><span data-t="en">More VRAM</span><span data-t="zh" lang="zh-CN">更多显存</span></b><span data-t="en">Bigger models and more size tiers can be tested on real hardware.</span><span data-t="zh" lang="zh-CN">能在真机上测更大的模型、更多体积档位</span></span>
-                </li>
-                <li>
-                  <svg class="icon filled" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
-                  <span><b><span data-t="en">More models</span><span data-t="zh" lang="zh-CN">更多模型</span></b><span data-t="en">New quantized releases, benchmark runs and tools.</span><span data-t="zh" lang="zh-CN">新的量化版本、评测和工具</span></span>
-                </li>
-                <li>
-                  <svg class="icon filled" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg>
-                  <span><b><span data-t="en">Stays free</span><span data-t="zh" lang="zh-CN">保持免费</span></b><span data-t="en">Models and tools stay public under their licences. Sponsoring is never a requirement.</span><span data-t="zh" lang="zh-CN">模型和工具继续按各自许可证公开，赞助不是门槛</span></span>
-                </li>
-              </ul>
-            </div>
-
-            <a class="quiet-link" href="https://ifdian.net/a/SC117">
-              <span data-t="en">See my Afdian page first</span>
-              <span data-t="zh" lang="zh-CN">先看看我的爱发电主页</span>
-              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-out"/></svg>
-            </a>
-          </article>
-
-          <!-- Crypto: one address per chain, behind three tabs. The addresses are never written in
-               this file: support.js renders the text, the copy button and the QR code from the one
-               constant in ../assets/support-crypto.js, so the three can never drift apart. The
-               card never takes the first slot — the region still decides that between Ko-fi and
-               爱发电. -->
-          <article class="card card--crypto glass" id="card-crypto" aria-labelledby="crypto-title">
-            <header class="card-head">
-              <img class="sticker" src="../assets/support/sticker-crypto.webp" alt="" width="138" height="228" decoding="async">
-              <h3 id="crypto-title" class="card-title">
-                <span data-t="en">Crypto</span>
-                <span data-t="zh" lang="zh-CN">加密货币</span>
-              </h3>
-              <button class="quiet-link card-head-link" type="button" id="claim-toggle" aria-expanded="false" aria-controls="claim-form">
-                <span data-t="en">Add your name</span>
-                <span data-t="zh" lang="zh-CN">留个名字</span>
-              </button>
-            </header>
-
-            <p class="card-lede">
-              <span data-t="en">Send straight to my wallet — no account needed.</span>
-              <span data-t="zh" lang="zh-CN">直接转到我的钱包，不需要账号</span>
-            </p>
-
-            <div class="tabs" role="tablist" aria-labelledby="crypto-title">
-              <span class="tabs-pill" aria-hidden="true"></span>
-              <button class="tab" type="button" role="tab" id="tab-evm" aria-controls="panel-evm" aria-selected="true" data-chain="evm">EVM</button>
-              <button class="tab" type="button" role="tab" id="tab-solana" aria-controls="panel-solana" aria-selected="false" data-chain="solana" tabindex="-1">Solana</button>
-              <button class="tab" type="button" role="tab" id="tab-bitcoin" aria-controls="panel-bitcoin" aria-selected="false" data-chain="bitcoin" tabindex="-1">Bitcoin</button>
-            </div>
-
-            <div class="crypto-panels">
-              <section class="crypto-panel is-on" role="tabpanel" id="panel-evm" aria-labelledby="tab-evm" data-chain="evm">
-                <div class="crypto-body">
-                  <p class="crypto-net">
-                    <span data-t="en">Only USDC, USDT and ETH on <b>Ethereum, Base, Arbitrum and BNB Chain</b>.</span>
-                    <span data-t="zh" lang="zh-CN">只收 <b>Ethereum、Base、Arbitrum、BNB Chain</b> 上的 USDC、USDT、ETH</span>
-                  </p>
-                  <p class="crypto-warn">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-warn"/></svg>
-                    <span data-t="en">Check the network before you send: coins sent on the wrong network cannot be recovered. Do not send from other networks such as Tron.</span>
-                    <span data-t="zh" lang="zh-CN">请确认网络正确，打错网络的币无法找回；不要从 Tron 等其他网络发送</span>
-                  </p>
-                  <code class="addr" data-addr></code>
-                  <button class="copy" type="button" data-copy>
-                    <span class="copy-label" data-state="idle">
-                      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>
-                      <span data-t="en">Copy address</span>
-                      <span data-t="zh" lang="zh-CN">复制地址</span>
-                    </span>
-                    <span class="copy-label" data-state="done" aria-hidden="true">
-                      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
-                      <span data-t="en">Copied</span>
-                      <span data-t="zh" lang="zh-CN">已复制</span>
-                    </span>
-                  </button>
-                </div>
-                <div class="crypto-qr" data-qr role="img"></div>
-              </section>
-
-              <section class="crypto-panel" role="tabpanel" id="panel-solana" aria-labelledby="tab-solana" data-chain="solana">
-                <div class="crypto-body">
-                  <p class="crypto-net">
-                    <span data-t="en">Only USDC and SOL on <b>Solana</b>.</span>
-                    <span data-t="zh" lang="zh-CN">只收 <b>Solana</b> 上的 USDC、SOL</span>
-                  </p>
-                  <p class="crypto-warn">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-warn"/></svg>
-                    <span data-t="en">Check the network before you send: coins sent on the wrong network cannot be recovered. Do not send from other networks such as Tron.</span>
-                    <span data-t="zh" lang="zh-CN">请确认网络正确，打错网络的币无法找回；不要从 Tron 等其他网络发送</span>
-                  </p>
-                  <code class="addr" data-addr></code>
-                  <button class="copy" type="button" data-copy>
-                    <span class="copy-label" data-state="idle">
-                      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>
-                      <span data-t="en">Copy address</span>
-                      <span data-t="zh" lang="zh-CN">复制地址</span>
-                    </span>
-                    <span class="copy-label" data-state="done" aria-hidden="true">
-                      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
-                      <span data-t="en">Copied</span>
-                      <span data-t="zh" lang="zh-CN">已复制</span>
-                    </span>
-                  </button>
-                </div>
-                <div class="crypto-qr" data-qr role="img"></div>
-              </section>
-
-              <section class="crypto-panel" role="tabpanel" id="panel-bitcoin" aria-labelledby="tab-bitcoin" data-chain="bitcoin">
-                <div class="crypto-body">
-                  <p class="crypto-net">
-                    <span data-t="en">Only BTC on the <b>Bitcoin mainnet</b>.</span>
-                    <span data-t="zh" lang="zh-CN">只收<b>比特币主网</b>的 BTC</span>
-                  </p>
-                  <p class="crypto-warn">
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-warn"/></svg>
-                    <span data-t="en">Check the network before you send: coins sent on the wrong network cannot be recovered. Do not send from other networks such as Tron.</span>
-                    <span data-t="zh" lang="zh-CN">请确认网络正确，打错网络的币无法找回；不要从 Tron 等其他网络发送</span>
-                  </p>
-                  <code class="addr" data-addr></code>
-                  <button class="copy" type="button" data-copy>
-                    <span class="copy-label" data-state="idle">
-                      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>
-                      <span data-t="en">Copy address</span>
-                      <span data-t="zh" lang="zh-CN">复制地址</span>
-                    </span>
-                    <span class="copy-label" data-state="done" aria-hidden="true">
-                      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>
-                      <span data-t="en">Copied</span>
-                      <span data-t="zh" lang="zh-CN">已复制</span>
-                    </span>
-                  </button>
-                </div>
-                <div class="crypto-qr" data-qr role="img"></div>
-              </section>
-            </div>
-
-            <!-- the claim form: opened from the card head, never on the payment path. The page
-                 never shows the sender's wallet address, only the name typed here. -->
-            <form class="claim-form" id="claim-form" hidden novalidate>
-              <p class="claim-hint">
-                <span data-t="en">Send first, then fill this in. Your name and message are published automatically after the transaction is checked on chain.</span>
-                <span data-t="zh" lang="zh-CN">先转账再填这里，提交后会到链上核对这笔交易，核对通过后名字和留言自动公开</span>
-              </p>
-              <label class="claim-field">
-                <span class="claim-label">
-                  <span data-t="en">Network</span>
-                  <span data-t="zh" lang="zh-CN">网络</span>
-                </span>
-                <select id="claim-network" name="network">
-                  <option value="ethereum">Ethereum</option>
-                  <option value="base">Base</option>
-                  <option value="arbitrum">Arbitrum</option>
-                  <option value="bnb">BNB Chain</option>
-                  <option value="solana">Solana</option>
-                  <option value="bitcoin">Bitcoin</option>
-                </select>
-              </label>
-              <label class="claim-field">
-                <span class="claim-label">
-                  <span data-t="en">Transaction hash</span>
-                  <span data-t="zh" lang="zh-CN">交易哈希</span>
-                </span>
-                <input id="claim-hash" name="txHash" type="text" inputmode="text" maxlength="90" autocomplete="off" spellcheck="false" autocapitalize="off">
-              </label>
-              <label class="claim-field">
-                <span class="claim-label">
-                  <span data-t="en">Name to show</span>
-                  <span data-t="zh" lang="zh-CN">要显示的名字</span>
-                </span>
-                <input id="claim-name" name="name" type="text" maxlength="40" autocomplete="off">
-              </label>
-              <label class="claim-field">
-                <span class="claim-label">
-                  <span data-t="en">Message, optional</span>
-                  <span data-t="zh" lang="zh-CN">留言，可不填</span>
-                </span>
-                <textarea id="claim-message" name="message" rows="2" maxlength="200"></textarea>
-              </label>
-              <button class="btn btn-primary claim-submit" type="submit" id="claim-submit">
-                <span class="btn-label">
-                  <span data-t="en">Check and send</span>
-                  <span data-t="zh" lang="zh-CN">核对并提交</span>
-                </span>
-              </button>
-              <p class="claim-result" id="claim-result" role="status"></p>
-            </form>
-          </article>
-        </div>
-
-        <!-- shown instead of the title block's line when the screen is too short to keep both -->
-        <p class="reassure reassure--below glass">
-          <svg class="reassure-icon icon filled" aria-hidden="true" focusable="false"><use href="#i-gem"/></svg>
-          <span data-t="en">Everything I release will remain freely available. Support is optional, never required.</span>
-          <span data-t="zh" lang="zh-CN"><span class="nb">我发布的一切都会保持免费，</span><span class="nb">赞助全凭自愿</span></span>
-        </p>
-
-        <p class="sr-only" role="status" aria-live="polite" id="live"></p>
-
-        <!-- ============ supporters ============
-             Approved entries only, newest first; support.js reads them from
-             /support/api/supporters and paints every field with textContent. -->
-        <section class="supporters glass" id="supporters" aria-labelledby="supporters-title">
-          <header class="supporters-head">
-            <h2 id="supporters-title" class="supporters-title">
-              <span data-t="en">Supporters</span>
-              <span data-t="zh" lang="zh-CN">赞助名单</span>
-            </h2>
-            <p class="supporters-note">
-              <span data-t="en">Everyone who chipped in, newest first. Names and messages appear as they were given.</span>
-              <span data-t="zh" lang="zh-CN">每一位赞助的朋友，新的在前，名字和留言按对方填写的显示</span>
-            </p>
-          </header>
-          <p class="supporters-empty" id="supporters-empty" hidden>
-            <span data-t="en">No one here yet. Be the first — and thank you either way.</span>
-            <span data-t="zh" lang="zh-CN">名单还是空的，等你来当第一位，谢谢你</span>
-          </p>
-          <ol class="supporters-list" id="supporters-list"></ol>
-          <button class="supporters-more" type="button" id="supporters-more" hidden>
-            <span data-t="en">Show more</span>
-            <span data-t="zh" lang="zh-CN">显示更多</span>
-          </button>
-          <p class="supporters-status" id="supporters-status" role="status"></p>
-        </section>
-
-        <noscript>
-          <p class="noscript-note glass">JavaScript is off, so this page shows English with Ko-fi first. · 未启用 JavaScript，默认显示英文并把 Ko-fi 放在前面</p>
-        </noscript>
-      </section>
-    </div>
-  </main>
-
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <a class="footer-brand" href="../">
-        <img class="footer-mark" src="../assets/brand/117-white.svg" alt="" width="24" height="20">
-        <span>SC117</span>
-      </a>
-      <nav class="footer-links" aria-label="SC117">
-        <a href="https://github.com/Scorp1o117">GitHub</a>
-        <a href="https://huggingface.co/SC117">Hugging Face</a>
-        <a href="https://x.com/Scorp1o_117">X @Scorp1o_117</a>
-      </nav>
-      <p class="footer-note">
-        <span data-t="en">models Apache-2.0 · site MIT</span>
-        <span data-t="zh" lang="zh-CN">模型 Apache-2.0 · 站点 MIT</span>
-      </p>
-    </div>
-  </footer>
-
-  <!-- the addresses and the QR encoder are first-party files: no third-party request is made for
-       either, and support.js renders the crypto card from them -->
-  <script src="../assets/support-crypto.js" defer></script>
-  <script src="../assets/support-qr.js" defer></script>
-  <script src="../assets/support.js" defer></script>
+<footer><div>
+<a class="logo" data-t="en" href="../en/"><svg aria-hidden="true"><use href="#i-117"/></svg>SC117</a><a class="logo" data-t="zh" href="../zh/"><svg aria-hidden="true"><use href="#i-117"/></svg>SC117</a>
+<div class="ends"><ul class="soc" data-t="en" aria-label="Social accounts"><li><a href="https://x.com/Scorp1o_117"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>X</a></li><li><a href="https://huggingface.co/SC117"><svg class="i" aria-hidden="true"><use href="#i-huggingface"/></svg>Hugging Face</a></li><li><a href="https://github.com/Scorp1o117"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li><li><a href="https://space.bilibili.com/14075017"><svg class="i" aria-hidden="true"><use href="#i-bilibili"/></svg>Bilibili</a></li><li><button type="button" data-id="Scorpio_117" aria-label="Copy Douyin ID Scorpio_117"><svg class="i" aria-hidden="true"><use href="#i-tiktok"/></svg><span>Douyin</span><span class="nojs">Scorpio_117</span></button></li><li><button type="button" data-id="8087563504" aria-label="Copy RedNote (Xiaohongshu) ID 8087563504"><svg class="i wide" aria-hidden="true"><use href="#i-xiaohongshu"/></svg><span>RedNote</span><span class="nojs">8087563504</span></button></li></ul><ul class="soc" data-t="zh" lang="zh-CN" aria-label="社交账号"><li><a href="https://space.bilibili.com/14075017"><svg class="i" aria-hidden="true"><use href="#i-bilibili"/></svg>哔哩哔哩</a></li><li><a href="https://x.com/Scorp1o_117"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg>X</a></li><li><a href="https://huggingface.co/SC117"><svg class="i" aria-hidden="true"><use href="#i-huggingface"/></svg>Hugging Face</a></li><li><a href="https://github.com/Scorp1o117"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></li><li><button type="button" data-id="Scorpio_117" aria-label="复制抖音号 Scorpio_117"><svg class="i" aria-hidden="true"><use href="#i-tiktok"/></svg><span>抖音</span><span class="nojs">Scorpio_117</span></button></li><li><button type="button" data-id="8087563504" aria-label="复制小红书号 8087563504"><svg class="i wide" aria-hidden="true"><use href="#i-xiaohongshu"/></svg><span></span><span class="nojs">8087563504</span></button></li></ul><a href="mailto:contact@sc117.org">contact@sc117.org</a></div>
+</div></footer>
+<script type="application/json" id="home-data">{"t":{"en":{"title":"Support SC117: more VRAM, more models","range":"Enter an amount from ¥1 to ¥30,000","cap_afdian":"The chips are only an illustration. Choosing an amount charges nothing.","cap_kofi":"The chips are only an illustration. You pay inside the Ko-fi panel.","cap_crypto":"The chips are only an illustration. This page never starts a transfer.","copied":"Address copied","copied_id":"Copied {id}","qr_failed":"The QR code did not load. Please copy the address.","anonymous":"Anonymous","loading":"Loading the list","empty":"No one here yet. The first spot is open.","failed":"The list could not be loaded right now.","count":"Showing {n} of {total}","free":"$0","claimOk":"Checked on chain, and your name is public now. The list is cached for 30 seconds, so refresh in a moment to see it.","claimFailed":"This could not be checked right now. Nothing was saved. Please try again later.","claimErrors":{"bad_request":"Something in the form could not be read. Please try again.","bad_name":"Please fill in the name you want shown.","bad_network":"Pick the network you sent on.","bad_tx_hash":"That does not look like a transaction hash for this network.","tx_not_found":"The network does not know this transaction. Check the hash and the network.","tx_pending":"This transaction is not confirmed yet. Try again in a minute.","tx_failed":"This transaction failed on chain, so nothing was sent.","not_ours":"This transaction did not pay the address on this page.","unsupported_token":"That coin is not accepted here on this network.","already_claimed":"This transaction has already been claimed.","rate_limited":"Too many attempts from here. Please try again later.","too_large":"That is longer than this page accepts."},"aria":{"card":"A graphics card. The higher the amount, the more memory chips land on it. Illustration only","frame":"Ko-fi donation panel","amount_input":"Custom amount in yuan","chains":"Choose a network","qr":"QR code of this address","chips":"The supporters as chips on a board. Use the arrow keys to go through them. The list below has the same content"}},"zh":{"title":"支持 SC117：更多显存，更多模型","range":"请输入 1 到 30000 之间的金额","cap_afdian":"颗粒只是示意，选金额不会扣款","cap_kofi":"颗粒只是示意，付款在 Ko-fi 面板里完成","cap_crypto":"颗粒只是示意，这个页面不会发起转账","copied":"地址已复制","copied_id":"已复制 {id}","qr_failed":"二维码没有加载出来，请复制地址","anonymous":"匿名","loading":"正在读取名单","empty":"名单还是空的，第一个位置留给你","failed":"名单暂时读取不出来","count":"已显示 {n} 位，共 {total} 位","free":"¥0","claimOk":"链上核对通过，名字已经公开。名单有 30 秒缓存，稍后刷新就能看到","claimFailed":"现在没法核对，没有保存任何东西，请稍后再试","claimErrors":{"bad_request":"表单里的内容读不出来，请再试一次","bad_name":"请填写要显示的名字","bad_network":"请选择你转账用的网络","bad_tx_hash":"这个交易哈希和所选网络对不上","tx_not_found":"链上找不到这笔交易，请核对哈希和网络","tx_pending":"这笔交易还没确认，过一会儿再试","tx_failed":"这笔交易在链上失败了，没有转账成功","not_ours":"这笔交易没有付到这个页面的地址","unsupported_token":"这个网络上的这种币这里不收","already_claimed":"这笔交易已经认领过了","rate_limited":"尝试太多次了，请稍后再试","too_large":"填的内容太长了"},"aria":{"card":"一块显卡，金额越大，落上去的显存颗粒越多，只是示意","frame":"Ko-fi 支付面板","amount_input":"自定义金额，单位元","chains":"选择网络","qr":"这个地址的二维码","chips":"电路板形式的赞助名单，用方向键逐个查看，内容和下面的列表相同"}}}}</script>
 </body>
 </html>

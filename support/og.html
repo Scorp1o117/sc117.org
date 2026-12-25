@@ -1,0 +1,28 @@
+<!doctype html>
+<html class="js">
+<!-- The share pictures of /support/, 1200×630. scripts/render-support-og.mjs fills in the words and takes the shots. -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="/public/assets/home/home.css">
+<link rel="stylesheet" href="/public/assets/support/support.css">
+<style>
+body{width:1200px;height:630px;overflow:hidden;background:var(--pale);position:relative}
+.m1{position:absolute;left:64px;top:44px;width:70px;height:55px}
+b{position:absolute;right:64px;top:50px;font-size:27px;line-height:44px;font-weight:700}
+h1{position:absolute;left:62px;top:124px;font-size:94px;line-height:1.2;white-space:nowrap}
+:lang(en) h1{font-size:84px;top:128px}
+p{position:absolute;left:64px;top:246px;font-size:29px;line-height:1.5;color:var(--text);white-space:nowrap}
+/* the card runs off the lower edge: it is bigger than the picture */
+#card{position:absolute;left:64px;top:324px;width:1072px;height:640px}
+</style>
+<body>
+<svg class="m1" viewBox="20 20 830 660"><path fill="none" stroke="#0a0f1a" stroke-width="90" stroke-linecap="round" d="M221.4 373.1 74.1 600M435.4 323.7 255.9 600"/><path fill="#0a0f1a" d="M195.1 268.8 610.3 172.9A25 25 0 0 1 636.9 210.9L400.1 575.5A45 45 0 0 0 475.5 624.5L824.3 87.5A32 32 0 0 0 790.2 38.9L174.9 181.2A45 45 0 0 0 195.1 268.8Z"/></svg>
+<b>sc117.org/support</b>
+<h1></h1><p></p>
+<canvas id="card"></canvas>
+<script type="application/json" id="home-data">{}</script>
+<script type="module">
+import { put } from '/support/js/card.js';
+put(9);
+await document.fonts.ready;
+requestAnimationFrame(() => requestAnimationFrame(() => (window.drawn = true)));
+</script>

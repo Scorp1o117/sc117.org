@@ -121,6 +121,5 @@ the network; `node scripts/record-chain-fixtures.mjs` records new ones.
 ## Known limits
 
 - The public list is cached for 30 s, so a new verified claim or an approval shows up within half a minute.
-- The page text changed, so the font subset was regenerated with `scripts/subset-font.py` from
-  the Plinth app's copy of Resource Han Rounded CN 0.990; the fallback metrics it prints moved
-  by under 1 % and the hand-tuned values in `support.css` were left as they are.
+- Messages from Ko-fi and Afdian are cut at 1000 characters, those of the claim form at 200. A cut
+  text ends in "…".
