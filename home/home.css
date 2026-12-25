@@ -121,8 +121,10 @@ input:focus-visible~.knob{outline:3px solid var(--blue);outline-offset:3px;borde
 /* ---------- downloads ---------- */
 .count{padding:clamp(90px,11vw,180px) var(--pad) clamp(80px,9vw,150px)}
 .big{font-size:min(calc(90vw/var(--em)),420px);line-height:1;letter-spacing:0;margin-left:-.05em;display:flex}
-.big i{font-style:normal;display:block;height:1em;position:relative;overflow:hidden;width:.505em;-webkit-mask:linear-gradient(transparent,#000 12%,#000 90%,transparent);mask:linear-gradient(transparent,#000 12%,#000 90%,transparent)}
-.big i.c{width:.21em;overflow:visible;-webkit-mask:none;mask:none}
+/* a digit reaches from .19em to .95em and the next one starts at 1.19em: the window ends between
+   the two, so only passing digits fade and the one at rest is solid. The margin keeps the row 1em high. */
+.big i{font-style:normal;display:block;height:1.17em;margin-bottom:-.17em;position:relative;overflow:hidden;width:.505em;-webkit-mask:linear-gradient(transparent,#000 .15em,#000 .97em,transparent);mask:linear-gradient(transparent,#000 .15em,#000 .97em,transparent)}
+.big i.c{height:1em;margin:0;width:.21em;overflow:visible;-webkit-mask:none;mask:none}
 .big span{position:absolute;left:-.015em;top:0;will-change:transform}
 .big b{display:block;font-weight:300;height:1em;line-height:1em}
 .under{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 60px;flex-wrap:wrap;margin-top:clamp(22px,3vw,44px)}
