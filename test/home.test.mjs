@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import test from "node:test";
+import { runInNewContext } from "node:vm";
 
 import { renderPage } from "../scripts/render-home.mjs";
 import { withNotFoundPage } from "../src/not-found.mjs";
@@ -73,6 +74,23 @@ test("the model names of the stats are in the font too, and the numbers add up",
   assert.ok(stats.share.reduce((sum, s) => sum + s.downloads, 0) <= stats.downloads);
   assert.match(JSON.stringify(stats), /^[\x20-\x7e]+$/);
   for (const { files } of stats.chart) assert.deepEqual(files, [...files].sort((a, b) => a[0] - b[0]));
+});
+
+// ---------- the language router at / ----------
+
+test("/ sends Chinese browsers to /zh/ and everyone else to /en/", () => {
+  const [, script] = other["index.html"].match(/<script>([\s\S]*?)<\/script>/);
+  const go = (navigator, hash = "") => {
+    let target;
+    runInNewContext(script, { navigator, location: { hash, replace: (url) => (target = url) } });
+    return target;
+  };
+  for (const language of ["zh", "zh-CN", "zh-TW", "ZH-hant"]) assert.equal(go({ language }), "zh/", language);
+  for (const language of ["en-US", "en", "ja", "fr-FR", "xx", "", undefined, null]) assert.equal(go({ language }), "en/", String(language));
+  assert.equal(go({}), "en/");
+  assert.equal(go({ language: "zh-CN" }, "#rule"), "zh/#rule");
+  assert.equal(go({ language: "ja" }, "#rule"), "en/#rule");
+  assert.match(other["index.html"], /<noscript><meta http-equiv="refresh" content="0;url=en\/"><\/noscript>/);
 });
 
 // ---------- the 404 page ----------

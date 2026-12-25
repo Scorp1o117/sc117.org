@@ -19,7 +19,7 @@ page and `/support/hf-banner`.
 
 ```
 public/                 what is deployed
-  index.html            language router
+  index.html            language router: zh* goes to /zh/, everything else and no JavaScript to /en/
   zh/, en/index.html    home pages, GENERATED from home/
   404.html              answered by src/not-found.mjs
   _headers              caching of assets/home/

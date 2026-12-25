@@ -60,7 +60,7 @@
 
 - 每页有 title、description、自指的 canonical、三条 `hreflang`（`zh-CN`、`en`、`x-default`）、OG 和 Twitter 图、JSON-LD。
 - 分享图 1200×630：`assets/home/og-zh.jpg`、`assets/home/og-en.jpg`，`/` 用 `assets/og.png`。
-- `/`：`en*` 去 `en/`，其余去 `zh/`；没有 JavaScript 时去 `zh/`。
+- `/`：浏览器语言以 `zh` 开头去 `zh/`，其余（包括识别不出的）去 `en/`；没有 JavaScript 时去 `en/`。锚点保留。
 - 不存在的网址返回 `404.html`，状态码 404。
 
 ## 8. 验收
