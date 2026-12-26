@@ -1,34 +1,34 @@
 {
-  "date": "2026-12-25",
-  "models": 53,
-  "downloads": 28215734,
-  "likes": 5757,
-  "plinth": "0.2.2",
+  "date": "2026-12-26",
+  "models": 54,
+  "downloads": 28903747,
+  "likes": 5811,
+  "plinth": "0.2.3",
   "share": [
     {
       "name": "Qwen4-35B-A3B UD-GGUF",
       "icon": "qwen",
-      "downloads": 10854713
+      "downloads": 11218561
     },
     {
       "name": "Qwen3.8-Flash-Next GSQ-RCO",
       "icon": "qwen",
-      "downloads": 10176072
+      "downloads": 10250674
     },
     {
       "name": "Qwen4-35B-A3B Basalt",
       "icon": "qwen",
-      "downloads": 1437795
+      "downloads": 1571145
     },
     {
       "name": "Qwen4-35B-A3B GSQ-RCO",
       "icon": "qwen",
-      "downloads": 1210467
+      "downloads": 1268366
     },
     {
       "name": "Qwen4-35B-A3B Strata",
       "icon": "qwen",
-      "downloads": 1186161
+      "downloads": 1204866
     }
   ],
   "ladder": {

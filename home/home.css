@@ -267,6 +267,7 @@ footer .soc a:hover,footer .soc button:hover{color:var(--mint);background:none;t
   header nav{margin-right:-14px}
   .copy{padding-top:6px}
   .brand{height:clamp(48px,14svh - 44px,78px)}
+  .copy.hi{padding-top:18px}
   .copy.hi h1{margin-top:16px;font-size:26px}
   .copy.hi h1+p{margin-top:8px}
   .soc{gap:7px;margin-top:16px}
@@ -302,10 +303,10 @@ footer .soc a:hover,footer .soc button:hover{color:var(--mint);background:none;t
 }
 
 @media(max-width:760px) and (max-height:740px){
-  .copy.hi{padding-top:0}
-  .copy.hi h1{margin-top:12px;font-size:24px}
+  .copy.hi{padding-top:9px}
+  .copy.hi h1{margin-top:10px;font-size:24px}
   .copy.hi h1+p{margin-top:4px;line-height:1.5}
-  .copy.hi .soc{margin-top:10px}
+  .copy.hi .soc{margin-top:8px}
 }
 
 /* ---------- no JavaScript: one plain page, everything readable ---------- */

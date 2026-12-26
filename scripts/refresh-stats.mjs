@@ -14,7 +14,7 @@ import { renderAll } from "./render-home.mjs";
 
 const OWNER = "SC117";
 const HF = "https://huggingface.co/api/models";
-const PLINTH = "Scorp1o117/Plinth";
+const PLINTH = "sc117-labs/plinth";
 const OUT = fileURLToPath(new URL("../home/stats.json", import.meta.url));
 
 // How many models get their own block in the "where the downloads went" bar.
