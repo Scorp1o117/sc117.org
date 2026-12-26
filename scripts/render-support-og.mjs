@@ -14,7 +14,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require("playwright-core");
 const sharp = require("sharp");
 const root = new URL("../", import.meta.url);
-const TYPES = { html: "text/html", css: "text/css", js: "text/javascript", woff2: "font/woff2" };
+const TYPES = { html: "text/html", css: "text/css", js: "text/javascript", svg: "image/svg+xml", woff2: "font/woff2" };
 
 const browser = await chromium.launch({ channel: process.env.BROWSER || "msedge" });
 // reduced motion: the card is drawn as it ends up

@@ -14,7 +14,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require("playwright-core");
 const sharp = require("sharp");
 const root = new URL("../", import.meta.url);
-const TYPES = { html: "text/html", css: "text/css", js: "text/javascript", png: "image/png", woff2: "font/woff2" };
+const TYPES = { html: "text/html", css: "text/css", js: "text/javascript", svg: "image/svg+xml", png: "image/png", woff2: "font/woff2" };
 
 const copy = async (lang) => JSON.parse(await readFile(new URL(`home/i18n/${lang}.json`, root), "utf8"));
 const [zh, en] = await Promise.all([copy("zh"), copy("en")]);

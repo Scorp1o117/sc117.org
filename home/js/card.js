@@ -1,9 +1,8 @@
 // Support: a graphics card that gains memory, one chip at a time. Eight slots; when they are full
 // the next click starts over with chips twice the size.
-import { $, box, clamp, scene, still, t } from './lib.js';
+import { $, box, clamp, mark, scene, still, t } from './lib.js';
 
 const SLOTS = 8, BIGGEST = 8;
-const MARK = new Path2D('M195.1 268.8 610.3 172.9A25 25 0 0 1 636.9 210.9L400.1 575.5A45 45 0 0 0 475.5 624.5L824.3 87.5A32 32 0 0 0 790.2 38.9L174.9 181.2A45 45 0 0 0 195.1 268.8Z');
 const canvas = $('card'), note = $('addt');
 let W = 0, H = 0, chips = [], gb = 2, glow = 0, glowSpeed = 0;
 
@@ -88,20 +87,7 @@ const s = scene(canvas, {
     // the die, brighter with every chip
     rect('#1b3666', cx - die * 0.62, cy - die * 0.62, die * 1.24, die * 1.24, 10);
     rect(`rgba(105,233,200,${clamp(0.12 + (chips.length / SLOTS) * 0.5 + glow * 0.25, 0, 1)})`, cx - die / 2, cy - die / 2, die, die, 7);
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.scale(die * 0.00072, die * 0.00072);
-    ctx.translate(-440, -360);
-    ctx.strokeStyle = ctx.fillStyle = '#fff';
-    ctx.lineWidth = 90;
-    ctx.beginPath();
-    ctx.moveTo(221, 373);
-    ctx.lineTo(74, 600);
-    ctx.moveTo(435, 324);
-    ctx.lineTo(256, 600);
-    ctx.stroke();
-    ctx.fill(MARK);
-    ctx.restore();
+    mark(ctx, cx, cy, die * 0.6, '#fff');
 
     // power stage
     for (let i = 0; i < 5; i++) {

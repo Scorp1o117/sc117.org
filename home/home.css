@@ -60,8 +60,13 @@ header{position:relative;z-index:3;display:flex;justify-content:space-between;al
 /* the pixel pattern of the second scene is too busy behind the menu */
 .top::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:118px;background:linear-gradient(rgba(6,18,35,.88) 45%,rgba(6,18,35,0));opacity:0;transition:opacity .5s;pointer-events:none}
 .top.two::before{opacity:1}
-.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;letter-spacing:.02em;text-decoration:none}
-.logo svg{width:33px;height:26px;fill:currentColor}
+.logo{display:grid;align-items:center;padding:6px 0}
+.logo img{display:block;grid-area:1/1;height:28px;width:auto}
+/* the first scene carries the open wordmark, so the header has only the icon until it has gone */
+.top .word{opacity:0;transition:opacity .15s}
+.top .icon{transition:opacity .3s .1s}
+.top.two .word{opacity:1;transition:opacity .3s .35s}
+.top.two .icon{opacity:0;transition:opacity .3s .35s}
 header nav{display:flex;gap:6px;font-size:15px;font-weight:500}
 header nav a{display:flex;align-items:center;gap:8px;text-decoration:none;padding:9px 14px;border-radius:999px;line-height:22px;white-space:nowrap;transition:background .3s}
 header nav a:hover{background:rgba(255,255,255,.16)}
@@ -74,6 +79,15 @@ header nav a:hover{background:rgba(255,255,255,.16)}
 .copy h1{font-size:clamp(40px,5.9vw,104px);line-height:1.2}
 .copy p{margin-top:20px;max-width:25em;font-size:clamp(16px,1.2vw,19px);line-height:1.8;text-wrap:balance;font-weight:500;text-shadow:0 0 14px rgba(6,18,35,.7),0 0 4px rgba(6,18,35,.7)}
 .copy.hi p{max-width:27em}
+/* the open wordmark leads, the greeting under it says the name in plain letters */
+.brand{display:block;height:clamp(76px,min(10vw,30svh - 128px),230px);width:auto}
+.copy.hi h1{margin-top:clamp(18px,3svh,34px);font-size:clamp(32px,3.5vw,62px);line-height:1.25}
+.copy.hi h1+p{margin-top:12px}
+/* the blue of the wordmark needs a darker sky than the picture has; on tall screens it stands on the brightest part */
+#s1::before{content:"";position:absolute;inset:-78px 0 auto;height:54svh;background:radial-gradient(62% 62% at 16% 36%,rgba(6,18,35,.5) 50%,rgba(6,18,35,0));pointer-events:none}
+@media(max-aspect-ratio:1/1){
+  #s1::before{height:340px;background:linear-gradient(rgba(6,18,35,.66) 58%,rgba(6,18,35,0))}
+}
 #title{position:relative;font-size:clamp(42px,6.5vw,114px);line-height:1.2;letter-spacing:0;width:max-content;max-width:100%}
 .js #title,.js #title::selection{color:transparent}
 #title canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
@@ -236,6 +250,13 @@ footer .soc a:hover,footer .soc button:hover{color:var(--mint);background:none;t
   .projs span{margin-top:8px;font-size:15px}
   header nav{gap:0}
 }
+/* the projects take two rows here, so a low window leaves less for the wordmark */
+@media(max-width:1100px) and (min-width:761px) and (max-height:900px){
+  .copy.hi{padding-top:14px}
+  .brand{height:clamp(56px,24svh - 118px,90px)}
+  #s1::before{height:42svh}
+  .copy.hi .soc{margin-top:20px}
+}
 @media(max-width:900px){
   header nav a:not(.gh,.lang){display:none}
 }
@@ -245,7 +266,9 @@ footer .soc a:hover,footer .soc button:hover{color:var(--mint);background:none;t
   header{padding:12px var(--pad)}
   header nav{margin-right:-14px}
   .copy{padding-top:6px}
-  .copy h1{font-size:34px}
+  .brand{height:clamp(48px,14svh - 44px,78px)}
+  .copy.hi h1{margin-top:16px;font-size:26px}
+  .copy.hi h1+p{margin-top:8px}
   .soc{gap:7px;margin-top:16px}
   .soc a,.soc button{padding:0 13px 0 11px;font-size:14px;gap:7px}
   .soc .i{width:17px;height:17px}
@@ -276,6 +299,13 @@ footer .soc a:hover,footer .soc button:hover{color:var(--mint);background:none;t
   :lang(en) .soc{margin-top:14px}
   :lang(en) .soc .wide{display:none}
   footer .soc{margin-left:-12px}
+}
+
+@media(max-width:760px) and (max-height:740px){
+  .copy.hi{padding-top:0}
+  .copy.hi h1{margin-top:12px;font-size:24px}
+  .copy.hi h1+p{margin-top:4px;line-height:1.5}
+  .copy.hi .soc{margin-top:10px}
 }
 
 /* ---------- no JavaScript: one plain page, everything readable ---------- */

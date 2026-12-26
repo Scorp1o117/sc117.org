@@ -6,7 +6,7 @@
   "title": "SC117，把大模型装进个人电脑",
   "description": "SC117 做开源大模型的量化，也做让它们跑起来的工具和公开评测。目前公开 {{models}} 个模型，还有桌面应用 Plinth、量化工具 FIT-GGUF 和评测库 BenchLocal-Results。",
   "og_description": "开源大模型的量化，让它们跑起来的工具，还有公开评测",
-  "og_alt": "清晨的雪山，山脚化成像素点，左侧写着：你好，这里是 SC117",
+  "og_alt": "清晨的雪山，山脚化成像素点，左侧是 SC117 字标，下面写着：你好，这里是 SC117",
 
   "nav_label": "主导航",
   "nav_rule": "挑模型",

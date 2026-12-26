@@ -89,3 +89,19 @@ export function scene(canvas, { size, step, draw, enter }) {
 }
 // canvases drawn before the font arrived are painted again with it
 document.fonts.ready.then(() => scenes.forEach((paint) => paint()));
+
+// The 117 icon (assets/brand/sc117/117-*.svg, same outlines), drawn `size` wide around x, y.
+// seven and ones are the two colours of one of its versions.
+const SEVEN = new Path2D('M48 0L174 0L126 150L80 150L115.2 40L35.2 40Z');
+const ONES = new Path2D('M32.64 48L64.34 48L31.7 150L0 150ZM72.74 48L104.44 48L71.8 150L40.1 150Z');
+export function mark(ctx, x, y, size, seven, ones = seven) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(size / 174, size / 174);
+  ctx.translate(-87, -75);
+  ctx.fillStyle = seven;
+  ctx.fill(SEVEN);
+  ctx.fillStyle = ones;
+  ctx.fill(ONES);
+  ctx.restore();
+}

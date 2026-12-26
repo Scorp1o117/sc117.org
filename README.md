@@ -25,7 +25,8 @@ public/                 what is deployed
   _headers              caching of assets/home/ and of the support page's files
   assets/home/          CSS, JS, pictures, icons and fonts of the home pages, GENERATED from home/
   assets/og.png         share picture of /, GENERATED
-  assets/brand/         117 brand pack copy, do not edit
+  assets/brand/sc117/   SC117 brand pack copy (icon, wordmarks, favicon), do not edit
+  assets/brand/117-*    the earlier 117 logo, still used by e-mail signatures and the games page
   support/, games/, assets/support*, assets/email/    not part of the home pages (SUPPORT-PAGE.md)
 support/                sources of the support page (SUPPORT-PAGE.md)
 home/                   sources of the home pages

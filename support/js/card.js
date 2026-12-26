@@ -1,11 +1,9 @@
 // The graphics card. Choosing an amount or a way to pay puts chips on it or takes some off; a chip
 // can be picked up with the mouse, and a tap makes it jump. Same weight and bounce as the card on
 // the home pages (home/js/card.js).
-import { $, at, box, clamp, scene, still } from '../../home/js/lib.js';
+import { $, at, box, clamp, mark, scene, still } from '../../home/js/lib.js';
 import { SLOTS } from './format.js';
 
-const MARK = new Path2D('M195.1 268.8 610.3 172.9A25 25 0 0 1 636.9 210.9L400.1 575.5A45 45 0 0 0 475.5 624.5L824.3 87.5A32 32 0 0 0 790.2 38.9L174.9 181.2A45 45 0 0 0 195.1 268.8Z');
-const LEGS = new Path2D('M221.4 373.1 74.1 600M435.4 323.7 255.9 600');
 const C = { board: '#0f2347', part: '#1b3666', line: '#28467c', ring: '#3c5c98', knob: '#3a5a94', mint: '#69e9c8', gold: '#d9a94a', dull: '#5d5a4e', chip: '#0b1220', pale: '#edf2fc', metal: '#c3cede' };
 // the order slots fill up in, so the card looks balanced at every count
 const ORDER = [1, 5, 2, 6, 8, 11, 9, 10, 0, 4, 3, 7];
@@ -14,19 +12,6 @@ const canvas = $('card');
 let W = 0, H = 0, g = null, glow = 0, glowV = 0, dip = 0, dipV = 0, held = null, over = -1, shown = false, wanted = 0;
 // z: height above the board. x, y: how far it was dragged from its slot. power: the trace to the die
 const chips = Array.from({ length: SLOTS }, () => ({ on: false, here: false, z: 0, v: 0, x: 0, y: 0, vx: 0, vy: 0, power: 0, pads: 0, wait: 0, landed: false }));
-
-function mark(ctx, x, y, size, colour) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(size / 830, size / 830);
-  ctx.translate(-435, -350);
-  ctx.strokeStyle = ctx.fillStyle = colour;
-  ctx.lineWidth = 90;
-  ctx.lineCap = 'round';
-  ctx.stroke(LEGS);
-  ctx.fill(MARK);
-  ctx.restore();
-}
 
 function layout() {
   const slim = W / H > 2.5;
@@ -140,7 +125,7 @@ function board(ctx) {
   for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) ctx.fillRect(cx + sx * p * 0.88 - u * 0.5, cy + sy * p * 0.88 - u * 0.5, u, u);
   const core = die * 0.72;
   rect(`rgba(105,233,200,${clamp(0.14 + lit * 0.62 + glow * 0.2, 0, 1)})`, cx - core / 2, cy - core / 2, core, core, 1.6 * u);
-  mark(ctx, cx, cy, core * 0.62, lit > 0.62 ? '#081428' : '#fff');
+  mark(ctx, cx, cy, core * 0.62, lit > 0.62 ? '#000' : '#fff');
 }
 
 function trace(ctx, { points, length }, part) {

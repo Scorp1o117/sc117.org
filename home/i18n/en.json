@@ -6,7 +6,7 @@
   "title": "SC117: large models on your own computer",
   "description": "SC117 quantizes open-weight language models and makes the tools to run them: {{models}} public models, the Plinth desktop app, FIT-GGUF, and the BenchLocal-Results benchmarks.",
   "og_description": "Quantized open models, tools to run them, and public benchmarks",
-  "og_alt": "A snowy mountain at dawn whose foot dissolves into pixels, with the words: Hi, this is SC117",
+  "og_alt": "A snowy mountain at dawn whose foot dissolves into pixels, with the SC117 wordmark and the words: Hi, this is SC117",
 
   "nav_label": "Main",
   "nav_rule": "Find a model",
