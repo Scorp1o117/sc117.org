@@ -16,7 +16,7 @@ One page for both languages at `/support/`, in the look of the home pages. Link 
 | `support/og.html` | the share pictures |
 | `public/support/index.html`, `public/assets/support/support.{css,js}`, `buddy.js`, `fonts/rhr-*`, `og.jpg`, `og-zh.jpg` | GENERATED from the above |
 | `public/support/zh/index.html` | written by hand: the Chinese share link. It carries the Chinese share card, then sends the visitor to `/support/?lang=zh&region=cn` |
-| `public/assets/support/117-sprite.png` | the pictures of 117-chan: 8 × 5 cells of 72×88 px, feet on row 86. Drawn for this page; never resample it |
+| `public/assets/support/117-sprite.png` | the pictures of 117-chan: 8 × 5 cells of 72×88 px, feet on row 86. Her hair clip is the SC117 icon of December 2026. Drawn for this page; never resample it |
 | `public/assets/support-crypto.js` | the three crypto addresses, the only place where they are written |
 | `public/assets/support-qr.js` | qrcode-generator 2.0.4 by Kazuhiko Arase (MIT), vendored and minified |
 | `src/hf-banner.mjs`, `public/support/banners/` | `/support/hf-banner` (see below) |
