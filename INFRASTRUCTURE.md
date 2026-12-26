@@ -30,7 +30,8 @@ Cloudflare created it and keeps it for the Worker custom domain.
 |---|---|---|---|---|---|
 | `sc117.org` | `AAAA` | `100::` | **proxied** | Cloudflare — placeholder for the `sc117-org` Worker custom domain | the brand site (apex is the canonical host) |
 | `www.sc117.org` | `CNAME` | `sc117.org` | **proxied** | the apex above, then a zone Redirect Rule answers 301 | legacy/typo URL, must land on the apex |
-| `plinth.sc117.org` | `CNAME` | `scorp1o117.github.io` | **DNS only** | GitHub Pages (Plinth repo) | the Plinth app site |
+| `plinth.sc117.org` | `CNAME` | `sc117-labs.github.io` | **DNS only** | GitHub Pages (`sc117-labs/plinth`) | the Plinth app site |
+| `_github-pages-challenge-sc117-labs.plinth.sc117.org` | `TXT` | GitHub code, in `infra/dns.json` | **DNS only** | GitHub | proves `sc117-labs` owns the Plinth site domain |
 | `bench.sc117.org` | `CNAME` | `scorp1o117.github.io` | **DNS only** | GitHub Pages (BenchLocal-Results repo) | the benchmark database site |
 
 The apex `AAAA 100::` record is **`read_only` in the API, has no comment, and carries
@@ -312,7 +313,7 @@ sc117.org DNS plan — DRY RUN
   ~ update      0
   = unchanged   3
       www.sc117.org CNAME -> sc117.org  proxied=true ttl=auto
-      plinth.sc117.org CNAME -> scorp1o117.github.io  proxied=false ttl=auto
+      plinth.sc117.org CNAME -> sc117-labs.github.io  proxied=false ttl=auto
       bench.sc117.org CNAME -> scorp1o117.github.io  proxied=false ttl=auto
   ! blocked     0
   - prune       0  (candidates only; pass --prune to allow deletion)

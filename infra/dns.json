@@ -27,11 +27,20 @@
     {
       "name": "plinth.sc117.org",
       "type": "CNAME",
-      "content": "scorp1o117.github.io",
+      "content": "sc117-labs.github.io",
       "proxied": false,
       "ttl": 1,
       "comment": "managed-by: sc117-infra: GitHub Pages custom domain, DNS only",
       "why": "Plinth is a GitHub Pages site that needs its own GitHub-issued certificate, so the record must stay DNS-only."
+    },
+    {
+      "name": "_github-pages-challenge-sc117-labs.plinth.sc117.org",
+      "type": "TXT",
+      "content": "794c5672842048cc5a1040af039e9b",
+      "proxied": false,
+      "ttl": 1,
+      "comment": "managed-by: sc117-infra: GitHub Pages domain verification for sc117-labs",
+      "why": "Proves to GitHub that the sc117-labs organization owns plinth.sc117.org, so no other account can publish a Pages site on it. Keep it: GitHub checks it again later."
     },
     {
       "name": "bench.sc117.org",
