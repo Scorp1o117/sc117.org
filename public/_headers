@@ -1,4 +1,4 @@
-# Only the home pages' and the support page's own files. Everything else keeps the default (revalidate every time).
+# Only the home pages', the Hugging Face assets' and the support page's own files. Everything else keeps the default (revalidate every time).
 # home.css and home.js are requested with ?v=<hash>, and the fonts through home.css.
 /assets/home/home.css
   Cache-Control: public, max-age=31536000, immutable
@@ -21,3 +21,6 @@
   Cache-Control: public, max-age=31536000, immutable
 /assets/support/fonts/*
   Cache-Control: public, max-age=31536000, immutable
+# logos and 117 pixel images shared by SC117 Hugging Face model cards
+/assets/hf/*
+  Cache-Control: public, max-age=86400

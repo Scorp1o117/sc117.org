@@ -25,6 +25,7 @@ public/                 what is deployed
   _headers              caching of assets/home/ and of the support page's files
   assets/home/          CSS, JS, pictures, icons and fonts of the home pages, GENERATED from home/
   assets/og.png         share picture of /, GENERATED
+  assets/hf/            logos and 117 pixel images for Hugging Face model cards
   assets/brand/sc117/   SC117 brand pack copy (icon, wordmarks, favicon), do not edit
   assets/brand/117-*    the earlier 117 logo, keep: e-mails already sent load it
   support/, games/, assets/support*, assets/email/    not part of the home pages (SUPPORT-PAGE.md)

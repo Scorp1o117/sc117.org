@@ -77,7 +77,8 @@ have no answer either, a browser gets `public/404.html` with status 404 (`src/no
 
 Do not set `not_found_handling: 404-page` for this: at this compatibility date browser
 navigations would then get the 404 page before the Worker runs, which breaks `/support/admin` and
-`/support/hf-banner`. `public/_headers` sets the caching of `/assets/home/` and nothing else.
+`/support/hf-banner`. `public/_headers` sets the caching of `/assets/home/`, `/assets/hf/` and the
+support page's files.
 
 | Field | Value |
 |---|---|
